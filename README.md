@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # Ilha
 
 Uma ilha no topo da tela para o KDE Plasma: uma pílula com relógio, notificações, mídia e ícones da bandeja. É uma réplica, para o Plasma, da ilha do mod **Mac Island & Dock by caliberda** (Windhawk, versão 3.1.1), com o vidro (o desfoque é o do KWin) e uma dock na borda de baixo.
