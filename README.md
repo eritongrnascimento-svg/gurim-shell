@@ -2,6 +2,8 @@
 
 Uma ilha no topo da tela para o KDE Plasma: uma pílula com relógio, notificações, mídia e ícones da bandeja. É uma réplica, para o Plasma, da ilha do mod **Mac Island & Dock by caliberda** (Windhawk, versão 3.1.1), com o vidro (o desfoque é o do KWin) e uma dock na borda de baixo.
 
+![Capa da Gurim Shell mostrando a Central de Controle](docs/imagens/capturas/capa-gurim-shell.webp)
+
 Com os padrões, no estilo Fixo com três entalhes (cada imagem mostra a faixa do topo de uma tela de 2560 px cortada em duas: a metade esquerda em cima e a direita embaixo):
 
 ![A Ilha com os padrões: três entalhes pretos no topo da tela](docs/imagens/ilha.png)
@@ -9,6 +11,14 @@ Com os padrões, no estilo Fixo com três entalhes (cada imagem mostra a faixa d
 Com o vidro ligado, os entalhes ficam translúcidos e desfocam o que está atrás:
 
 ![A Ilha com o vidro ligado](docs/imagens/ilha-vidro.png)
+
+## Capturas da Gurim Shell
+
+Renderizações da interface feitas pelo teste visual fora da sessão do usuário; rede, áudio e dispositivos usam dados simulados.
+
+![Central de Controle da Gurim Shell no tema escuro com papel de parede Gaturamo](docs/imagens/capturas/gurim-shell-central-escuro.webp)
+
+![Central de Controle da Gurim Shell no tema claro](docs/imagens/capturas/gurim-shell-central-claro.webp)
 
 ## O que ela oferece hoje
 
