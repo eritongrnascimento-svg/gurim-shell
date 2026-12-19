@@ -1,0 +1,1 @@
+Capturas renderizadas pelos testes visuais da Ilha fora da sessão do usuário. Os estados de rede, áudio e dispositivos são simulados.
