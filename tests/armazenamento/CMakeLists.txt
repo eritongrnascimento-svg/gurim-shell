@@ -1,0 +1,3 @@
+ilha_add_test(teste_armazenamento SOURCES teste_armazenamento.cpp LIBS ilha_armazenamento)
+ilha_add_test(teste_perfis SOURCES teste_perfis.cpp LIBS ilha_armazenamento ilha_catalogo)
+ilha_add_test(teste_logs SOURCES teste_logs.cpp LIBS ilha_armazenamento ilha_catalogo)

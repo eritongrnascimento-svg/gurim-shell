@@ -1,0 +1,28 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "padrao",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    }
+  ],
+  "buildPresets": [{ "name": "padrao", "configurePreset": "padrao" }],
+  "testPresets": [
+    {
+      "name": "padrao",
+      "configurePreset": "padrao",
+      "output": { "outputOnFailure": true }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "testes",
+      "steps": [
+        { "type": "configure", "name": "padrao" },
+        { "type": "build", "name": "padrao" },
+        { "type": "test", "name": "padrao" }
+      ]
+    }
+  ]
+}

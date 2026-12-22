@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(proto CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Gui DBus)
+find_package(LayerShellQt REQUIRED)
+add_executable(proto main.cpp)
+target_link_libraries(proto Qt6::Gui Qt6::DBus LayerShellQt::Interface)

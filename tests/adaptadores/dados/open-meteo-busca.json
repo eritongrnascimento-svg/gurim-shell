@@ -1,0 +1,20 @@
+{
+ "results": [
+  {
+   "id": 3467865,
+   "name": "Campinas",
+   "latitude": -22.90556,
+   "longitude": -47.06083,
+   "elevation": 685.0,
+   "feature_code": "PPLA2",
+   "country_code": "BR",
+   "admin1_id": 3448433,
+   "timezone": "America/Sao_Paulo",
+   "population": 1031554,
+   "country_id": 3469034,
+   "country": "Brasil",
+   "admin1": "São Paulo"
+  }
+ ],
+ "generationtime_ms": 0.6
+}

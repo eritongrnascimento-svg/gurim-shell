@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Gurim OS — "Desinstalar…" do menu de um app (dock e grade da Ilha).
+# Uso: ilha-desinstalar ARQUIVO.desktop
+# Descobre de onde o app veio (Flatpak, Snap, pacote .deb ou só um atalho do usuário, como os do
+# Wine), mostra o que sai e só remove depois do "Desinstalar". Pacotes do sistema que levariam junto
+# o desktop (o Plasma, a Ilha, os apps do Gurim) não são removidos por aqui.
+set -uo pipefail
+desk=${1:?informe o .desktop}
+[[ -f $desk ]] || exit 1
+nome=$(grep -m1 '^Name=' "$desk" | cut -d= -f2-)
+nome=${nome:-$(basename "$desk" .desktop)}
+titulo="Desinstalar $nome"
+
+pergunta() {  # pergunta TEXTO -> 0 se confirmou
+    kdialog --title "$titulo" --warningcontinuecancel "$1" --continue-label "Desinstalar"
+}
+aviso() { kdialog --title "$titulo" --sorry "$1"; }
+pronto() { kdialog --title "$titulo" --passivepopup "$nome foi desinstalado." 5; }
+
+# Flatpak (do sistema ou do usuário)
+if [[ $desk == */flatpak/exports/share/applications/* ]]; then
+    id=$(basename "$desk" .desktop)
+    escopo=--system; [[ $desk == "$HOME"/* ]] && escopo=--user
+    pergunta "Remover o app Flatpak <b>$nome</b> ($id)?<br>Os dados dele na sua pasta pessoal ficam." || exit 0
+    flatpak uninstall -y --noninteractive "$escopo" "$id" && pronto || aviso "Não foi possível remover $id."
+    exit
+fi
+
+# Snap
+if [[ $desk == /var/lib/snapd/* ]]; then
+    snap=$(basename "$desk" .desktop); snap=${snap%%_*}
+    pergunta "Remover o Snap <b>$nome</b> ($snap)?" || exit 0
+    pkexec snap remove "$snap" && pronto || aviso "Não foi possível remover $snap."
+    exit
+fi
+
+# Pacote do sistema (.deb)
+pacote=$(dpkg-query -S "$(readlink -f "$desk")" 2>/dev/null | head -1 | cut -d: -f1)
+if [[ -n $pacote ]]; then
+    # O que o apt tiraria junto; nada de essencial nem de quem segura o desktop.
+    sai=$(LC_ALL=C apt-get -s remove "$pacote" 2>/dev/null | awk '/^Remv /{print $2}')
+    if grep -qxE '(plasma-.*|kwin-.*|ilha|gurim-.*|lume-store|sddm|systemsettings|dolphin|konsole|apt|dpkg|sudo.*|linux-.*|grub-.*|network-manager|pipewire.*|wireplumber)' <<< "$sai" \
+       || dpkg-query -W -f='${Essential}${Priority}' "$pacote" 2>/dev/null | grep -qE 'yes|required|important'; then
+        aviso "<b>$nome</b> faz parte do Gurim OS e não pode ser removido por aqui."
+        exit 1
+    fi
+    lista=$(tr '\n' ' ' <<< "$sai")
+    pergunta "Remover <b>$nome</b> (pacote $pacote)?<br><br>Sai: $lista" || exit 0
+    pkexec apt-get remove -y "$pacote" < /dev/null && pronto || aviso "Não foi possível remover $pacote."
+    exit
+fi
+
+# Só um atalho do usuário (Wine, Steam, Lutris, Heroic, AppImage...): apaga o atalho.
+if [[ $desk == "$HOME"/* ]]; then
+    pergunta "<b>$nome</b> não é um pacote: é um atalho em<br>$desk<br><br>Apagar o atalho? O programa (o prefixo do Wine, o jogo) fica." || exit 0
+    gio trash "$desk" 2>/dev/null || rm -f "$desk"
+    pronto
+    exit
+fi
+aviso "Não foi possível descobrir de onde veio <b>$nome</b>."
+exit 1

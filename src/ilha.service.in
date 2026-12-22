@@ -1,0 +1,17 @@
+[Unit]
+Description=Ilha
+PartOf=graphical-session.target
+# Antes do plasmashell, para a Ilha pegar o nome das notificações primeiro no login (sem reinício).
+# Depois de graphical-session.target daria ciclo de ordem com o plasmashell (systemd-analyze verify).
+After=graphical-session-pre.target plasma-kwin_wayland.service
+Before=plasma-plasmashell.service
+
+[Service]
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/ilha
+Restart=on-failure
+RestartSec=1
+# Saída 2: fora do Wayland. Reiniciar não resolveria.
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=graphical-session.target

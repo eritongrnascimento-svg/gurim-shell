@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "ilha-janelas",
+        "Name": "Ilha: window state",
+        "Name[pt_BR]": "Ilha: estado das janelas",
+        "Description": "Tells the Ilha which windows are maximized, over it or full screen. The Ilha loads it by itself; there is no need to enable it here.",
+        "Description[pt_BR]": "Conta à Ilha quais janelas estão maximizadas, sobre ela ou em tela cheia. A Ilha o carrega sozinha; não é preciso ligá-lo aqui.",
+        "License": "GPL-3.0-or-later",
+        "Version": "1"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

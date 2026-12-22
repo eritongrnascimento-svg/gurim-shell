@@ -1,0 +1,22 @@
+{
+    "_comentario": "As novidades de cada versão da Ilha, da mais nova para a mais antiga, para a aba Novidades. Um idioma sem notas mostra as em inglês. Uma linha por novidade.",
+    "versions": [
+        {
+            "version": "0.1.0",
+            "notes": {
+                "pt": [
+                    "Primeira versão da Ilha, a ilha do Mac Island & Dock no Plasma 6",
+                    "A pílula no topo da tela, nos estilos Ilha, Fixo e Barra, com o relógio, a bateria, a rede, o som, o brilho, o microfone e o que está tocando",
+                    "A central de controle, o calendário com as agendas do sistema e os feriados, e as notificações do Plasma na pílula, com avisos",
+                    "Configurações com as opções do mod, perfis, backup, vários monitores, os textos em português e em inglês e um assistente para as primeiras escolhas"
+                ],
+                "en": [
+                    "First version of Ilha, Mac Island & Dock's island on Plasma 6",
+                    "The pill at the top of the screen, in the Island, Fixed and Bar styles, with the clock, the battery, the network, the sound, the brightness, the microphone and what's playing",
+                    "The control center, the calendar with the system's calendars and the holidays, and Plasma's notifications in the pill, with banners",
+                    "Settings with the mod's options, profiles, backup, several monitors, the texts in Portuguese and English and an assistant for the first choices"
+                ]
+            }
+        }
+    ]
+}

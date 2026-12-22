@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gurim Shell
+Comment=Interface de desktop do Gurim OS
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/ilha
+Icon=gurim
+NoDisplay=true
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management

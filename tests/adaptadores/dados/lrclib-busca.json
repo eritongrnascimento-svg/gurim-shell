@@ -1,0 +1,4 @@
+[{"id":1,"trackName":"Outra Canção","artistName":"Banda Exemplo","albumName":"Disco Exemplo","duration":180.0,"instrumental":false,"plainLyrics":"Errada","syncedLyrics":"[00:01.00] Errada"},
+{"id":2,"trackName":"Canção de Teste (Ao Vivo)","artistName":"Banda Exemplo","albumName":"Ao Vivo","duration":205.0,"instrumental":false,"plainLyrics":"Só as palavras\nSem tempos","syncedLyrics":null},
+{"id":4,"trackName":"Canção de Teste","artistName":"Banda Exemplo","albumName":"Disco Exemplo","duration":320.0,"instrumental":false,"plainLyrics":"Longa demais","syncedLyrics":"[00:02.00] Longa demais"},
+{"id":3,"trackName":"Canção de Teste","artistName":"Banda Exemplo & Convidado","albumName":"Coletânea","duration":201.0,"instrumental":false,"plainLyrics":"Com tempos","syncedLyrics":"[00:05.00] Com tempos"}]

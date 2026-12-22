@@ -1,0 +1,4399 @@
+{
+ "meta": {
+  "source": "mac-island-dock-3.1.1.wh.cpp.md",
+  "table": "kIcons",
+  "count": 217,
+  "perGroup": {
+   "Status": 59,
+   "Media": 11,
+   "Controls": 31,
+   "Pill": 24,
+   "Buttons": 67,
+   "Other": 25
+  },
+  "embeddedPack": "fluent",
+  "note": "Gerado por extrair_icones.py; não edite à mão."
+ },
+ "groups": [
+  "Status",
+  "Media",
+  "Controls",
+  "Pill",
+  "Buttons",
+  "Other"
+ ],
+ "packs": [
+  {
+   "id": "fluent",
+   "value": 3,
+   "kind": "embedded",
+   "name": "Fluent",
+   "folder": "fluent-1.1.343",
+   "url": "https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.343/icons/",
+   "ending": "_24_regular.svg",
+   "by": "Microsoft",
+   "license": "MIT",
+   "count": 217
+  },
+  {
+   "id": "emoji",
+   "value": 2,
+   "kind": "emoji",
+   "count": 187
+  },
+  {
+   "id": "ionicons",
+   "value": 4,
+   "kind": "online",
+   "name": "Ionicons",
+   "folder": "ionicons-7.4.0",
+   "url": "https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/svg/",
+   "ending": ".svg",
+   "by": "Ionic",
+   "license": "MIT",
+   "count": 217
+  },
+  {
+   "id": "lucide",
+   "value": 5,
+   "kind": "online",
+   "name": "Lucide",
+   "folder": "lucide-1.40.0",
+   "url": "https://cdn.jsdelivr.net/npm/lucide-static@1.40.0/icons/",
+   "ending": ".svg",
+   "by": "Lucide",
+   "license": "ISC",
+   "count": 217
+  },
+  {
+   "id": "tabler",
+   "value": 6,
+   "kind": "online",
+   "name": "Tabler",
+   "folder": "tabler-3.48.0",
+   "url": "https://cdn.jsdelivr.net/npm/@tabler/icons@3.48.0/icons/outline/",
+   "ending": ".svg",
+   "by": "Tabler",
+   "license": "MIT",
+   "count": 217
+  },
+  {
+   "id": "phosphor",
+   "value": 7,
+   "kind": "online",
+   "name": "Phosphor",
+   "folder": "phosphor-2.1.1",
+   "url": "https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/",
+   "ending": ".svg",
+   "by": "Phosphor",
+   "license": "MIT",
+   "count": 217
+  },
+  {
+   "id": "material",
+   "value": 8,
+   "kind": "online",
+   "name": "Material",
+   "folder": "material-symbols-0.47.6",
+   "url": "https://cdn.jsdelivr.net/npm/@material-symbols/svg-400@0.47.6/outlined/",
+   "ending": ".svg",
+   "by": "Google",
+   "license": "Apache 2.0",
+   "count": 217
+  },
+  {
+   "id": "bootstrap",
+   "value": 9,
+   "kind": "online",
+   "name": "Bootstrap",
+   "folder": "bootstrap-icons-1.13.1",
+   "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/icons/",
+   "ending": ".svg",
+   "by": "Bootstrap",
+   "license": "MIT",
+   "count": 217
+  },
+  {
+   "id": "iconoir",
+   "value": 10,
+   "kind": "online",
+   "name": "Iconoir",
+   "folder": "iconoir-7.12.1",
+   "url": "https://cdn.jsdelivr.net/npm/iconoir@7.12.1/icons/regular/",
+   "ending": ".svg",
+   "by": "Iconoir",
+   "license": "MIT",
+   "count": 213
+  },
+  {
+   "id": "heroicons",
+   "value": 11,
+   "kind": "online",
+   "name": "Heroicons",
+   "folder": "heroicons-2.2.0",
+   "url": "https://cdn.jsdelivr.net/npm/heroicons@2.2.0/24/outline/",
+   "ending": ".svg",
+   "by": "Tailwind Labs",
+   "license": "MIT",
+   "count": 190
+  },
+  {
+   "id": "folder",
+   "value": 12,
+   "kind": "folder"
+  },
+  {
+   "id": "meteocons",
+   "value": 13,
+   "kind": "weather",
+   "name": "Meteocons",
+   "folder": "meteocons-svg-static-0.1.0",
+   "url": "https://cdn.jsdelivr.net/npm/@meteocons/svg-static@0.1.0/fill/",
+   "ending": ".svg",
+   "by": "Bas Milius",
+   "license": "MIT",
+   "count": 11,
+   "colored": true
+  },
+  {
+   "id": "weathericons",
+   "value": 14,
+   "kind": "weather",
+   "name": "Weather Icons",
+   "folder": "weather-icons-2.0.12",
+   "url": "https://cdn.jsdelivr.net/gh/erikflowers/weather-icons@2.0.12/svg/",
+   "ending": ".svg",
+   "by": "Erik Flowers",
+   "license": "SIL OFL 1.1",
+   "count": 11,
+   "colored": false
+  }
+ ],
+ "glyphs": {
+  "kGlyphEthernet": "E839",
+  "kGlyphControlCenter": "E9E9",
+  "kGlyphNoInternet": "F384",
+  "kGlyphEthernetWarning": "EB56",
+  "kGlyphMute": "E74F",
+  "kGlyphBell": "EA8F",
+  "kGlyphMoon": "E708",
+  "kGlyphCollapse": "E70E",
+  "kGlyphCollapseDown": "E70D",
+  "kGlyphPrevious": "E76B",
+  "kGlyphNext": "E76C",
+  "kGlyphBluetooth": "E702",
+  "kGlyphSettings": "E713",
+  "kGlyphPin": "E718",
+  "kGlyphMusic": "E8D6",
+  "kGlyphCalendar": "E787",
+  "kGlyphPlay": "E768",
+  "kGlyphStop": "E71A",
+  "kGlyphReload": "E72C",
+  "kGlyphKomorebi": "E9F5",
+  "kGlyphKomorebiLayout": "E80A",
+  "kGlyphFocusedApp": "ECAA",
+  "kGlyphDesktop": "E7F4",
+  "kGlyphPause": "E769",
+  "kGlyphPreviousTrack": "E892",
+  "kGlyphNextTrack": "E893",
+  "kGlyphSpeaker": "E767",
+  "kGlyphSend": "E724",
+  "kGlyphPower": "E7E8",
+  "kGlyphProfiles": "E748",
+  "kGlyphAiUsage": "E99A",
+  "kGlyphLauncher": "F0E2",
+  "kGlyphWidgets": "F246",
+  "kGlyphEventDelete": "E711",
+  "kGlyphChevronDownCalendar": "E70D",
+  "kGlyphCalendarBack": "E72B",
+  "kGlyphHeadphones": "E7F6",
+  "kGlyphSpeakers": "E7F5",
+  "kGlyphMonitor": "E7F4",
+  "kGlyphCheck": "E73E",
+  "kGlyphBack": "E72B",
+  "kGlyphLock": "E72E",
+  "kGlyphEdit": "E70F",
+  "kGlyphClose": "E711",
+  "kGlyphBrightness": "E706",
+  "kGlyphNightLight": "F08C",
+  "kGlyphProject": "EBC6",
+  "kGlyphHotspot": "E88A",
+  "kGlyphAirplane": "E709",
+  "kGlyphMagnifier": "E71E",
+  "kGlyphNarrator": "EBC5",
+  "kGlyphColorFilters": "E790",
+  "kGlyphShow": "E7B3",
+  "kGlyphHide": "ED1A",
+  "kGlyphKeyboard": "E765",
+  "kGlyphMouse": "E962",
+  "kGlyphNote": "E70B",
+  "kGlyphTasks": "E9D5",
+  "kGlyphKeyboardShortcuts": "E765",
+  "kGlyphCopy": "E8C8",
+  "kGlyphPencil": "E70F",
+  "kGlyphAdd": "E710",
+  "kGlyphDelete": "E74D",
+  "kGlyphCommand": "E756",
+  "kGlyphOpenCommand": "E8A7",
+  "kGlyphFolderOpen": "E838"
+ },
+ "icons": [
+  {
+   "code": "E701",
+   "name": "wifi",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi",
+    "fluent": "wifi_1",
+    "tabler": "wifi",
+    "phosphor": "wifi-high",
+    "material": "wifi",
+    "bootstrap": "wifi",
+    "iconoir": "wifi",
+    "heroicons": "wifi"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_1",
+   "substitute": null
+  },
+  {
+   "code": "E872",
+   "name": "wifi-1",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi-low",
+    "fluent": "wifi_4",
+    "tabler": "wifi-0",
+    "phosphor": "wifi-none",
+    "material": "wifi_1_bar",
+    "bootstrap": "wifi-1",
+    "iconoir": "wifi",
+    "heroicons": "wifi"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_4",
+   "substitute": null
+  },
+  {
+   "code": "E873",
+   "name": "wifi-2",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi-high",
+    "fluent": "wifi_3",
+    "tabler": "wifi-1",
+    "phosphor": "wifi-low",
+    "material": "wifi_2_bar",
+    "bootstrap": "wifi-2",
+    "iconoir": "wifi",
+    "heroicons": "wifi"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_3",
+   "substitute": null
+  },
+  {
+   "code": "E874",
+   "name": "wifi-3",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi",
+    "fluent": "wifi_2",
+    "tabler": "wifi-2",
+    "phosphor": "wifi-medium",
+    "material": "wifi",
+    "bootstrap": "wifi",
+    "iconoir": "wifi",
+    "heroicons": "wifi"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_2",
+   "substitute": null
+  },
+  {
+   "code": "EB60",
+   "name": "wifi-warning-1",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi-off",
+    "fluent": "wifi_warning",
+    "tabler": "wifi-off",
+    "phosphor": "wifi-slash",
+    "material": "wifi_off",
+    "bootstrap": "wifi-off",
+    "iconoir": "wifi-warning",
+    "heroicons": "signal-slash"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_warning",
+   "substitute": null
+  },
+  {
+   "code": "EB61",
+   "name": "wifi-warning-2",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi-off",
+    "fluent": "wifi_warning",
+    "tabler": "wifi-off",
+    "phosphor": "wifi-slash",
+    "material": "wifi_off",
+    "bootstrap": "wifi-off",
+    "iconoir": "wifi-warning",
+    "heroicons": "signal-slash"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_warning",
+   "substitute": null
+  },
+  {
+   "code": "EB62",
+   "name": "wifi-warning-3",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi-off",
+    "fluent": "wifi_warning",
+    "tabler": "wifi-off",
+    "phosphor": "wifi-slash",
+    "material": "wifi_off",
+    "bootstrap": "wifi-off",
+    "iconoir": "wifi-warning",
+    "heroicons": "signal-slash"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_warning",
+   "substitute": null
+  },
+  {
+   "code": "EB63",
+   "name": "wifi-warning",
+   "group": "Status",
+   "packs": {
+    "ionicons": "wifi-outline",
+    "lucide": "wifi-off",
+    "fluent": "wifi_warning",
+    "tabler": "wifi-off",
+    "phosphor": "wifi-slash",
+    "material": "wifi_off",
+    "bootstrap": "wifi-off",
+    "iconoir": "wifi-warning",
+    "heroicons": "signal-slash"
+   },
+   "emoji": "📶",
+   "embedded": "wifi_warning",
+   "substitute": null
+  },
+  {
+   "code": "E839",
+   "name": "ethernet",
+   "group": "Status",
+   "packs": {
+    "ionicons": "git-network-outline",
+    "lucide": "ethernet-port",
+    "fluent": "plug_connected",
+    "tabler": "network",
+    "phosphor": "network",
+    "material": "lan",
+    "bootstrap": "ethernet",
+    "iconoir": "network",
+    "heroicons": "signal"
+   },
+   "emoji": "🌐",
+   "embedded": "plug_connected",
+   "substitute": null
+  },
+  {
+   "code": "EB56",
+   "name": "ethernet-warning",
+   "group": "Status",
+   "packs": {
+    "ionicons": "git-network-outline",
+    "lucide": "ethernet-port",
+    "fluent": "plug_disconnected",
+    "tabler": "network-off",
+    "phosphor": "network-slash",
+    "material": "lan",
+    "bootstrap": "ethernet",
+    "iconoir": "network",
+    "heroicons": "signal-slash"
+   },
+   "emoji": "🌐",
+   "embedded": "plug_disconnected",
+   "substitute": null
+  },
+  {
+   "code": "F384",
+   "name": "no-internet",
+   "group": "Status",
+   "packs": {
+    "ionicons": "cloud-offline-outline",
+    "lucide": "globe-lock",
+    "fluent": "globe_off",
+    "tabler": "globe-off",
+    "phosphor": "globe-x",
+    "material": "cloud_off",
+    "bootstrap": "cloud-slash",
+    "iconoir": "wifi-off",
+    "heroicons": "signal-slash"
+   },
+   "emoji": "🚫",
+   "embedded": "globe_off",
+   "substitute": null
+  },
+  {
+   "code": "E995",
+   "name": "volume",
+   "group": "Status",
+   "packs": {
+    "ionicons": "volume-high-outline",
+    "lucide": "volume-2",
+    "fluent": "speaker_2",
+    "tabler": "volume",
+    "phosphor": "speaker-high",
+    "material": "volume_up",
+    "bootstrap": "volume-up",
+    "iconoir": "sound-high",
+    "heroicons": "speaker-wave"
+   },
+   "emoji": "🔊",
+   "embedded": "speaker_2",
+   "substitute": null
+  },
+  {
+   "code": "E992",
+   "name": "volume-0",
+   "group": "Status",
+   "packs": {
+    "ionicons": "volume-off-outline",
+    "lucide": "volume",
+    "fluent": "speaker_0",
+    "tabler": "volume-4",
+    "phosphor": "speaker-none",
+    "material": "volume_mute",
+    "bootstrap": "volume-off",
+    "iconoir": "sound-min",
+    "heroicons": "speaker-wave"
+   },
+   "emoji": "🔈",
+   "embedded": "speaker_0",
+   "substitute": null
+  },
+  {
+   "code": "E993",
+   "name": "volume-1",
+   "group": "Status",
+   "packs": {
+    "ionicons": "volume-low-outline",
+    "lucide": "volume-1",
+    "fluent": "speaker_1",
+    "tabler": "volume-2",
+    "phosphor": "speaker-low",
+    "material": "volume_down",
+    "bootstrap": "volume-down",
+    "iconoir": "sound-low",
+    "heroicons": "speaker-wave"
+   },
+   "emoji": "🔉",
+   "embedded": "speaker_1",
+   "substitute": null
+  },
+  {
+   "code": "E994",
+   "name": "volume-2",
+   "group": "Status",
+   "packs": {
+    "ionicons": "volume-medium-outline",
+    "lucide": "volume-2",
+    "fluent": "speaker_2",
+    "tabler": "volume-2",
+    "phosphor": "speaker-low",
+    "material": "volume_down",
+    "bootstrap": "volume-down",
+    "iconoir": "sound-low",
+    "heroicons": "speaker-wave"
+   },
+   "emoji": "🔉",
+   "embedded": "speaker_2",
+   "substitute": null
+  },
+  {
+   "code": "E74F",
+   "name": "mute",
+   "group": "Status",
+   "packs": {
+    "ionicons": "volume-mute-outline",
+    "lucide": "volume-x",
+    "fluent": "speaker_mute",
+    "tabler": "volume-3",
+    "phosphor": "speaker-x",
+    "material": "volume_off",
+    "bootstrap": "volume-mute",
+    "iconoir": "sound-off",
+    "heroicons": "speaker-x-mark"
+   },
+   "emoji": "🔇",
+   "embedded": "speaker_mute",
+   "substitute": null
+  },
+  {
+   "code": "E767",
+   "name": "speaker",
+   "group": "Status",
+   "packs": {
+    "ionicons": "volume-high-outline",
+    "lucide": "speaker",
+    "fluent": "speaker_2",
+    "tabler": "device-speaker",
+    "phosphor": "speaker-hifi",
+    "material": "speaker",
+    "bootstrap": "speaker",
+    "iconoir": "sound-high",
+    "heroicons": "speaker-wave"
+   },
+   "emoji": "🔈",
+   "embedded": "speaker_2",
+   "substitute": null
+  },
+  {
+   "code": "E720",
+   "name": "microphone",
+   "group": "Status",
+   "packs": {
+    "ionicons": "mic-outline",
+    "lucide": "mic",
+    "fluent": "mic",
+    "tabler": "microphone",
+    "phosphor": "microphone",
+    "material": "mic",
+    "bootstrap": "mic",
+    "iconoir": "microphone",
+    "heroicons": "microphone"
+   },
+   "emoji": "🎤",
+   "embedded": "mic",
+   "substitute": null
+  },
+  {
+   "code": "F781",
+   "name": "microphone-off",
+   "group": "Status",
+   "packs": {
+    "ionicons": "mic-off-outline",
+    "lucide": "mic-off",
+    "fluent": "mic_off",
+    "tabler": "microphone-off",
+    "phosphor": "microphone-slash",
+    "material": "mic_off",
+    "bootstrap": "mic-mute",
+    "iconoir": "microphone-mute"
+   },
+   "emoji": "🔇",
+   "embedded": "mic_off",
+   "substitute": null
+  },
+  {
+   "code": "E83F",
+   "name": "battery",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-full-outline",
+    "lucide": "battery-full",
+    "fluent": "battery_10",
+    "tabler": "battery-4",
+    "phosphor": "battery-full",
+    "material": "battery_full",
+    "bootstrap": "battery-full",
+    "iconoir": "battery-full",
+    "heroicons": "battery-100"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_10",
+   "substitute": null
+  },
+  {
+   "code": "E850",
+   "name": "battery-0",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-dead-outline",
+    "lucide": "battery",
+    "fluent": "battery_0",
+    "tabler": "battery",
+    "phosphor": "battery-empty",
+    "material": "battery_0_bar",
+    "bootstrap": "battery",
+    "iconoir": "battery-empty",
+    "heroicons": "battery-0"
+   },
+   "emoji": "🪫",
+   "embedded": "battery_0",
+   "substitute": null
+  },
+  {
+   "code": "E851",
+   "name": "battery-1",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-dead-outline",
+    "lucide": "battery-low",
+    "fluent": "battery_1",
+    "tabler": "battery-1",
+    "phosphor": "battery-low",
+    "material": "battery_1_bar",
+    "bootstrap": "battery-low",
+    "iconoir": "battery-25",
+    "heroicons": "battery-0"
+   },
+   "emoji": "🪫",
+   "embedded": "battery_1",
+   "substitute": null
+  },
+  {
+   "code": "E852",
+   "name": "battery-2",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-dead-outline",
+    "lucide": "battery-low",
+    "fluent": "battery_2",
+    "tabler": "battery-1",
+    "phosphor": "battery-low",
+    "material": "battery_1_bar",
+    "bootstrap": "battery-low",
+    "iconoir": "battery-25",
+    "heroicons": "battery-0"
+   },
+   "emoji": "🪫",
+   "embedded": "battery_2",
+   "substitute": null
+  },
+  {
+   "code": "E853",
+   "name": "battery-3",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-half-outline",
+    "lucide": "battery-low",
+    "fluent": "battery_3",
+    "tabler": "battery-2",
+    "phosphor": "battery-low",
+    "material": "battery_2_bar",
+    "bootstrap": "battery-low",
+    "iconoir": "battery-25",
+    "heroicons": "battery-50"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_3",
+   "substitute": null
+  },
+  {
+   "code": "E854",
+   "name": "battery-4",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-half-outline",
+    "lucide": "battery-medium",
+    "fluent": "battery_4",
+    "tabler": "battery-2",
+    "phosphor": "battery-medium",
+    "material": "battery_3_bar",
+    "bootstrap": "battery-half",
+    "iconoir": "battery-50",
+    "heroicons": "battery-50"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_4",
+   "substitute": null
+  },
+  {
+   "code": "E855",
+   "name": "battery-5",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-half-outline",
+    "lucide": "battery-medium",
+    "fluent": "battery_5",
+    "tabler": "battery-3",
+    "phosphor": "battery-medium",
+    "material": "battery_4_bar",
+    "bootstrap": "battery-half",
+    "iconoir": "battery-50",
+    "heroicons": "battery-50"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_5",
+   "substitute": null
+  },
+  {
+   "code": "E856",
+   "name": "battery-6",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-half-outline",
+    "lucide": "battery-medium",
+    "fluent": "battery_6",
+    "tabler": "battery-3",
+    "phosphor": "battery-high",
+    "material": "battery_4_bar",
+    "bootstrap": "battery-half",
+    "iconoir": "battery-75",
+    "heroicons": "battery-50"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_6",
+   "substitute": null
+  },
+  {
+   "code": "E857",
+   "name": "battery-7",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-full-outline",
+    "lucide": "battery-full",
+    "fluent": "battery_7",
+    "tabler": "battery-4",
+    "phosphor": "battery-high",
+    "material": "battery_5_bar",
+    "bootstrap": "battery-full",
+    "iconoir": "battery-75",
+    "heroicons": "battery-100"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_7",
+   "substitute": null
+  },
+  {
+   "code": "E858",
+   "name": "battery-8",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-full-outline",
+    "lucide": "battery-full",
+    "fluent": "battery_8",
+    "tabler": "battery-4",
+    "phosphor": "battery-full",
+    "material": "battery_6_bar",
+    "bootstrap": "battery-full",
+    "iconoir": "battery-full",
+    "heroicons": "battery-100"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_8",
+   "substitute": null
+  },
+  {
+   "code": "E859",
+   "name": "battery-9",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-full-outline",
+    "lucide": "battery-full",
+    "fluent": "battery_9",
+    "tabler": "battery-4",
+    "phosphor": "battery-full",
+    "material": "battery_full",
+    "bootstrap": "battery-full",
+    "iconoir": "battery-full",
+    "heroicons": "battery-100"
+   },
+   "emoji": "🔋",
+   "embedded": "battery_9",
+   "substitute": null
+  },
+  {
+   "code": "EA93",
+   "name": "battery-charging",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E85A",
+   "name": "battery-charging-0",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E85B",
+   "name": "battery-charging-1",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E85C",
+   "name": "battery-charging-2",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E85D",
+   "name": "battery-charging-3",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E85E",
+   "name": "battery-charging-4",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E85F",
+   "name": "battery-charging-5",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E860",
+   "name": "battery-charging-6",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E861",
+   "name": "battery-charging-7",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E862",
+   "name": "battery-charging-8",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "E83E",
+   "name": "battery-charging-full",
+   "group": "Status",
+   "packs": {
+    "ionicons": "battery-charging-outline",
+    "lucide": "battery-charging",
+    "fluent": "battery_charge",
+    "tabler": "battery-charging",
+    "phosphor": "battery-charging",
+    "material": "battery_charging_full",
+    "bootstrap": "battery-charging",
+    "iconoir": "battery-charging",
+    "heroicons": "bolt"
+   },
+   "emoji": "🔌",
+   "embedded": "battery_charge",
+   "substitute": null
+  },
+  {
+   "code": "EA8F",
+   "name": "bell",
+   "group": "Status",
+   "packs": {
+    "ionicons": "notifications-outline",
+    "lucide": "bell",
+    "fluent": "alert",
+    "tabler": "bell",
+    "phosphor": "bell",
+    "material": "notifications",
+    "bootstrap": "bell",
+    "iconoir": "bell",
+    "heroicons": "bell"
+   },
+   "emoji": "🔔",
+   "embedded": "alert",
+   "substitute": null
+  },
+  {
+   "code": "E708",
+   "name": "moon",
+   "group": "Status",
+   "packs": {
+    "ionicons": "moon-outline",
+    "lucide": "moon",
+    "fluent": "weather_moon",
+    "tabler": "moon",
+    "phosphor": "moon",
+    "material": "bedtime",
+    "bootstrap": "moon",
+    "iconoir": "half-moon",
+    "heroicons": "moon"
+   },
+   "emoji": "🌙",
+   "embedded": "weather_moon",
+   "substitute": null
+  },
+  {
+   "code": "E7ED",
+   "name": "ringer-silent",
+   "group": "Status",
+   "packs": {
+    "ionicons": "notifications-off-outline",
+    "lucide": "bell-off",
+    "fluent": "alert_off",
+    "tabler": "bell-off",
+    "phosphor": "bell-slash",
+    "material": "notifications_off",
+    "bootstrap": "bell-slash",
+    "iconoir": "bell-off",
+    "heroicons": "bell-slash"
+   },
+   "emoji": "🔕",
+   "embedded": "alert_off",
+   "substitute": null
+  },
+  {
+   "code": "E823",
+   "name": "clock",
+   "group": "Status",
+   "packs": {
+    "ionicons": "time-outline",
+    "lucide": "clock",
+    "fluent": "clock",
+    "tabler": "clock",
+    "phosphor": "clock",
+    "material": "schedule",
+    "bootstrap": "clock",
+    "iconoir": "clock",
+    "heroicons": "clock"
+   },
+   "emoji": "🕒",
+   "embedded": "clock",
+   "substitute": null
+  },
+  {
+   "code": "E787",
+   "name": "calendar",
+   "group": "Status",
+   "packs": {
+    "ionicons": "calendar-outline",
+    "lucide": "calendar",
+    "fluent": "calendar",
+    "tabler": "calendar",
+    "phosphor": "calendar",
+    "material": "calendar_today",
+    "bootstrap": "calendar",
+    "iconoir": "calendar",
+    "heroicons": "calendar"
+   },
+   "emoji": "📅",
+   "embedded": "calendar",
+   "substitute": null
+  },
+  {
+   "code": "E8BF",
+   "name": "calendar-day",
+   "group": "Status",
+   "packs": {
+    "ionicons": "calendar-number-outline",
+    "lucide": "calendar-days",
+    "fluent": "calendar_day",
+    "tabler": "calendar-event",
+    "phosphor": "calendar-dots",
+    "material": "calendar_today",
+    "bootstrap": "calendar-day",
+    "iconoir": "calendar",
+    "heroicons": "calendar-days"
+   },
+   "emoji": "📆",
+   "embedded": "calendar_day",
+   "substitute": null
+  },
+  {
+   "code": "E753",
+   "name": "weather",
+   "group": "Status",
+   "packs": {
+    "ionicons": "partly-sunny-outline",
+    "lucide": "cloud-sun",
+    "fluent": "weather_partly_cloudy_day",
+    "tabler": "cloud",
+    "phosphor": "cloud-sun",
+    "material": "partly_cloudy_day",
+    "bootstrap": "cloud-sun",
+    "iconoir": "cloud-sunny",
+    "heroicons": "cloud"
+   },
+   "emoji": "⛅",
+   "embedded": "weather_partly_cloudy_day",
+   "substitute": null
+  },
+  {
+   "code": "F8E0",
+   "name": "weather-clear-day",
+   "group": "Status",
+   "packs": {
+    "ionicons": "sunny-outline",
+    "lucide": "sun",
+    "fluent": "weather_sunny",
+    "tabler": "sun",
+    "phosphor": "sun",
+    "material": "sunny",
+    "bootstrap": "sun",
+    "iconoir": "sun-light",
+    "heroicons": "sun",
+    "meteocons": "clear-day",
+    "weathericons": "wi-day-sunny"
+   },
+   "emoji": "☀️",
+   "embedded": "weather_sunny",
+   "substitute": null
+  },
+  {
+   "code": "F8E1",
+   "name": "weather-clear-night",
+   "group": "Status",
+   "packs": {
+    "ionicons": "moon-outline",
+    "lucide": "moon",
+    "fluent": "weather_moon",
+    "tabler": "moon",
+    "phosphor": "moon",
+    "material": "bedtime",
+    "bootstrap": "moon",
+    "iconoir": "half-moon",
+    "heroicons": "moon",
+    "meteocons": "clear-night",
+    "weathericons": "wi-night-clear"
+   },
+   "emoji": "🌙",
+   "embedded": "weather_moon",
+   "substitute": null
+  },
+  {
+   "code": "F8E2",
+   "name": "weather-partly-day",
+   "group": "Status",
+   "packs": {
+    "ionicons": "partly-sunny-outline",
+    "lucide": "cloud-sun",
+    "fluent": "weather_partly_cloudy_day",
+    "tabler": "cloud",
+    "phosphor": "cloud-sun",
+    "material": "partly_cloudy_day",
+    "bootstrap": "cloud-sun",
+    "iconoir": "cloud-sunny",
+    "meteocons": "partly-cloudy-day",
+    "weathericons": "wi-day-cloudy"
+   },
+   "emoji": "⛅",
+   "embedded": "weather_partly_cloudy_day",
+   "substitute": null
+  },
+  {
+   "code": "F8E3",
+   "name": "weather-partly-night",
+   "group": "Status",
+   "packs": {
+    "ionicons": "cloudy-night-outline",
+    "lucide": "cloud-moon",
+    "fluent": "weather_partly_cloudy_night",
+    "tabler": "cloud",
+    "phosphor": "cloud-moon",
+    "material": "partly_cloudy_night",
+    "bootstrap": "cloud-moon",
+    "iconoir": "cloud",
+    "meteocons": "partly-cloudy-night",
+    "weathericons": "wi-night-alt-cloudy"
+   },
+   "emoji": "☁️",
+   "embedded": "weather_partly_cloudy_night",
+   "substitute": null
+  },
+  {
+   "code": "F8E4",
+   "name": "weather-cloud",
+   "group": "Status",
+   "packs": {
+    "ionicons": "cloudy-outline",
+    "lucide": "cloud",
+    "fluent": "weather_cloudy",
+    "tabler": "cloud",
+    "phosphor": "cloud",
+    "material": "cloud",
+    "bootstrap": "cloud",
+    "iconoir": "cloud",
+    "heroicons": "cloud",
+    "meteocons": "overcast",
+    "weathericons": "wi-cloudy"
+   },
+   "emoji": "☁️",
+   "embedded": "weather_cloudy",
+   "substitute": null
+  },
+  {
+   "code": "F8E5",
+   "name": "weather-rain",
+   "group": "Status",
+   "packs": {
+    "ionicons": "rainy-outline",
+    "lucide": "cloud-rain",
+    "fluent": "weather_rain",
+    "tabler": "cloud-rain",
+    "phosphor": "cloud-rain",
+    "material": "rainy",
+    "bootstrap": "cloud-rain",
+    "iconoir": "rain",
+    "meteocons": "rain",
+    "weathericons": "wi-rain"
+   },
+   "emoji": "🌧️",
+   "embedded": "weather_rain",
+   "substitute": null
+  },
+  {
+   "code": "F8E6",
+   "name": "weather-drizzle",
+   "group": "Status",
+   "packs": {
+    "ionicons": "rainy-outline",
+    "lucide": "cloud-drizzle",
+    "fluent": "weather_drizzle",
+    "tabler": "cloud-rain",
+    "phosphor": "cloud-rain",
+    "material": "rainy_light",
+    "bootstrap": "cloud-drizzle",
+    "iconoir": "rain",
+    "meteocons": "drizzle",
+    "weathericons": "wi-sprinkle"
+   },
+   "emoji": "🌦️",
+   "embedded": "weather_drizzle",
+   "substitute": null
+  },
+  {
+   "code": "F8E7",
+   "name": "weather-snow",
+   "group": "Status",
+   "packs": {
+    "ionicons": "snow-outline",
+    "lucide": "cloud-snow",
+    "fluent": "weather_snow",
+    "tabler": "cloud-snow",
+    "phosphor": "cloud-snow",
+    "material": "weather_snowy",
+    "bootstrap": "cloud-snow",
+    "iconoir": "snow",
+    "meteocons": "snow",
+    "weathericons": "wi-snow"
+   },
+   "emoji": "🌨️",
+   "embedded": "weather_snow",
+   "substitute": null
+  },
+  {
+   "code": "F8E8",
+   "name": "weather-sleet",
+   "group": "Status",
+   "packs": {
+    "ionicons": "snow-outline",
+    "lucide": "cloud-hail",
+    "fluent": "weather_rain_snow",
+    "tabler": "cloud-snow",
+    "phosphor": "cloud-snow",
+    "material": "rainy_snow",
+    "bootstrap": "cloud-sleet",
+    "iconoir": "snow",
+    "meteocons": "sleet",
+    "weathericons": "wi-sleet"
+   },
+   "emoji": "🌧️",
+   "embedded": "weather_rain_snow",
+   "substitute": null
+  },
+  {
+   "code": "F8E9",
+   "name": "weather-thunderstorm",
+   "group": "Status",
+   "packs": {
+    "ionicons": "thunderstorm-outline",
+    "lucide": "cloud-lightning",
+    "fluent": "weather_thunderstorm",
+    "tabler": "cloud-storm",
+    "phosphor": "cloud-lightning",
+    "material": "thunderstorm",
+    "bootstrap": "cloud-lightning-rain",
+    "iconoir": "thunderstorm",
+    "meteocons": "thunderstorms-rain",
+    "weathericons": "wi-thunderstorm"
+   },
+   "emoji": "⛈️",
+   "embedded": "weather_thunderstorm",
+   "substitute": null
+  },
+  {
+   "code": "F8EA",
+   "name": "weather-fog",
+   "group": "Status",
+   "packs": {
+    "ionicons": "cloud-outline",
+    "lucide": "cloud-fog",
+    "fluent": "weather_fog",
+    "tabler": "cloud-fog",
+    "phosphor": "cloud-fog",
+    "material": "foggy",
+    "bootstrap": "cloud-fog",
+    "iconoir": "fog",
+    "meteocons": "fog",
+    "weathericons": "wi-fog"
+   },
+   "emoji": "☁️",
+   "embedded": "weather_fog",
+   "substitute": null
+  },
+  {
+   "code": "E8D6",
+   "name": "music",
+   "group": "Media",
+   "packs": {
+    "ionicons": "musical-notes-outline",
+    "lucide": "music",
+    "fluent": "music_note_2",
+    "tabler": "music",
+    "phosphor": "music-notes",
+    "material": "music_note_2",
+    "bootstrap": "music-note",
+    "iconoir": "music-note",
+    "heroicons": "musical-note"
+   },
+   "emoji": "🎵",
+   "embedded": "music_note_2",
+   "substitute": null
+  },
+  {
+   "code": "E93C",
+   "name": "music-album",
+   "group": "Media",
+   "packs": {
+    "ionicons": "disc-outline",
+    "lucide": "disc-3",
+    "fluent": "album",
+    "tabler": "disc",
+    "phosphor": "disc",
+    "material": "album",
+    "bootstrap": "disc",
+    "iconoir": "album"
+   },
+   "emoji": "💿",
+   "embedded": "album",
+   "substitute": null
+  },
+  {
+   "code": "E768",
+   "name": "play",
+   "group": "Media",
+   "packs": {
+    "ionicons": "play-outline",
+    "lucide": "play",
+    "fluent": "play",
+    "tabler": "player-play",
+    "phosphor": "play",
+    "material": "play_arrow",
+    "bootstrap": "play",
+    "iconoir": "play",
+    "heroicons": "play"
+   },
+   "emoji": "▶",
+   "embedded": "play",
+   "substitute": null
+  },
+  {
+   "code": "E769",
+   "name": "pause",
+   "group": "Media",
+   "packs": {
+    "ionicons": "pause-outline",
+    "lucide": "pause",
+    "fluent": "pause",
+    "tabler": "player-pause",
+    "phosphor": "pause",
+    "material": "pause",
+    "bootstrap": "pause",
+    "iconoir": "pause",
+    "heroicons": "pause"
+   },
+   "emoji": "⏸",
+   "embedded": "pause",
+   "substitute": null
+  },
+  {
+   "code": "E71A",
+   "name": "stop",
+   "group": "Media",
+   "packs": {
+    "ionicons": "stop-outline",
+    "lucide": "square",
+    "fluent": "stop",
+    "tabler": "player-stop",
+    "phosphor": "stop",
+    "material": "stop",
+    "bootstrap": "stop",
+    "iconoir": "square",
+    "heroicons": "stop"
+   },
+   "emoji": "⏹",
+   "embedded": "stop",
+   "substitute": null
+  },
+  {
+   "code": "E892",
+   "name": "previous-track",
+   "group": "Media",
+   "packs": {
+    "ionicons": "play-skip-back-outline",
+    "lucide": "skip-back",
+    "fluent": "previous",
+    "tabler": "player-track-prev",
+    "phosphor": "skip-back",
+    "material": "skip_previous",
+    "bootstrap": "skip-backward",
+    "iconoir": "skip-prev",
+    "heroicons": "backward"
+   },
+   "emoji": "⏮",
+   "embedded": "previous",
+   "substitute": null
+  },
+  {
+   "code": "E893",
+   "name": "next-track",
+   "group": "Media",
+   "packs": {
+    "ionicons": "play-skip-forward-outline",
+    "lucide": "skip-forward",
+    "fluent": "next",
+    "tabler": "player-track-next",
+    "phosphor": "skip-forward",
+    "material": "skip_next",
+    "bootstrap": "skip-forward",
+    "iconoir": "skip-next",
+    "heroicons": "forward"
+   },
+   "emoji": "⏭",
+   "embedded": "next",
+   "substitute": null
+  },
+  {
+   "code": "E8B1",
+   "name": "shuffle",
+   "group": "Media",
+   "packs": {
+    "ionicons": "shuffle-outline",
+    "lucide": "shuffle",
+    "fluent": "arrow_shuffle",
+    "tabler": "arrows-shuffle",
+    "phosphor": "shuffle",
+    "material": "shuffle",
+    "bootstrap": "shuffle",
+    "iconoir": "shuffle",
+    "heroicons": "arrows-right-left"
+   },
+   "emoji": "🔀",
+   "embedded": "arrow_shuffle",
+   "substitute": null
+  },
+  {
+   "code": "EB9F",
+   "name": "cover",
+   "group": "Media",
+   "packs": {
+    "ionicons": "image-outline",
+    "lucide": "image",
+    "fluent": "image",
+    "tabler": "photo",
+    "phosphor": "image",
+    "material": "photo",
+    "bootstrap": "image",
+    "iconoir": "media-image",
+    "heroicons": "photo"
+   },
+   "emoji": "🖼",
+   "embedded": "image",
+   "substitute": null
+  },
+  {
+   "code": "EC4F",
+   "name": "lyrics",
+   "group": "Media",
+   "packs": {
+    "ionicons": "mic-circle-outline",
+    "lucide": "mic-vocal",
+    "fluent": "text_quote",
+    "tabler": "microphone-2",
+    "phosphor": "microphone-stage",
+    "material": "lyrics",
+    "bootstrap": "quote",
+    "iconoir": "quote",
+    "heroicons": "microphone"
+   },
+   "emoji": "🎤",
+   "embedded": "text_quote",
+   "substitute": null
+  },
+  {
+   "code": "E714",
+   "name": "video",
+   "group": "Media",
+   "packs": {
+    "ionicons": "videocam-outline",
+    "lucide": "video",
+    "fluent": "video",
+    "tabler": "video",
+    "phosphor": "video",
+    "material": "videocam",
+    "bootstrap": "camera-video",
+    "iconoir": "video-camera",
+    "heroicons": "video-camera"
+   },
+   "emoji": "🎬",
+   "embedded": "video",
+   "substitute": null
+  },
+  {
+   "code": "E9E9",
+   "name": "control-center",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "options-outline",
+    "lucide": "sliders-horizontal",
+    "fluent": "options",
+    "tabler": "adjustments-horizontal",
+    "phosphor": "sliders-horizontal",
+    "material": "sliders",
+    "bootstrap": "sliders",
+    "iconoir": "control-slider",
+    "heroicons": "adjustments-horizontal"
+   },
+   "emoji": "🎛",
+   "embedded": "options",
+   "substitute": null
+  },
+  {
+   "code": "E702",
+   "name": "bluetooth",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "bluetooth-outline",
+    "lucide": "bluetooth",
+    "fluent": "bluetooth",
+    "tabler": "bluetooth",
+    "phosphor": "bluetooth",
+    "material": "bluetooth",
+    "bootstrap": "bluetooth",
+    "iconoir": "bluetooth"
+   },
+   "emoji": null,
+   "embedded": "bluetooth",
+   "substitute": null
+  },
+  {
+   "code": "F08C",
+   "name": "night-light",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "moon-outline",
+    "lucide": "sun-moon",
+    "fluent": "weather_moon",
+    "tabler": "sun-moon",
+    "phosphor": "moon-stars",
+    "material": "moon_stars",
+    "bootstrap": "moon-stars",
+    "iconoir": "half-moon",
+    "heroicons": "moon"
+   },
+   "emoji": "🌙",
+   "embedded": "weather_moon",
+   "substitute": null
+  },
+  {
+   "code": "E88A",
+   "name": "hotspot",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "radio-outline",
+    "lucide": "radio-tower",
+    "fluent": "cellular_data_1",
+    "tabler": "antenna-bars-5",
+    "phosphor": "broadcast",
+    "material": "wifi_tethering",
+    "bootstrap": "broadcast",
+    "iconoir": "antenna",
+    "heroicons": "radio"
+   },
+   "emoji": "📡",
+   "embedded": "cellular_data_1",
+   "substitute": null
+  },
+  {
+   "code": "E709",
+   "name": "airplane",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "airplane-outline",
+    "lucide": "plane",
+    "fluent": "airplane",
+    "tabler": "plane",
+    "phosphor": "airplane",
+    "material": "flight",
+    "bootstrap": "airplane",
+    "iconoir": "airplane",
+    "heroicons": "paper-airplane"
+   },
+   "emoji": "✈",
+   "embedded": "airplane",
+   "substitute": null
+  },
+  {
+   "code": "E706",
+   "name": "brightness",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "sunny-outline",
+    "lucide": "sun",
+    "fluent": "weather_sunny",
+    "tabler": "sun",
+    "phosphor": "sun",
+    "material": "brightness_5",
+    "bootstrap": "sun",
+    "iconoir": "sun-light",
+    "heroicons": "sun"
+   },
+   "emoji": "🔆",
+   "embedded": "weather_sunny",
+   "substitute": null
+  },
+  {
+   "code": "EBC6",
+   "name": "project",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "tv-outline",
+    "lucide": "monitor-up",
+    "fluent": "cast",
+    "tabler": "screen-share",
+    "phosphor": "monitor",
+    "material": "screen_share",
+    "bootstrap": "cast",
+    "iconoir": "tv",
+    "heroicons": "tv"
+   },
+   "emoji": "📽",
+   "embedded": "cast",
+   "substitute": null
+  },
+  {
+   "code": "EC15",
+   "name": "cast",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "tv-outline",
+    "lucide": "cast",
+    "fluent": "cast",
+    "tabler": "cast",
+    "phosphor": "screencast",
+    "material": "cast",
+    "bootstrap": "cast",
+    "iconoir": "airplay",
+    "heroicons": "tv"
+   },
+   "emoji": "📺",
+   "embedded": "cast",
+   "substitute": null
+  },
+  {
+   "code": "E7F0",
+   "name": "captions",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "chatbox-outline",
+    "lucide": "captions",
+    "fluent": "closed_caption",
+    "tabler": "badge-cc",
+    "phosphor": "closed-captioning",
+    "material": "closed_caption",
+    "bootstrap": "badge-cc"
+   },
+   "emoji": "💬",
+   "embedded": "closed_caption",
+   "substitute": null
+  },
+  {
+   "code": "E776",
+   "name": "accessibility",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "accessibility-outline",
+    "lucide": "accessibility",
+    "fluent": "accessibility",
+    "tabler": "accessible",
+    "phosphor": "person-arms-spread",
+    "material": "accessibility",
+    "bootstrap": "universal-access",
+    "iconoir": "accessibility"
+   },
+   "emoji": "♿",
+   "embedded": "accessibility",
+   "substitute": null
+  },
+  {
+   "code": "E71E",
+   "name": "magnifier",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "search-outline",
+    "lucide": "zoom-in",
+    "fluent": "zoom_in",
+    "tabler": "zoom-in",
+    "phosphor": "magnifying-glass-plus",
+    "material": "zoom_in",
+    "bootstrap": "zoom-in",
+    "iconoir": "zoom-in",
+    "heroicons": "magnifying-glass-plus"
+   },
+   "emoji": "🔍",
+   "embedded": "zoom_in",
+   "substitute": null
+  },
+  {
+   "code": "EBC5",
+   "name": "narrator",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "ear-outline",
+    "lucide": "ear",
+    "fluent": "person_voice",
+    "tabler": "ear",
+    "phosphor": "ear",
+    "material": "hearing",
+    "bootstrap": "ear",
+    "iconoir": "sound-high",
+    "heroicons": "speaker-wave"
+   },
+   "emoji": "👂",
+   "embedded": "person_voice",
+   "substitute": null
+  },
+  {
+   "code": "E790",
+   "name": "color-filters",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "color-filter-outline",
+    "lucide": "palette",
+    "fluent": "color",
+    "tabler": "color-filter",
+    "phosphor": "palette",
+    "material": "palette",
+    "bootstrap": "palette",
+    "iconoir": "color-filter",
+    "heroicons": "swatch"
+   },
+   "emoji": "🎨",
+   "embedded": "color",
+   "substitute": null
+  },
+  {
+   "code": "E793",
+   "name": "dark-mode",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "contrast-outline",
+    "lucide": "moon",
+    "fluent": "weather_moon",
+    "tabler": "moon",
+    "phosphor": "moon",
+    "material": "dark_mode",
+    "bootstrap": "moon",
+    "iconoir": "half-moon",
+    "heroicons": "moon"
+   },
+   "emoji": "🌓",
+   "embedded": "weather_moon",
+   "substitute": null
+  },
+  {
+   "code": "E7A1",
+   "name": "light-and-dark",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "invert-mode-outline",
+    "lucide": "sun-moon",
+    "fluent": "dark_theme",
+    "tabler": "sun-moon",
+    "phosphor": "circle-half",
+    "material": "contrast",
+    "bootstrap": "circle-half",
+    "iconoir": "half-moon"
+   },
+   "emoji": "🌓",
+   "embedded": "dark_theme",
+   "substitute": null
+  },
+  {
+   "code": "E722",
+   "name": "screenshot",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "crop-outline",
+    "lucide": "scissors",
+    "fluent": "screenshot",
+    "tabler": "screenshot",
+    "phosphor": "scissors",
+    "material": "crop",
+    "bootstrap": "scissors",
+    "iconoir": "screenshot",
+    "heroicons": "scissors"
+   },
+   "emoji": "✂",
+   "embedded": "screenshot",
+   "substitute": null
+  },
+  {
+   "code": "E72E",
+   "name": "lock",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "lock-closed-outline",
+    "lucide": "lock",
+    "fluent": "lock_closed",
+    "tabler": "lock",
+    "phosphor": "lock",
+    "material": "lock",
+    "bootstrap": "lock",
+    "iconoir": "lock",
+    "heroicons": "lock-closed"
+   },
+   "emoji": "🔒",
+   "embedded": "lock_closed",
+   "substitute": null
+  },
+  {
+   "code": "E76E",
+   "name": "emoji",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "happy-outline",
+    "lucide": "smile",
+    "fluent": "emoji",
+    "tabler": "mood-smile",
+    "phosphor": "smiley",
+    "material": "mood",
+    "bootstrap": "emoji-smile",
+    "iconoir": "emoji",
+    "heroicons": "face-smile"
+   },
+   "emoji": "😀",
+   "embedded": "emoji",
+   "substitute": null
+  },
+  {
+   "code": "F0E3",
+   "name": "clipboard",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "clipboard-outline",
+    "lucide": "clipboard",
+    "fluent": "clipboard",
+    "tabler": "clipboard",
+    "phosphor": "clipboard",
+    "material": "content_paste",
+    "bootstrap": "clipboard",
+    "iconoir": "clipboard-check",
+    "heroicons": "clipboard"
+   },
+   "emoji": "📋",
+   "embedded": "clipboard",
+   "substitute": null
+  },
+  {
+   "code": "E9D9",
+   "name": "task-manager",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "pulse-outline",
+    "lucide": "activity",
+    "fluent": "pulse",
+    "tabler": "activity",
+    "phosphor": "pulse",
+    "material": "monitoring",
+    "bootstrap": "activity",
+    "iconoir": "activity",
+    "heroicons": "chart-bar"
+   },
+   "emoji": "📈",
+   "embedded": "pulse",
+   "substitute": null
+  },
+  {
+   "code": "E8EF",
+   "name": "calculator",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "calculator-outline",
+    "lucide": "calculator",
+    "fluent": "calculator",
+    "tabler": "calculator",
+    "phosphor": "calculator",
+    "material": "calculate",
+    "bootstrap": "calculator",
+    "iconoir": "calculator",
+    "heroicons": "calculator"
+   },
+   "emoji": "🧮",
+   "embedded": "calculator",
+   "substitute": null
+  },
+  {
+   "code": "EC50",
+   "name": "explorer",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "folder-outline",
+    "lucide": "folder",
+    "fluent": "folder",
+    "tabler": "folder",
+    "phosphor": "folder",
+    "material": "folder",
+    "bootstrap": "folder",
+    "iconoir": "folder",
+    "heroicons": "folder"
+   },
+   "emoji": "📁",
+   "embedded": "folder",
+   "substitute": null
+  },
+  {
+   "code": "E7F4",
+   "name": "desktop",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "desktop-outline",
+    "lucide": "monitor",
+    "fluent": "desktop",
+    "tabler": "device-desktop",
+    "phosphor": "monitor",
+    "material": "monitor",
+    "bootstrap": "display",
+    "iconoir": "computer",
+    "heroicons": "computer-desktop"
+   },
+   "emoji": "🖥",
+   "embedded": "desktop",
+   "substitute": null
+  },
+  {
+   "code": "E765",
+   "name": "keyboard",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "keypad-outline",
+    "lucide": "keyboard",
+    "fluent": "keyboard",
+    "tabler": "keyboard",
+    "phosphor": "keyboard",
+    "material": "keyboard",
+    "bootstrap": "keyboard"
+   },
+   "emoji": "⌨",
+   "embedded": "keyboard",
+   "substitute": null
+  },
+  {
+   "code": "EDA4",
+   "name": "touch-keyboard",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "hand-left-outline",
+    "lucide": "pointer",
+    "fluent": "tap_single",
+    "tabler": "hand-finger",
+    "phosphor": "hand-tap",
+    "material": "touch_app",
+    "bootstrap": "hand-index",
+    "iconoir": "one-finger-select-hand-gesture",
+    "heroicons": "cursor-arrow-ripple"
+   },
+   "emoji": "👆",
+   "embedded": "tap_single",
+   "substitute": null
+  },
+  {
+   "code": "E962",
+   "name": "mouse",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "navigate-outline",
+    "lucide": "mouse",
+    "tabler": "mouse",
+    "phosphor": "mouse",
+    "material": "mouse",
+    "bootstrap": "mouse",
+    "iconoir": "pc-mouse",
+    "heroicons": "cursor-arrow-rays"
+   },
+   "emoji": "🖱",
+   "embedded": "cursor_click",
+   "substitute": "o Fluent 1.1.343 não tem um mouse de 24 px; o mod deixa o da fonte"
+  },
+  {
+   "code": "E7F6",
+   "name": "headphones",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "headset-outline",
+    "lucide": "headphones",
+    "fluent": "headphones",
+    "tabler": "headphones",
+    "phosphor": "headphones",
+    "material": "headphones",
+    "bootstrap": "headphones",
+    "iconoir": "headset"
+   },
+   "emoji": "🎧",
+   "embedded": "headphones",
+   "substitute": null
+  },
+  {
+   "code": "E7F5",
+   "name": "speakers",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "volume-high-outline",
+    "lucide": "speaker",
+    "fluent": "speaker_2",
+    "tabler": "device-speaker",
+    "phosphor": "speaker-hifi",
+    "material": "speaker",
+    "bootstrap": "speaker",
+    "iconoir": "sound-high",
+    "heroicons": "speaker-wave"
+   },
+   "emoji": "🔈",
+   "embedded": "speaker_2",
+   "substitute": null
+  },
+  {
+   "code": "E7E8",
+   "name": "power",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "power-outline",
+    "lucide": "power",
+    "fluent": "power",
+    "tabler": "power",
+    "phosphor": "power",
+    "material": "power",
+    "bootstrap": "power",
+    "heroicons": "power"
+   },
+   "emoji": "🔌",
+   "embedded": "power",
+   "substitute": null
+  },
+  {
+   "code": "EC48",
+   "name": "power-mode",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "speedometer-outline",
+    "lucide": "gauge",
+    "fluent": "gauge",
+    "tabler": "gauge",
+    "phosphor": "gauge",
+    "material": "speed",
+    "bootstrap": "speedometer",
+    "iconoir": "dashboard-speed"
+   },
+   "emoji": "⚡",
+   "embedded": "gauge",
+   "substitute": null
+  },
+  {
+   "code": "E945",
+   "name": "lightning-bolt",
+   "group": "Controls",
+   "packs": {
+    "ionicons": "flash-outline",
+    "lucide": "zap",
+    "fluent": "flash",
+    "tabler": "bolt",
+    "phosphor": "lightning",
+    "material": "bolt",
+    "bootstrap": "lightning",
+    "iconoir": "flash",
+    "heroicons": "bolt"
+   },
+   "emoji": "⚡",
+   "embedded": "flash",
+   "substitute": null
+  },
+  {
+   "code": "E71D",
+   "name": "apps",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "apps-outline",
+    "lucide": "layout-grid",
+    "fluent": "apps",
+    "tabler": "layout-grid",
+    "phosphor": "grid-four",
+    "material": "apps",
+    "bootstrap": "grid",
+    "iconoir": "view-grid",
+    "heroicons": "squares-2x2"
+   },
+   "emoji": "📱",
+   "embedded": "apps",
+   "substitute": null
+  },
+  {
+   "code": "E712",
+   "name": "more",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "ellipsis-horizontal-outline",
+    "lucide": "ellipsis",
+    "fluent": "more_horizontal",
+    "tabler": "dots",
+    "phosphor": "dots-three",
+    "material": "more_horiz",
+    "bootstrap": "three-dots",
+    "iconoir": "more-horiz",
+    "heroicons": "ellipsis-horizontal"
+   },
+   "emoji": null,
+   "embedded": "more_horizontal",
+   "substitute": null
+  },
+  {
+   "code": "E70B",
+   "name": "notes",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "document-text-outline",
+    "lucide": "notebook-pen",
+    "fluent": "note",
+    "tabler": "note",
+    "phosphor": "note",
+    "material": "notes",
+    "bootstrap": "journal-text",
+    "iconoir": "notes",
+    "heroicons": "pencil-square"
+   },
+   "emoji": "📝",
+   "embedded": "note",
+   "substitute": null
+  },
+  {
+   "code": "E9D5",
+   "name": "tasks",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "checkbox-outline",
+    "lucide": "list-checks",
+    "fluent": "task_list_ltr",
+    "tabler": "checklist",
+    "phosphor": "list-checks",
+    "material": "checklist",
+    "bootstrap": "list-check",
+    "iconoir": "task-list",
+    "heroicons": "clipboard-document-check"
+   },
+   "emoji": "✅",
+   "embedded": "task_list_ltr",
+   "substitute": null
+  },
+  {
+   "code": "E895",
+   "name": "updates",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "cloud-download-outline",
+    "lucide": "refresh-cw",
+    "fluent": "arrow_sync",
+    "tabler": "refresh",
+    "phosphor": "arrows-clockwise",
+    "material": "refresh",
+    "bootstrap": "arrow-repeat",
+    "iconoir": "refresh",
+    "heroicons": "arrow-path"
+   },
+   "emoji": "🔄",
+   "embedded": "arrow_sync",
+   "substitute": null
+  },
+  {
+   "code": "E748",
+   "name": "profiles",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "people-outline",
+    "lucide": "users",
+    "fluent": "people",
+    "tabler": "users",
+    "phosphor": "users",
+    "material": "group",
+    "bootstrap": "people",
+    "iconoir": "group",
+    "heroicons": "users"
+   },
+   "emoji": "👥",
+   "embedded": "people",
+   "substitute": null
+  },
+  {
+   "code": "E774",
+   "name": "keyboard-language",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "language-outline",
+    "lucide": "languages",
+    "fluent": "translate",
+    "tabler": "language",
+    "phosphor": "translate",
+    "material": "language",
+    "bootstrap": "translate",
+    "iconoir": "language",
+    "heroicons": "language"
+   },
+   "emoji": "🌐",
+   "embedded": "translate",
+   "substitute": null
+  },
+  {
+   "code": "EA18",
+   "name": "privacy",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "shield-checkmark-outline",
+    "lucide": "shield",
+    "fluent": "shield",
+    "tabler": "shield",
+    "phosphor": "shield",
+    "material": "shield",
+    "bootstrap": "shield",
+    "iconoir": "shield",
+    "heroicons": "shield-check"
+   },
+   "emoji": "🛡",
+   "embedded": "shield",
+   "substitute": null
+  },
+  {
+   "code": "E88E",
+   "name": "drives",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "server-outline",
+    "lucide": "usb",
+    "fluent": "usb",
+    "tabler": "usb",
+    "phosphor": "usb",
+    "material": "usb",
+    "bootstrap": "usb",
+    "iconoir": "usb",
+    "heroicons": "server"
+   },
+   "emoji": "💾",
+   "embedded": "usb",
+   "substitute": null
+  },
+  {
+   "code": "E7C4",
+   "name": "desktops",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "albums-outline",
+    "lucide": "layers",
+    "fluent": "stack",
+    "tabler": "stack",
+    "phosphor": "stack",
+    "material": "layers",
+    "bootstrap": "layers",
+    "iconoir": "copy",
+    "heroicons": "rectangle-stack"
+   },
+   "emoji": "🗂",
+   "embedded": "stack",
+   "substitute": null
+  },
+  {
+   "code": "E8B7",
+   "name": "folders",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "folder-open-outline",
+    "lucide": "folder-open",
+    "fluent": "folder_open",
+    "tabler": "folder-open",
+    "phosphor": "folder-open",
+    "material": "folder_open",
+    "bootstrap": "folder2-open",
+    "iconoir": "folder",
+    "heroicons": "folder-open"
+   },
+   "emoji": "📂",
+   "embedded": "folder_open",
+   "substitute": null
+  },
+  {
+   "code": "E8B9",
+   "name": "wallpaper",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "image-outline",
+    "lucide": "image",
+    "fluent": "wallpaper",
+    "tabler": "wallpaper",
+    "phosphor": "image",
+    "material": "wallpaper",
+    "bootstrap": "image",
+    "iconoir": "media-image",
+    "heroicons": "photo"
+   },
+   "emoji": "🖼",
+   "embedded": "wallpaper",
+   "substitute": null
+  },
+  {
+   "code": "EC4A",
+   "name": "network-speed",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "speedometer-outline",
+    "lucide": "gauge",
+    "fluent": "gauge",
+    "tabler": "gauge",
+    "phosphor": "gauge",
+    "material": "speed",
+    "bootstrap": "speedometer",
+    "iconoir": "dashboard-speed"
+   },
+   "emoji": "📶",
+   "embedded": "gauge",
+   "substitute": null
+  },
+  {
+   "code": "E909",
+   "name": "world-clocks",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "globe-outline",
+    "lucide": "globe",
+    "fluent": "globe",
+    "tabler": "globe",
+    "phosphor": "globe",
+    "material": "globe",
+    "bootstrap": "globe",
+    "iconoir": "globe",
+    "heroicons": "globe-alt"
+   },
+   "emoji": "🌍",
+   "embedded": "globe",
+   "substitute": null
+  },
+  {
+   "code": "E916",
+   "name": "timer",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "timer-outline",
+    "lucide": "timer",
+    "fluent": "timer",
+    "tabler": "hourglass",
+    "phosphor": "timer",
+    "material": "timer",
+    "bootstrap": "hourglass",
+    "iconoir": "timer",
+    "heroicons": "clock"
+   },
+   "emoji": "⏱",
+   "embedded": "timer",
+   "substitute": null
+  },
+  {
+   "code": "E74D",
+   "name": "recycle-bin",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "trash-outline",
+    "lucide": "trash-2",
+    "fluent": "delete",
+    "tabler": "trash",
+    "phosphor": "trash",
+    "material": "delete",
+    "bootstrap": "trash",
+    "iconoir": "trash",
+    "heroicons": "trash"
+   },
+   "emoji": "🗑",
+   "embedded": "delete",
+   "substitute": null
+  },
+  {
+   "code": "ECAA",
+   "name": "focused-app",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "browsers-outline",
+    "lucide": "app-window",
+    "fluent": "window",
+    "tabler": "app-window",
+    "phosphor": "app-window",
+    "material": "window",
+    "bootstrap": "window",
+    "iconoir": "app-window",
+    "heroicons": "window"
+   },
+   "emoji": "🪟",
+   "embedded": "window",
+   "substitute": null
+  },
+  {
+   "code": "E9F5",
+   "name": "komorebi",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "grid-outline",
+    "lucide": "layout-dashboard",
+    "fluent": "grid",
+    "tabler": "layout-dashboard",
+    "phosphor": "layout",
+    "material": "dashboard",
+    "bootstrap": "grid",
+    "iconoir": "dashboard",
+    "heroicons": "squares-2x2"
+   },
+   "emoji": null,
+   "embedded": "grid",
+   "substitute": null
+  },
+  {
+   "code": "E80A",
+   "name": "komorebi-layout",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "grid-outline",
+    "lucide": "layout-grid",
+    "fluent": "grid",
+    "tabler": "layout-grid",
+    "phosphor": "grid-four",
+    "material": "view_quilt",
+    "bootstrap": "grid",
+    "iconoir": "view-grid",
+    "heroicons": "squares-2x2"
+   },
+   "emoji": null,
+   "embedded": "grid",
+   "substitute": null
+  },
+  {
+   "code": "F246",
+   "name": "widgets",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "apps-outline",
+    "lucide": "layout-panel-top",
+    "fluent": "apps",
+    "tabler": "layout-dashboard",
+    "phosphor": "squares-four",
+    "material": "widgets",
+    "bootstrap": "grid-1x2",
+    "iconoir": "dashboard",
+    "heroicons": "squares-plus"
+   },
+   "emoji": null,
+   "embedded": "apps",
+   "substitute": null
+  },
+  {
+   "code": "EEA1",
+   "name": "cpu",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "hardware-chip-outline",
+    "lucide": "cpu",
+    "fluent": "developer_board",
+    "tabler": "cpu",
+    "phosphor": "cpu",
+    "material": "memory",
+    "bootstrap": "cpu",
+    "iconoir": "cpu",
+    "heroicons": "cpu-chip"
+   },
+   "emoji": null,
+   "embedded": "developer_board",
+   "substitute": null
+  },
+  {
+   "code": "E7E7",
+   "name": "notification",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "notifications-outline",
+    "lucide": "bell-dot",
+    "fluent": "alert_badge",
+    "tabler": "bell-ringing",
+    "phosphor": "bell-ringing",
+    "material": "notification_important",
+    "bootstrap": "bell",
+    "iconoir": "bell-notification",
+    "heroicons": "bell-alert"
+   },
+   "emoji": "🔔",
+   "embedded": "alert_badge",
+   "substitute": null
+  },
+  {
+   "code": "EA86",
+   "name": "puzzle",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "extension-puzzle-outline",
+    "lucide": "puzzle",
+    "fluent": "puzzle_piece",
+    "tabler": "puzzle",
+    "phosphor": "puzzle-piece",
+    "material": "extension",
+    "bootstrap": "puzzle",
+    "iconoir": "puzzle",
+    "heroicons": "puzzle-piece"
+   },
+   "emoji": "🧩",
+   "embedded": "puzzle_piece",
+   "substitute": null
+  },
+  {
+   "code": "E713",
+   "name": "settings",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "settings-outline",
+    "lucide": "settings",
+    "fluent": "settings",
+    "tabler": "settings",
+    "phosphor": "gear",
+    "material": "settings",
+    "bootstrap": "gear",
+    "iconoir": "settings",
+    "heroicons": "cog-6-tooth"
+   },
+   "emoji": "⚙",
+   "embedded": "settings",
+   "substitute": null
+  },
+  {
+   "code": "E718",
+   "name": "pin",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "pin-outline",
+    "lucide": "pin",
+    "fluent": "pin",
+    "tabler": "pin",
+    "phosphor": "push-pin",
+    "material": "pin",
+    "bootstrap": "pin",
+    "iconoir": "pin"
+   },
+   "emoji": "📌",
+   "embedded": "pin",
+   "substitute": null
+  },
+  {
+   "code": "E77A",
+   "name": "unpin",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "pin",
+    "lucide": "pin-off",
+    "fluent": "pin_off",
+    "tabler": "pinned-off",
+    "phosphor": "push-pin-slash",
+    "material": "keep_off",
+    "bootstrap": "pin-fill",
+    "iconoir": "pin-slash"
+   },
+   "emoji": null,
+   "embedded": "pin_off",
+   "substitute": null
+  },
+  {
+   "code": "E70E",
+   "name": "chevron-up",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "chevron-up-outline",
+    "lucide": "chevron-up",
+    "fluent": "chevron_up",
+    "tabler": "chevron-up",
+    "phosphor": "caret-up",
+    "material": "keyboard_arrow_up",
+    "bootstrap": "chevron-up",
+    "iconoir": "nav-arrow-up",
+    "heroicons": "chevron-up"
+   },
+   "emoji": null,
+   "embedded": "chevron_up",
+   "substitute": null
+  },
+  {
+   "code": "E70D",
+   "name": "chevron-down",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "chevron-down-outline",
+    "lucide": "chevron-down",
+    "fluent": "chevron_down",
+    "tabler": "chevron-down",
+    "phosphor": "caret-down",
+    "material": "keyboard_arrow_down",
+    "bootstrap": "chevron-down",
+    "iconoir": "nav-arrow-down",
+    "heroicons": "chevron-down"
+   },
+   "emoji": null,
+   "embedded": "chevron_down",
+   "substitute": null
+  },
+  {
+   "code": "E76B",
+   "name": "chevron-left",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "chevron-back-outline",
+    "lucide": "chevron-left",
+    "fluent": "chevron_left",
+    "tabler": "chevron-left",
+    "phosphor": "caret-left",
+    "material": "chevron_left",
+    "bootstrap": "chevron-left",
+    "iconoir": "nav-arrow-left",
+    "heroicons": "chevron-left"
+   },
+   "emoji": null,
+   "embedded": "chevron_left",
+   "substitute": null
+  },
+  {
+   "code": "E76C",
+   "name": "chevron-right",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "chevron-forward-outline",
+    "lucide": "chevron-right",
+    "fluent": "chevron_right",
+    "tabler": "chevron-right",
+    "phosphor": "caret-right",
+    "material": "chevron_right",
+    "bootstrap": "chevron-right",
+    "iconoir": "nav-arrow-right",
+    "heroicons": "chevron-right"
+   },
+   "emoji": null,
+   "embedded": "chevron_right",
+   "substitute": null
+  },
+  {
+   "code": "E74A",
+   "name": "up",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "arrow-up-outline",
+    "lucide": "arrow-up",
+    "fluent": "arrow_up",
+    "tabler": "arrow-up",
+    "phosphor": "arrow-up",
+    "material": "arrow_upward",
+    "bootstrap": "arrow-up",
+    "iconoir": "arrow-up",
+    "heroicons": "arrow-up"
+   },
+   "emoji": "⬆",
+   "embedded": "arrow_up",
+   "substitute": null
+  },
+  {
+   "code": "E74B",
+   "name": "down",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "arrow-down-outline",
+    "lucide": "arrow-down",
+    "fluent": "arrow_down",
+    "tabler": "arrow-down",
+    "phosphor": "arrow-down",
+    "material": "arrow_downward",
+    "bootstrap": "arrow-down",
+    "iconoir": "arrow-down",
+    "heroicons": "arrow-down"
+   },
+   "emoji": "⬇",
+   "embedded": "arrow_down",
+   "substitute": null
+  },
+  {
+   "code": "E72B",
+   "name": "back",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "arrow-back-outline",
+    "lucide": "arrow-left",
+    "fluent": "arrow_left",
+    "tabler": "arrow-left",
+    "phosphor": "arrow-left",
+    "material": "arrow_left",
+    "bootstrap": "arrow-left",
+    "iconoir": "arrow-left",
+    "heroicons": "arrow-left"
+   },
+   "emoji": "⬅",
+   "embedded": "arrow_left",
+   "substitute": null
+  },
+  {
+   "code": "E711",
+   "name": "close",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "close-outline",
+    "lucide": "x",
+    "fluent": "dismiss",
+    "tabler": "x",
+    "phosphor": "x",
+    "material": "close",
+    "bootstrap": "x",
+    "iconoir": "x",
+    "heroicons": "x-mark"
+   },
+   "emoji": "❌",
+   "embedded": "dismiss",
+   "substitute": null
+  },
+  {
+   "code": "E89F",
+   "name": "close-pane",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "close-circle-outline",
+    "lucide": "panel-right-close",
+    "fluent": "panel_right_contract",
+    "tabler": "layout-sidebar-right-collapse",
+    "phosphor": "x-circle",
+    "material": "right_panel_close",
+    "bootstrap": "x-circle",
+    "iconoir": "sidebar-collapse",
+    "heroicons": "x-circle"
+   },
+   "emoji": null,
+   "embedded": "panel_right_contract",
+   "substitute": null
+  },
+  {
+   "code": "E894",
+   "name": "clear",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "close-outline",
+    "lucide": "x",
+    "fluent": "dismiss",
+    "tabler": "x",
+    "phosphor": "x",
+    "material": "close",
+    "bootstrap": "x",
+    "iconoir": "x",
+    "heroicons": "x-mark"
+   },
+   "emoji": "❌",
+   "embedded": "dismiss",
+   "substitute": null
+  },
+  {
+   "code": "E73E",
+   "name": "check",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "checkmark-outline",
+    "lucide": "check",
+    "fluent": "check",
+    "tabler": "check",
+    "phosphor": "check",
+    "material": "check",
+    "bootstrap": "check",
+    "iconoir": "check",
+    "heroicons": "check"
+   },
+   "emoji": "✔",
+   "embedded": "checkmark",
+   "substitute": "no Fluent 1.1.343 'check' é um cheque bancário; o mod tem o mesmo erro"
+  },
+  {
+   "code": "E710",
+   "name": "add",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "add-outline",
+    "lucide": "plus",
+    "fluent": "add",
+    "tabler": "plus",
+    "phosphor": "plus",
+    "material": "add",
+    "bootstrap": "plus",
+    "iconoir": "plus",
+    "heroicons": "plus"
+   },
+   "emoji": "➕",
+   "embedded": "add",
+   "substitute": null
+  },
+  {
+   "code": "E738",
+   "name": "remove",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "remove-outline",
+    "lucide": "minus",
+    "fluent": "subtract",
+    "tabler": "minus",
+    "phosphor": "minus",
+    "material": "remove",
+    "bootstrap": "subtract",
+    "iconoir": "minus",
+    "heroicons": "minus"
+   },
+   "emoji": "➖",
+   "embedded": "subtract",
+   "substitute": null
+  },
+  {
+   "code": "E70F",
+   "name": "edit",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "create-outline",
+    "lucide": "pencil",
+    "fluent": "edit",
+    "tabler": "pencil",
+    "phosphor": "pencil",
+    "material": "edit",
+    "bootstrap": "pencil",
+    "iconoir": "edit",
+    "heroicons": "pencil"
+   },
+   "emoji": "✏",
+   "embedded": "edit",
+   "substitute": null
+  },
+  {
+   "code": "E8C8",
+   "name": "copy",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "copy-outline",
+    "lucide": "copy",
+    "fluent": "copy",
+    "tabler": "copy",
+    "phosphor": "copy",
+    "material": "content_copy",
+    "bootstrap": "copy",
+    "iconoir": "copy",
+    "heroicons": "document-duplicate"
+   },
+   "emoji": null,
+   "embedded": "copy",
+   "substitute": null
+  },
+  {
+   "code": "E77F",
+   "name": "paste",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "clipboard-outline",
+    "lucide": "clipboard-paste",
+    "fluent": "clipboard_paste",
+    "tabler": "clipboard-copy",
+    "phosphor": "clipboard-text",
+    "material": "content_paste",
+    "bootstrap": "clipboard",
+    "iconoir": "paste-clipboard",
+    "heroicons": "clipboard"
+   },
+   "emoji": "📋",
+   "embedded": "clipboard_paste",
+   "substitute": null
+  },
+  {
+   "code": "E724",
+   "name": "send",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "send-outline",
+    "lucide": "send",
+    "fluent": "send",
+    "tabler": "send",
+    "phosphor": "paper-plane-right",
+    "material": "send",
+    "bootstrap": "send",
+    "iconoir": "send",
+    "heroicons": "paper-airplane"
+   },
+   "emoji": "📨",
+   "embedded": "send",
+   "substitute": null
+  },
+  {
+   "code": "E72C",
+   "name": "reload",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "reload-outline",
+    "lucide": "rotate-cw",
+    "fluent": "arrow_clockwise",
+    "tabler": "refresh",
+    "phosphor": "arrow-clockwise",
+    "material": "refresh",
+    "bootstrap": "arrow-clockwise",
+    "iconoir": "refresh",
+    "heroicons": "arrow-path"
+   },
+   "emoji": "🔄",
+   "embedded": "arrow_clockwise",
+   "substitute": null
+  },
+  {
+   "code": "E7A7",
+   "name": "undo",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "arrow-undo-outline",
+    "lucide": "undo-2",
+    "fluent": "arrow_undo",
+    "tabler": "arrow-back-up",
+    "phosphor": "arrow-u-up-left",
+    "material": "undo",
+    "bootstrap": "arrow-counterclockwise",
+    "iconoir": "undo",
+    "heroicons": "arrow-uturn-left"
+   },
+   "emoji": "↩",
+   "embedded": "arrow_undo",
+   "substitute": null
+  },
+  {
+   "code": "E7B3",
+   "name": "show",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "eye-outline",
+    "lucide": "eye",
+    "fluent": "eye",
+    "tabler": "eye",
+    "phosphor": "eye",
+    "material": "visibility",
+    "bootstrap": "eye",
+    "iconoir": "eye",
+    "heroicons": "eye"
+   },
+   "emoji": "👁",
+   "embedded": "eye",
+   "substitute": null
+  },
+  {
+   "code": "ED1A",
+   "name": "hide",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "eye-off-outline",
+    "lucide": "eye-off",
+    "fluent": "eye_off",
+    "tabler": "eye-off",
+    "phosphor": "eye-slash",
+    "material": "visibility_off",
+    "bootstrap": "eye-slash",
+    "iconoir": "eye-closed",
+    "heroicons": "eye-slash"
+   },
+   "emoji": null,
+   "embedded": "eye_off",
+   "substitute": null
+  },
+  {
+   "code": "E721",
+   "name": "search",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "search-outline",
+    "lucide": "search",
+    "fluent": "search",
+    "tabler": "search",
+    "phosphor": "magnifying-glass",
+    "material": "search",
+    "bootstrap": "search",
+    "iconoir": "search",
+    "heroicons": "magnifying-glass"
+   },
+   "emoji": "🔎",
+   "embedded": "search",
+   "substitute": null
+  },
+  {
+   "code": "E71C",
+   "name": "filter",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "filter-outline",
+    "lucide": "filter",
+    "fluent": "filter",
+    "tabler": "filter",
+    "phosphor": "funnel",
+    "material": "filter",
+    "bootstrap": "filter",
+    "iconoir": "filter",
+    "heroicons": "funnel"
+   },
+   "emoji": null,
+   "embedded": "filter",
+   "substitute": null
+  },
+  {
+   "code": "E8CB",
+   "name": "sort",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "swap-vertical-outline",
+    "lucide": "arrow-down-up",
+    "fluent": "arrow_sort",
+    "tabler": "arrows-sort",
+    "phosphor": "sort-ascending",
+    "material": "sort",
+    "bootstrap": "arrow-down-up",
+    "iconoir": "sort",
+    "heroicons": "arrows-up-down"
+   },
+   "emoji": null,
+   "embedded": "arrow_sort",
+   "substitute": null
+  },
+  {
+   "code": "E71B",
+   "name": "link",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "link-outline",
+    "lucide": "link",
+    "fluent": "link",
+    "tabler": "link",
+    "phosphor": "link",
+    "material": "link",
+    "bootstrap": "link",
+    "iconoir": "link",
+    "heroicons": "link"
+   },
+   "emoji": "🔗",
+   "embedded": "link",
+   "substitute": null
+  },
+  {
+   "code": "E8A7",
+   "name": "open-in-new-window",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "open-outline",
+    "lucide": "external-link",
+    "fluent": "open",
+    "tabler": "external-link",
+    "phosphor": "arrow-square-out",
+    "material": "open_in_new",
+    "bootstrap": "box-arrow-up-right",
+    "iconoir": "open-new-window",
+    "heroicons": "arrow-top-right-on-square"
+   },
+   "emoji": null,
+   "embedded": "open",
+   "substitute": null
+  },
+  {
+   "code": "E740",
+   "name": "full-screen",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "expand-outline",
+    "lucide": "maximize",
+    "fluent": "maximize",
+    "tabler": "maximize",
+    "phosphor": "corners-out",
+    "material": "maximize",
+    "bootstrap": "arrows-fullscreen",
+    "iconoir": "maximize",
+    "heroicons": "arrows-pointing-out"
+   },
+   "emoji": null,
+   "embedded": "maximize",
+   "substitute": null
+  },
+  {
+   "code": "E921",
+   "name": "minimize",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "remove-outline",
+    "lucide": "minus",
+    "fluent": "subtract",
+    "tabler": "minus",
+    "phosphor": "minus",
+    "material": "remove",
+    "bootstrap": "subtract",
+    "iconoir": "minus",
+    "heroicons": "minus"
+   },
+   "emoji": null,
+   "embedded": "subtract",
+   "substitute": null
+  },
+  {
+   "code": "E734",
+   "name": "favorite-star",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "star-outline",
+    "lucide": "star",
+    "fluent": "star",
+    "tabler": "star",
+    "phosphor": "star",
+    "material": "star",
+    "bootstrap": "star",
+    "iconoir": "star",
+    "heroicons": "star"
+   },
+   "emoji": "⭐",
+   "embedded": "star",
+   "substitute": null
+  },
+  {
+   "code": "E735",
+   "name": "favorite-star-fill",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "star",
+    "lucide": "star",
+    "fluent": "star",
+    "tabler": "star",
+    "phosphor": "star",
+    "material": "star",
+    "bootstrap": "star",
+    "iconoir": "star",
+    "heroicons": "star"
+   },
+   "emoji": "⭐",
+   "embedded": "star",
+   "substitute": null
+  },
+  {
+   "code": "EB51",
+   "name": "heart",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "heart-outline",
+    "lucide": "heart",
+    "fluent": "heart",
+    "tabler": "heart",
+    "phosphor": "heart",
+    "material": "favorite",
+    "bootstrap": "heart",
+    "iconoir": "heart",
+    "heroicons": "heart"
+   },
+   "emoji": "❤",
+   "embedded": "heart",
+   "substitute": null
+  },
+  {
+   "code": "E7C1",
+   "name": "flag",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "flag-outline",
+    "lucide": "flag",
+    "fluent": "flag",
+    "tabler": "flag",
+    "phosphor": "flag",
+    "material": "flag",
+    "bootstrap": "flag",
+    "iconoir": "triangle-flag",
+    "heroicons": "flag"
+   },
+   "emoji": "🚩",
+   "embedded": "flag",
+   "substitute": null
+  },
+  {
+   "code": "E7BA",
+   "name": "warning",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "warning-outline",
+    "lucide": "triangle-alert",
+    "fluent": "warning",
+    "tabler": "alert-triangle",
+    "phosphor": "warning",
+    "material": "warning",
+    "bootstrap": "exclamation-triangle",
+    "iconoir": "warning-triangle",
+    "heroicons": "exclamation-triangle"
+   },
+   "emoji": "⚠",
+   "embedded": "warning",
+   "substitute": null
+  },
+  {
+   "code": "E946",
+   "name": "info",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "information-circle-outline",
+    "lucide": "info",
+    "fluent": "info",
+    "tabler": "info-circle",
+    "phosphor": "info",
+    "material": "info",
+    "bootstrap": "info",
+    "iconoir": "info-circle",
+    "heroicons": "information-circle"
+   },
+   "emoji": "ℹ",
+   "embedded": "info",
+   "substitute": null
+  },
+  {
+   "code": "E896",
+   "name": "download",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "download-outline",
+    "lucide": "download",
+    "fluent": "arrow_download",
+    "tabler": "download",
+    "phosphor": "download",
+    "material": "download",
+    "bootstrap": "download",
+    "iconoir": "download",
+    "heroicons": "arrow-down-tray"
+   },
+   "emoji": "📥",
+   "embedded": "arrow_download",
+   "substitute": null
+  },
+  {
+   "code": "E838",
+   "name": "folder-open",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "folder-open-outline",
+    "lucide": "folder-open",
+    "fluent": "folder_open",
+    "tabler": "folder-open",
+    "phosphor": "folder-open",
+    "material": "folder_open",
+    "bootstrap": "folder2-open",
+    "iconoir": "folder",
+    "heroicons": "folder-open"
+   },
+   "emoji": "📂",
+   "embedded": "folder_open",
+   "substitute": null
+  },
+  {
+   "code": "E8F4",
+   "name": "new-folder",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "folder-outline",
+    "lucide": "folder-plus",
+    "fluent": "folder_add",
+    "tabler": "folder-plus",
+    "phosphor": "folder-plus",
+    "material": "create_new_folder",
+    "bootstrap": "folder-plus",
+    "iconoir": "folder-plus",
+    "heroicons": "folder-plus"
+   },
+   "emoji": "📁",
+   "embedded": "folder_add",
+   "substitute": null
+  },
+  {
+   "code": "E8A5",
+   "name": "document",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "document-outline",
+    "lucide": "file",
+    "fluent": "document",
+    "tabler": "file",
+    "phosphor": "file",
+    "material": "description",
+    "bootstrap": "file",
+    "iconoir": "page",
+    "heroicons": "document"
+   },
+   "emoji": "📄",
+   "embedded": "document",
+   "substitute": null
+  },
+  {
+   "code": "E7C3",
+   "name": "page",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "document-outline",
+    "lucide": "file-text",
+    "fluent": "document_text",
+    "tabler": "file-text",
+    "phosphor": "file-text",
+    "material": "description",
+    "bootstrap": "file-text",
+    "iconoir": "page",
+    "heroicons": "document-text"
+   },
+   "emoji": "📄",
+   "embedded": "document_text",
+   "substitute": null
+  },
+  {
+   "code": "E91B",
+   "name": "photo",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "image-outline",
+    "lucide": "image",
+    "fluent": "image",
+    "tabler": "photo",
+    "phosphor": "image",
+    "material": "photo",
+    "bootstrap": "image",
+    "iconoir": "media-image",
+    "heroicons": "photo"
+   },
+   "emoji": "🖼",
+   "embedded": "image",
+   "substitute": null
+  },
+  {
+   "code": "E8F1",
+   "name": "library",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "library-outline",
+    "lucide": "library",
+    "fluent": "library",
+    "tabler": "library",
+    "phosphor": "books",
+    "material": "local_library",
+    "bootstrap": "book",
+    "iconoir": "book-stack",
+    "heroicons": "book-open"
+   },
+   "emoji": "📚",
+   "embedded": "library",
+   "substitute": null
+  },
+  {
+   "code": "E715",
+   "name": "mail",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "mail-outline",
+    "lucide": "mail",
+    "fluent": "mail",
+    "tabler": "mail",
+    "phosphor": "envelope",
+    "material": "mail",
+    "bootstrap": "envelope",
+    "iconoir": "mail",
+    "heroicons": "envelope"
+   },
+   "emoji": "📧",
+   "embedded": "mail",
+   "substitute": null
+  },
+  {
+   "code": "E8BD",
+   "name": "message",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "chatbubble-outline",
+    "lucide": "message-square",
+    "fluent": "chat",
+    "tabler": "message",
+    "phosphor": "chat",
+    "material": "chat",
+    "bootstrap": "chat",
+    "iconoir": "message",
+    "heroicons": "chat-bubble-left"
+   },
+   "emoji": "💬",
+   "embedded": "chat",
+   "substitute": null
+  },
+  {
+   "code": "E716",
+   "name": "people",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "people-outline",
+    "lucide": "users",
+    "fluent": "people",
+    "tabler": "users",
+    "phosphor": "users",
+    "material": "group",
+    "bootstrap": "people",
+    "iconoir": "group",
+    "heroicons": "users"
+   },
+   "emoji": "👥",
+   "embedded": "people",
+   "substitute": null
+  },
+  {
+   "code": "E77B",
+   "name": "contact",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "person-outline",
+    "lucide": "user",
+    "fluent": "person",
+    "tabler": "user",
+    "phosphor": "user",
+    "material": "person",
+    "bootstrap": "person",
+    "iconoir": "user",
+    "heroicons": "user"
+   },
+   "emoji": "👤",
+   "embedded": "person",
+   "substitute": null
+  },
+  {
+   "code": "E80F",
+   "name": "home",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "home-outline",
+    "lucide": "house",
+    "fluent": "home",
+    "tabler": "home",
+    "phosphor": "house",
+    "material": "house",
+    "bootstrap": "house",
+    "iconoir": "home",
+    "heroicons": "home"
+   },
+   "emoji": "🏠",
+   "embedded": "home",
+   "substitute": null
+  },
+  {
+   "code": "E81C",
+   "name": "history",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "time-outline",
+    "lucide": "history",
+    "fluent": "history",
+    "tabler": "history",
+    "phosphor": "clock-counter-clockwise",
+    "material": "history",
+    "bootstrap": "clock-history",
+    "iconoir": "clock-rotate-right",
+    "heroicons": "clock"
+   },
+   "emoji": "🕒",
+   "embedded": "history",
+   "substitute": null
+  },
+  {
+   "code": "E707",
+   "name": "map-pin",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "location-outline",
+    "lucide": "map-pin",
+    "fluent": "location",
+    "tabler": "map-pin",
+    "phosphor": "map-pin",
+    "material": "location_on",
+    "bootstrap": "geo-alt",
+    "iconoir": "map-pin",
+    "heroicons": "map-pin"
+   },
+   "emoji": "📍",
+   "embedded": "location",
+   "substitute": null
+  },
+  {
+   "code": "E81D",
+   "name": "location",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "navigate-outline",
+    "lucide": "locate",
+    "fluent": "my_location",
+    "tabler": "current-location",
+    "phosphor": "crosshair",
+    "material": "my_location",
+    "bootstrap": "crosshair",
+    "iconoir": "compass",
+    "heroicons": "map-pin"
+   },
+   "emoji": "📍",
+   "embedded": "my_location",
+   "substitute": null
+  },
+  {
+   "code": "E81E",
+   "name": "map-layers",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "layers-outline",
+    "lucide": "layers",
+    "fluent": "stack",
+    "tabler": "stack",
+    "phosphor": "stack",
+    "material": "layers",
+    "bootstrap": "layers",
+    "iconoir": "map",
+    "heroicons": "rectangle-stack"
+   },
+   "emoji": "🗺",
+   "embedded": "stack",
+   "substitute": null
+  },
+  {
+   "code": "E8EC",
+   "name": "tag",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "pricetag-outline",
+    "lucide": "tag",
+    "fluent": "tag",
+    "tabler": "tag",
+    "phosphor": "tag",
+    "material": "tag",
+    "bootstrap": "tag",
+    "iconoir": "label",
+    "heroicons": "tag"
+   },
+   "emoji": "🏷",
+   "embedded": "tag",
+   "substitute": null
+  },
+  {
+   "code": "E719",
+   "name": "shop",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "bag-handle-outline",
+    "lucide": "shopping-bag",
+    "fluent": "shopping_bag",
+    "tabler": "shopping-bag",
+    "phosphor": "shopping-bag",
+    "material": "shopping_bag",
+    "bootstrap": "bag",
+    "iconoir": "shopping-bag",
+    "heroicons": "shopping-bag"
+   },
+   "emoji": "🛍",
+   "embedded": "shopping_bag",
+   "substitute": null
+  },
+  {
+   "code": "E7FC",
+   "name": "game",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "game-controller-outline",
+    "lucide": "gamepad-2",
+    "fluent": "games",
+    "tabler": "device-gamepad-2",
+    "phosphor": "game-controller",
+    "material": "sports_esports",
+    "bootstrap": "controller",
+    "iconoir": "gamepad"
+   },
+   "emoji": "🎮",
+   "embedded": "games",
+   "substitute": null
+  },
+  {
+   "code": "E825",
+   "name": "bank",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "card-outline",
+    "lucide": "landmark",
+    "fluent": "building_bank",
+    "tabler": "building-bank",
+    "phosphor": "bank",
+    "material": "account_balance",
+    "bootstrap": "bank",
+    "iconoir": "bank",
+    "heroicons": "building-library"
+   },
+   "emoji": "🏦",
+   "embedded": "building_bank",
+   "substitute": null
+  },
+  {
+   "code": "E821",
+   "name": "work",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "briefcase-outline",
+    "lucide": "briefcase",
+    "fluent": "briefcase",
+    "tabler": "briefcase",
+    "phosphor": "briefcase",
+    "material": "work",
+    "bootstrap": "briefcase",
+    "iconoir": "suitcase",
+    "heroicons": "briefcase"
+   },
+   "emoji": "💼",
+   "embedded": "briefcase",
+   "substitute": null
+  },
+  {
+   "code": "E7BE",
+   "name": "education",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "school-outline",
+    "lucide": "graduation-cap",
+    "fluent": "hat_graduation",
+    "tabler": "school",
+    "phosphor": "graduation-cap",
+    "material": "school",
+    "bootstrap": "mortarboard",
+    "iconoir": "graduation-cap",
+    "heroicons": "academic-cap"
+   },
+   "emoji": "🎓",
+   "embedded": "hat_graduation",
+   "substitute": null
+  },
+  {
+   "code": "E789",
+   "name": "megaphone",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "megaphone-outline",
+    "lucide": "megaphone",
+    "fluent": "megaphone",
+    "tabler": "speakerphone",
+    "phosphor": "megaphone",
+    "material": "campaign",
+    "bootstrap": "megaphone",
+    "iconoir": "megaphone",
+    "heroicons": "megaphone"
+   },
+   "emoji": "📣",
+   "embedded": "megaphone",
+   "substitute": null
+  },
+  {
+   "code": "E7C2",
+   "name": "move",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "move-outline",
+    "lucide": "move",
+    "fluent": "arrow_move",
+    "tabler": "arrows-move",
+    "phosphor": "arrows-out-cardinal",
+    "material": "move",
+    "bootstrap": "arrows-move",
+    "iconoir": "drag",
+    "heroicons": "arrows-pointing-out"
+   },
+   "emoji": null,
+   "embedded": "arrow_move",
+   "substitute": null
+  },
+  {
+   "code": "EBE8",
+   "name": "bug",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "bug-outline",
+    "lucide": "bug",
+    "fluent": "bug",
+    "tabler": "bug",
+    "phosphor": "bug",
+    "material": "bug_report",
+    "bootstrap": "bug",
+    "iconoir": "bug",
+    "heroicons": "bug-ant"
+   },
+   "emoji": "🐛",
+   "embedded": "bug",
+   "substitute": null
+  },
+  {
+   "code": "E943",
+   "name": "code",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "code-slash-outline",
+    "lucide": "code",
+    "fluent": "code",
+    "tabler": "code",
+    "phosphor": "code",
+    "material": "code",
+    "bootstrap": "code",
+    "iconoir": "code",
+    "heroicons": "code-bracket"
+   },
+   "emoji": null,
+   "embedded": "code",
+   "substitute": null
+  },
+  {
+   "code": "EDA2",
+   "name": "hard-drive",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "server-outline",
+    "lucide": "hard-drive",
+    "fluent": "hard_drive",
+    "tabler": "database",
+    "phosphor": "hard-drive",
+    "material": "hard_drive",
+    "bootstrap": "hdd",
+    "iconoir": "hard-drive",
+    "heroicons": "server"
+   },
+   "emoji": "💽",
+   "embedded": "hard_drive",
+   "substitute": null
+  },
+  {
+   "code": "E7F8",
+   "name": "laptop",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "laptop-outline",
+    "lucide": "laptop",
+    "fluent": "laptop",
+    "tabler": "device-laptop",
+    "phosphor": "laptop",
+    "material": "laptop_mac",
+    "bootstrap": "laptop",
+    "iconoir": "laptop",
+    "heroicons": "computer-desktop"
+   },
+   "emoji": "💻",
+   "embedded": "laptop",
+   "substitute": null
+  },
+  {
+   "code": "F3B1",
+   "name": "sign-out",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "log-out-outline",
+    "lucide": "log-out",
+    "fluent": "sign_out",
+    "tabler": "logout",
+    "phosphor": "sign-out",
+    "material": "logout",
+    "bootstrap": "box-arrow-right",
+    "iconoir": "log-out",
+    "heroicons": "arrow-right-on-rectangle"
+   },
+   "emoji": null,
+   "embedded": "sign_out",
+   "substitute": null
+  },
+  {
+   "code": "E74E",
+   "name": "hibernate",
+   "group": "Buttons",
+   "packs": {
+    "ionicons": "save-outline",
+    "lucide": "save",
+    "fluent": "save",
+    "tabler": "device-floppy",
+    "phosphor": "floppy-disk",
+    "material": "save",
+    "bootstrap": "floppy",
+    "iconoir": "floppy-disk",
+    "heroicons": "arrow-down-on-square"
+   },
+   "emoji": "💾",
+   "embedded": "save",
+   "substitute": null
+  },
+  {
+   "code": "E770",
+   "name": "system",
+   "group": "Other",
+   "packs": {
+    "ionicons": "desktop-outline",
+    "lucide": "monitor-cog",
+    "fluent": "desktop",
+    "tabler": "device-desktop-cog",
+    "phosphor": "monitor",
+    "material": "settings_applications",
+    "bootstrap": "display",
+    "iconoir": "computer",
+    "heroicons": "computer-desktop"
+   },
+   "emoji": "🖥",
+   "embedded": "desktop",
+   "substitute": null
+  },
+  {
+   "code": "E771",
+   "name": "personalize",
+   "group": "Other",
+   "packs": {
+    "ionicons": "brush-outline",
+    "lucide": "paintbrush",
+    "fluent": "paint_brush",
+    "tabler": "brush",
+    "phosphor": "paint-brush",
+    "material": "brush",
+    "bootstrap": "brush",
+    "iconoir": "palette",
+    "heroicons": "paint-brush"
+   },
+   "emoji": "🖌",
+   "embedded": "paint_brush",
+   "substitute": null
+  },
+  {
+   "code": "E772",
+   "name": "devices",
+   "group": "Other",
+   "packs": {
+    "ionicons": "phone-portrait-outline",
+    "lucide": "smartphone",
+    "fluent": "phone",
+    "tabler": "device-mobile",
+    "phosphor": "device-mobile",
+    "material": "mobile",
+    "bootstrap": "phone",
+    "iconoir": "phone",
+    "heroicons": "phone"
+   },
+   "emoji": "📱",
+   "embedded": "phone",
+   "substitute": null
+  },
+  {
+   "code": "E777",
+   "name": "update-restore",
+   "group": "Other",
+   "packs": {
+    "ionicons": "refresh-outline",
+    "lucide": "history",
+    "fluent": "history",
+    "tabler": "history",
+    "phosphor": "clock-counter-clockwise",
+    "material": "history",
+    "bootstrap": "clock-history",
+    "iconoir": "refresh",
+    "heroicons": "arrow-uturn-left"
+   },
+   "emoji": "🔄",
+   "embedded": "history",
+   "substitute": null
+  },
+  {
+   "code": "E74C",
+   "name": "oem",
+   "group": "Other",
+   "packs": {
+    "ionicons": "construct-outline",
+    "lucide": "wrench",
+    "fluent": "wrench",
+    "tabler": "tool",
+    "phosphor": "wrench",
+    "material": "build",
+    "bootstrap": "wrench",
+    "iconoir": "wrench",
+    "heroicons": "wrench"
+   },
+   "emoji": "🔧",
+   "embedded": "wrench",
+   "substitute": null
+  },
+  {
+   "code": "E75B",
+   "name": "dock",
+   "group": "Other",
+   "packs": {
+    "ionicons": "browsers-outline",
+    "lucide": "panel-bottom",
+    "fluent": "dock",
+    "tabler": "layout-bottombar",
+    "phosphor": "browser",
+    "material": "bottom_panel_open",
+    "bootstrap": "window-dock",
+    "iconoir": "mac-dock"
+   },
+   "emoji": null,
+   "embedded": "dock",
+   "substitute": null
+  },
+  {
+   "code": "E7C9",
+   "name": "touch-pointer",
+   "group": "Other",
+   "packs": {
+    "ionicons": "hand-left-outline",
+    "lucide": "pointer",
+    "fluent": "hand_left",
+    "tabler": "pointer",
+    "phosphor": "cursor-click",
+    "material": "touch_app",
+    "bootstrap": "hand-index",
+    "iconoir": "one-finger-select-hand-gesture",
+    "heroicons": "cursor-arrow-ripple"
+   },
+   "emoji": "👆",
+   "embedded": "hand_left",
+   "substitute": null
+  },
+  {
+   "code": "E8A3",
+   "name": "zoom-in",
+   "group": "Other",
+   "packs": {
+    "ionicons": "add-circle-outline",
+    "lucide": "zoom-in",
+    "fluent": "zoom_in",
+    "tabler": "zoom-in",
+    "phosphor": "magnifying-glass-plus",
+    "material": "zoom_in",
+    "bootstrap": "zoom-in",
+    "iconoir": "zoom-in",
+    "heroicons": "magnifying-glass-plus"
+   },
+   "emoji": "🔍",
+   "embedded": "zoom_in",
+   "substitute": null
+  },
+  {
+   "code": "E8A9",
+   "name": "view-all",
+   "group": "Other",
+   "packs": {
+    "ionicons": "grid-outline",
+    "lucide": "layout-grid",
+    "fluent": "apps",
+    "tabler": "layout-grid",
+    "phosphor": "grid-four",
+    "material": "apps",
+    "bootstrap": "grid",
+    "iconoir": "view-grid",
+    "heroicons": "squares-2x2"
+   },
+   "emoji": null,
+   "embedded": "apps",
+   "substitute": null
+  },
+  {
+   "code": "E8AB",
+   "name": "switch",
+   "group": "Other",
+   "packs": {
+    "ionicons": "swap-horizontal-outline",
+    "lucide": "arrow-left-right",
+    "fluent": "arrow_swap",
+    "tabler": "arrow-left-right",
+    "phosphor": "arrows-left-right",
+    "material": "swap_horiz",
+    "bootstrap": "arrow-left-right",
+    "iconoir": "arrow-separate",
+    "heroicons": "arrows-right-left"
+   },
+   "emoji": "🔀",
+   "embedded": "arrow_swap",
+   "substitute": null
+  },
+  {
+   "code": "E8B4",
+   "name": "orientation",
+   "group": "Other",
+   "packs": {
+    "ionicons": "phone-landscape-outline",
+    "lucide": "rotate-ccw-square",
+    "fluent": "arrow_rotate_counterclockwise",
+    "tabler": "device-mobile-rotated",
+    "phosphor": "device-rotate",
+    "material": "screen_rotation_alt",
+    "bootstrap": "phone-landscape",
+    "iconoir": "rotate-camera-left"
+   },
+   "emoji": null,
+   "embedded": "arrow_rotate_counterclockwise",
+   "substitute": null
+  },
+  {
+   "code": "E8D2",
+   "name": "font",
+   "group": "Other",
+   "packs": {
+    "ionicons": "text-outline",
+    "lucide": "type",
+    "fluent": "text_font",
+    "tabler": "typography",
+    "phosphor": "text-aa",
+    "material": "text_fields",
+    "bootstrap": "type",
+    "iconoir": "type"
+   },
+   "emoji": "🔤",
+   "embedded": "text_font",
+   "substitute": null
+  },
+  {
+   "code": "E8E9",
+   "name": "font-size",
+   "group": "Other",
+   "packs": {
+    "ionicons": "text-outline",
+    "lucide": "a-large-small",
+    "fluent": "text_font_size",
+    "tabler": "text-size",
+    "phosphor": "text-aa",
+    "material": "text_increase",
+    "bootstrap": "type",
+    "iconoir": "text-size"
+   },
+   "emoji": "🔠",
+   "embedded": "text_font_size",
+   "substitute": null
+  },
+  {
+   "code": "E8FD",
+   "name": "bulleted-list",
+   "group": "Other",
+   "packs": {
+    "ionicons": "list-outline",
+    "lucide": "list",
+    "fluent": "list",
+    "tabler": "list",
+    "phosphor": "list",
+    "material": "list",
+    "bootstrap": "list",
+    "iconoir": "list",
+    "heroicons": "list-bullet"
+   },
+   "emoji": null,
+   "embedded": "list",
+   "substitute": null
+  },
+  {
+   "code": "E90C",
+   "name": "dock-left",
+   "group": "Other",
+   "packs": {
+    "ionicons": "browsers-outline",
+    "lucide": "panel-left",
+    "fluent": "panel_left",
+    "tabler": "layout-sidebar",
+    "phosphor": "sidebar",
+    "material": "left_panel_open",
+    "bootstrap": "layout-sidebar",
+    "iconoir": "layout-left"
+   },
+   "emoji": null,
+   "embedded": "panel_left",
+   "substitute": null
+  },
+  {
+   "code": "E950",
+   "name": "component",
+   "group": "Other",
+   "packs": {
+    "ionicons": "cube-outline",
+    "lucide": "component",
+    "fluent": "puzzle_piece",
+    "tabler": "cube",
+    "phosphor": "puzzle-piece",
+    "material": "box",
+    "bootstrap": "box",
+    "iconoir": "component",
+    "heroicons": "puzzle-piece"
+   },
+   "emoji": "🧱",
+   "embedded": "puzzle_piece",
+   "substitute": null
+  },
+  {
+   "code": "E964",
+   "name": "smartcard",
+   "group": "Other",
+   "packs": {
+    "ionicons": "card-outline",
+    "lucide": "credit-card",
+    "fluent": "payment",
+    "tabler": "credit-card",
+    "phosphor": "credit-card",
+    "material": "credit_card",
+    "bootstrap": "credit-card",
+    "iconoir": "credit-card",
+    "heroicons": "credit-card"
+   },
+   "emoji": "💳",
+   "embedded": "payment",
+   "substitute": null
+  },
+  {
+   "code": "E9A6",
+   "name": "fit-page",
+   "group": "Other",
+   "packs": {
+    "ionicons": "expand-outline",
+    "lucide": "scan",
+    "fluent": "scan",
+    "tabler": "scan",
+    "phosphor": "scan",
+    "material": "scan",
+    "bootstrap": "aspect-ratio",
+    "iconoir": "maximize",
+    "heroicons": "arrows-pointing-out"
+   },
+   "emoji": null,
+   "embedded": "scan",
+   "substitute": null
+  },
+  {
+   "code": "E9F9",
+   "name": "report-document",
+   "group": "Other",
+   "packs": {
+    "ionicons": "document-text-outline",
+    "lucide": "file-chart-column",
+    "fluent": "document_data",
+    "tabler": "file-chart",
+    "phosphor": "chart-bar",
+    "material": "report",
+    "bootstrap": "file-earmark-bar-graph",
+    "iconoir": "stats-report",
+    "heroicons": "chart-bar"
+   },
+   "emoji": "📊",
+   "embedded": "document_data",
+   "substitute": null
+  },
+  {
+   "code": "EA3A",
+   "name": "circle-ring",
+   "group": "Other",
+   "packs": {
+    "ionicons": "ellipse-outline",
+    "lucide": "circle",
+    "fluent": "circle",
+    "tabler": "circle",
+    "phosphor": "circle",
+    "material": "circle",
+    "bootstrap": "circle",
+    "iconoir": "circle"
+   },
+   "emoji": "⭕",
+   "embedded": "circle",
+   "substitute": null
+  },
+  {
+   "code": "EC7A",
+   "name": "developer-tools",
+   "group": "Other",
+   "packs": {
+    "ionicons": "hammer-outline",
+    "lucide": "hammer",
+    "fluent": "toolbox",
+    "tabler": "hammer",
+    "phosphor": "hammer",
+    "material": "construction",
+    "bootstrap": "hammer",
+    "iconoir": "hammer",
+    "heroicons": "wrench"
+   },
+   "emoji": "🛠",
+   "embedded": "toolbox",
+   "substitute": null
+  },
+  {
+   "code": "ECA5",
+   "name": "tiles",
+   "group": "Other",
+   "packs": {
+    "ionicons": "apps-outline",
+    "lucide": "layout-grid",
+    "fluent": "apps",
+    "tabler": "layout-grid",
+    "phosphor": "grid-four",
+    "material": "apps",
+    "bootstrap": "grid",
+    "iconoir": "view-grid",
+    "heroicons": "squares-2x2"
+   },
+   "emoji": null,
+   "embedded": "apps",
+   "substitute": null
+  },
+  {
+   "code": "EDA8",
+   "name": "brush-size",
+   "group": "Other",
+   "packs": {
+    "ionicons": "brush-outline",
+    "lucide": "brush",
+    "fluent": "paint_brush",
+    "tabler": "brush",
+    "phosphor": "paint-brush",
+    "material": "brush",
+    "bootstrap": "brush",
+    "heroicons": "paint-brush"
+   },
+   "emoji": "🖌",
+   "embedded": "paint_brush",
+   "substitute": null
+  },
+  {
+   "code": "F000",
+   "name": "knowledge-article",
+   "group": "Other",
+   "packs": {
+    "ionicons": "book-outline",
+    "lucide": "book-open",
+    "fluent": "book_open",
+    "tabler": "book",
+    "phosphor": "book-open",
+    "material": "book",
+    "bootstrap": "book",
+    "iconoir": "book",
+    "heroicons": "book-open"
+   },
+   "emoji": "📖",
+   "embedded": "book_open",
+   "substitute": null
+  },
+  {
+   "code": "F0E2",
+   "name": "grid-view",
+   "group": "Pill",
+   "packs": {
+    "ionicons": "grid-outline",
+    "lucide": "grid-3x3",
+    "fluent": "grid",
+    "tabler": "grid-3x3",
+    "phosphor": "grid-nine",
+    "material": "grid_3x3",
+    "bootstrap": "grid-3x3",
+    "iconoir": "dots-grid-3x3",
+    "heroicons": "squares-2x2"
+   },
+   "emoji": null,
+   "embedded": "grid",
+   "substitute": null
+  },
+  {
+   "code": "F4A5",
+   "name": "effect-size",
+   "group": "Other",
+   "packs": {
+    "ionicons": "sparkles-outline",
+    "lucide": "sparkles",
+    "fluent": "sparkle",
+    "tabler": "sparkles",
+    "phosphor": "sparkle",
+    "material": "stars",
+    "bootstrap": "stars",
+    "iconoir": "magic-wand",
+    "heroicons": "sparkles"
+   },
+   "emoji": "✨",
+   "embedded": "sparkle",
+   "substitute": null
+  }
+ ],
+ "settingsOnly": [
+  {
+   "code": "E8A1",
+   "name": "style",
+   "embedded": "oval",
+   "substitute": "PreviewLink, o ícone da aba Estilo; uma pílula no lugar"
+  },
+  {
+   "code": "E82F",
+   "name": "setup",
+   "embedded": "lightbulb",
+   "substitute": "Lightbulb, o ícone da aba Assistente de configuração"
+  },
+  {
+   "code": "E99A",
+   "name": "ai-usage",
+   "embedded": "bot",
+   "substitute": "Robot (kGlyphAiUsage)"
+  },
+  {
+   "code": "E756",
+   "name": "commands",
+   "embedded": "code",
+   "substitute": "CommandPrompt; o Fluent não tem window_console de 24 px"
+  },
+  {
+   "code": "E8E4",
+   "name": "align-left",
+   "embedded": "text_align_left",
+   "substitute": "AlignLeft, lado da Barra"
+  },
+  {
+   "code": "E8E2",
+   "name": "align-right",
+   "embedded": "text_align_right",
+   "substitute": "AlignRight, alinhamento da Barra"
+  },
+  {
+   "code": "E7B8",
+   "name": "shelf",
+   "embedded": "box",
+   "substitute": "Package, a prateleira"
+  }
+ ]
+}

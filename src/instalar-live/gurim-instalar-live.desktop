@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar o Gurim OS (live)
+Comment=O gaturamo entrega o botão de instalar na sessão live
+Exec=gurim-instalar-live
+Icon=gurim-logo
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

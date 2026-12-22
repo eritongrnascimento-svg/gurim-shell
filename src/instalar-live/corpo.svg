@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 500 330" width="500" height="330">
+  <!-- O gaturamo do logo do Gurim (artwork/gurim-logo.svg) sem o fundo e sem a asa, que voa à parte (asa.svg). -->
+  <path d="M178 262 L20 318 Q8 326 22 332 L196 292 Z" fill="#9fb8f5"/>
+  <path d="M360 150 C 420 150 440 210 420 268 C 398 326 334 356 266 352 C 214 348 176 322 150 292 C 210 288 266 258 302 220 C 326 194 342 168 360 150 Z" fill="#ffc21a"/>
+  <path d="M326 128 Q 360 186 404 172 Q 432 160 430 128 Z" fill="#3a63c9"/>
+  <circle cx="372" cy="112" r="60" fill="#3a63c9"/>
+  <path d="M396 60 Q 430 52 446 84 Q 432 94 410 86 Q 394 78 396 60 Z" fill="#ffc21a"/>
+  <circle cx="410" cy="104" r="10" fill="#05070f"/>
+  <circle cx="413" cy="100" r="3.2" fill="#fff"/>
+  <path d="M440 88 Q 474 92 494 106 Q 470 112 442 112 Z" fill="#c9d6e0"/>
+  <path d="M442 112 Q 468 112 490 108 Q 468 126 444 124 Z" fill="#e6edf2"/>
+</svg>
