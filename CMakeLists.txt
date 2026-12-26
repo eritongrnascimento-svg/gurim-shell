@@ -19,6 +19,8 @@ find_package(PulseAudio REQUIRED)
 # O nome do app que abre a câmera pelo portal: o registro do PipeWire, só lido (decisão 0002, issue 105).
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(PIPEWIRE REQUIRED IMPORTED_TARGET libpipewire-0.3)
+# O menu global dos apps X11: o endereço do menu é gravado na janela deles, para o KWin.
+pkg_check_modules(XCB REQUIRED IMPORTED_TARGET xcb)
 # As redes e o Bluetooth da Central de controle.
 find_package(KF6NetworkManagerQt 6.24 REQUIRED)
 find_package(KF6BluezQt 6.24 REQUIRED)

@@ -107,10 +107,12 @@ target_include_directories(ilha_agendas PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(ilha_agendas PUBLIC Qt6::Gui Qt6::Network PRIVATE KF6::CalendarCore KF6::Holidays)
 
 add_executable(ilha main.cpp aplicativo/menu_global.cpp)
-target_compile_definitions(ilha PRIVATE ILHA_PASTA_DO_CODIGO="${CMAKE_CURRENT_SOURCE_DIR}"
-                           ILHA_LIBEXEC="${CMAKE_INSTALL_FULL_LIBEXECDIR}")
+target_compile_definitions(ilha PRIVATE ILHA_LIBEXEC="${CMAKE_INSTALL_FULL_LIBEXECDIR}")
+# Rodando da pasta de compilação, o script do KWin é o do código (o binário não guarda o caminho dela).
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/share/kwin/scripts)
+file(CREATE_LINK ${CMAKE_CURRENT_SOURCE_DIR}/kwin/ilha-janelas ${CMAKE_BINARY_DIR}/share/kwin/scripts/ilha-janelas SYMBOLIC)
 install(PROGRAMS aplicativo/ilha-desinstalar DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
-target_link_libraries(ilha PRIVATE Qt6::Network KF6::GlobalAccel KF6::ConfigCore ilha_idioma ilha_modelo ilha_armazenamento ilha_catalogo ilha_fontes ilha_som ilha_tocador ilha_redes ilha_agendas ilha_icones ilha_desenho Qt6::Quick LayerShellQt::Interface KF6::GuiAddons KF6::WindowSystem Qt6::Widgets KF6::KIOWidgets KF6::KIOGui Plasma::KWaylandClient)
+target_link_libraries(ilha PRIVATE Qt6::Network KF6::GlobalAccel KF6::ConfigCore ilha_idioma ilha_modelo ilha_armazenamento ilha_catalogo ilha_fontes ilha_som ilha_tocador ilha_redes ilha_agendas ilha_icones ilha_desenho Qt6::Quick LayerShellQt::Interface KF6::GuiAddons KF6::WindowSystem Qt6::Widgets KF6::KIOWidgets KF6::KIOGui Plasma::KWaylandClient PkgConfig::XCB)
 install(TARGETS ilha RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 configure_file(${PROJECT_SOURCE_DIR}/ilha.desktop.in ${CMAKE_CURRENT_BINARY_DIR}/ilha.desktop @ONLY)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/ilha.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)

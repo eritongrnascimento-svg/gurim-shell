@@ -171,16 +171,11 @@ static void applyScene(const SurfaceScene &scene, QWindow &window)
     redraw(window);
 }
 
-// O script do KWin instalado junto com a Ilha; rodando da pasta de compilação, o do código.
+// O script do KWin instalado junto com a Ilha. Na pasta de compilação, o CMake põe um atalho no mesmo lugar.
 static QString kwinScriptFile()
 {
-    const QString code = QStringLiteral("ilha-janelas/contents/code/main.js");
-    for (const QString &file : {QCoreApplication::applicationDirPath() + QLatin1String("/../share/kwin/scripts/") + code,
-                                QStringLiteral(ILHA_PASTA_DO_CODIGO "/kwin/") + code}) {
-        if (QFileInfo::exists(file))
-            return QFileInfo(file).canonicalFilePath();
-    }
-    return {};
+    return QFileInfo(QCoreApplication::applicationDirPath()
+                     + QLatin1String("/../share/kwin/scripts/ilha-janelas/contents/code/main.js")).canonicalFilePath();
 }
 
 // O teclado da superfície dos painéis. O KWin ativa uma superfície que aceita o teclado quando

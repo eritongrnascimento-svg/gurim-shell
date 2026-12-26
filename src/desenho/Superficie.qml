@@ -195,6 +195,9 @@ Item {
             : comprimento - ponta - conteudo
         return comeco + conteudo / 2 - comprimento / 2
     }
+    // Gurim OS: onde começam os itens da barra deitada; rolando, eles a ocupam inteira.
+    readonly property real inicioDosItens: pilula.rolando ? comprimentoDaBarra / 2
+        : comprimentoDaBarra / 2 + desvioNaBarra - (pilula.larguraAberta - 2 * pilula.espacoNasPontas) / 2
     // O espaço que os itens têm antes de rolar (mod: `room`, 106457, 106472 e 106503): a pílula solta
     // para antes das bordas da tela (a folga delas e mais 24, 106458); o entalhe, antes do vizinho
     // (kNotchTouchGap, 14804); a Barra, entre as suas pontas redondas.
@@ -1257,8 +1260,8 @@ Item {
                 height: superficie.alturaDaBarra
                 fonte: superficie.menuGlobal
                 aparencia: superficie.aparencia
-                // até perto do meio da tela: o resto da barra é dos itens da ilha
-                larguraMaxima: Math.max(0, superficie.width / 2 - 140)
+                // até onde começam os itens da ilha
+                larguraMaxima: Math.max(0, superficie.inicioDosItens - 16 - faixaDoMenuCarga.x)
             }
         }
     }
