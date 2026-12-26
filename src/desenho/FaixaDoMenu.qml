@@ -2,6 +2,7 @@
 // nome do app em foco em negrito (o menu da janela) e os menus do app (o menu global, GlobalMenu).
 // O logo do Gurim (o menu do sistema) é outro widget, BotaoDoSistema.qml, com fonte própria. Um clique abre o menu numa superfície por cima da tela
 // (MenuGlobalAberto.qml); com um aberto, passar o mouse por outro título troca o menu.
+// Os menus que não cabem ficam no "»", como submenus.
 import QtQuick
 import QtQuick.Window
 import "gurim.js" as Gurim
@@ -29,7 +30,27 @@ Item {
         const lista = [{key: "app", label: fonte.appName, negrito: true}]
         for (const m of fonte.menus)
             lista.push({key: String(m.id), label: m.label, enabled: m.enabled})
+        if (fonte.menus.length > 0)
+            lista.push({key: "mais", label: "»"})
         return lista
+    }
+    // Quantos títulos cabem, sem contar o "»". O nome do app fica sempre.
+    property int cabem: 1
+    function medir() {
+        const menus = repetidor.count - (fonte.menus.length > 0 ? 1 : 0)
+        const largura = i => repetidor.itemAt(i) ? repetidor.itemAt(i).width + linha.spacing : 0
+        let total = 0
+        for (let i = 0; i < menus; ++i)
+            total += largura(i)
+        if (total - linha.spacing <= larguraMaxima) {
+            cabem = menus
+            return
+        }
+        let usado = largura(menus) // o "»"
+        let n = 0
+        while (n < menus && usado + largura(n) - linha.spacing <= larguraMaxima)
+            usado += largura(n++)
+        cabem = Math.max(1, n)
     }
 
     // Onde cada título está, para a superfície do menu aberto (o x é o da tela: a barra começa nela).
@@ -37,7 +58,7 @@ Item {
         const lugares = []
         for (let i = 0; i < repetidor.count; ++i) {
             const t = repetidor.itemAt(i)
-            if (!t)
+            if (!t || !t.visible)
                 continue
             const p = t.fundo.mapToItem(null, 0, 0)
             lugares.push({key: t.chave, x: p.x, width: t.fundo.width})
@@ -48,8 +69,13 @@ Item {
     Timer {
         id: informarDepois
         interval: 0
-        onTriggered: faixa.informar()
+        onTriggered: {
+            faixa.medir()
+            linha.forceLayout()
+            faixa.informar()
+        }
     }
+    onLarguraMaximaChanged: informarDepois.start()
     onTitulosChanged: informarDepois.start()
     onXChanged: informarDepois.start()
     Component.onCompleted: informarDepois.start()
@@ -69,7 +95,9 @@ Item {
                 id: titulo
                 objectName: "tituloDoMenu:" + modelData.key
                 required property var modelData
+                required property int index
                 readonly property string chave: modelData.key
+                visible: chave === "mais" ? faixa.cabem < index : index < faixa.cabem
                 readonly property bool aberto: faixa.fonte.openKey === chave
                 readonly property bool ehLogo: modelData.logo === true
                 readonly property Item fundo: bloco

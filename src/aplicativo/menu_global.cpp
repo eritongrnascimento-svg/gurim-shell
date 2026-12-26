@@ -15,6 +15,9 @@
 #include <QProcess>
 #include <QStandardPaths>
 
+#include <cstdlib>
+#include <xcb/xcb.h>
+
 namespace {
 const QString kRegistrar = QStringLiteral("com.canonical.AppMenu.Registrar");
 const QString kRegistrarPath = QStringLiteral("/com/canonical/AppMenu/Registrar");
@@ -111,16 +114,50 @@ QString nameOfApp(const QString &appId, const QString &title)
         last[0] = last[0].toUpper();
     return last;
 }
+
+// Grava na janela X11 onde está o menu dela, como o kded do Plasma: o KWin lê estas propriedades e avisa
+// pelo PlasmaWindowManagement, o mesmo caminho das janelas Wayland. Vazio: apaga. A conexão dura só a
+// chamada (são raras): uma conexão aberta impediria o KWin de encerrar o XWayland ocioso.
+void writeX11Menu(uint windowId, const QString &service, const QString &path)
+{
+    // Abaixo disso os ids são do servidor X (a raiz, por exemplo); os apps Wayland registram 1, 2, 3...
+    constexpr uint kFirstClientId = 0x200000;
+    if (windowId < kFirstClientId || qEnvironmentVariableIsEmpty("DISPLAY"))
+        return;
+    xcb_connection_t *x = xcb_connect(nullptr, nullptr);
+    if (!xcb_connection_has_error(x)) {
+        const std::pair<QByteArray, QByteArray> values[] = {
+            {"_KDE_NET_WM_APPMENU_SERVICE_NAME", service.toUtf8()},
+            {"_KDE_NET_WM_APPMENU_OBJECT_PATH", path.toUtf8()},
+        };
+        for (const auto &[name, value] : values) {
+            xcb_intern_atom_reply_t *atom = xcb_intern_atom_reply(x, xcb_intern_atom(x, false, name.size(), name.constData()), nullptr);
+            if (!atom)
+                break;
+            const xcb_void_cookie_t cookie = value.isEmpty()
+                ? xcb_delete_property_checked(x, windowId, atom->atom)
+                : xcb_change_property_checked(x, XCB_PROP_MODE_REPLACE, windowId, atom->atom, XCB_ATOM_STRING, 8,
+                                              value.size(), value.constData());
+            std::free(atom);
+            // A janela pode já ter fechado: o erro só diz isso.
+            std::free(xcb_request_check(x, cookie));
+        }
+    }
+    xcb_disconnect(x);
+}
 } // namespace
 
 void AppMenuRegistrar::RegisterWindow(uint windowId, const QDBusObjectPath &menuObjectPath)
 {
-    m_windows.insert(windowId, {calledFromDBus() ? message().service() : QString(), menuObjectPath.path()});
+    const QString service = calledFromDBus() ? message().service() : QString();
+    m_windows.insert(windowId, {service, menuObjectPath.path()});
+    writeX11Menu(windowId, service, menuObjectPath.path());
 }
 
 void AppMenuRegistrar::UnregisterWindow(uint windowId)
 {
-    m_windows.remove(windowId);
+    if (m_windows.remove(windowId))
+        writeX11Menu(windowId, {}, {});
 }
 
 QString AppMenuRegistrar::GetMenuForWindow(uint windowId, QDBusObjectPath &menuObjectPath)

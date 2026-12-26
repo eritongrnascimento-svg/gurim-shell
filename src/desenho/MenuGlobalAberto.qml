@@ -71,6 +71,9 @@ Item {
             return linhasDoGurim
         if (chave === "app")
             return linhasDoApp
+        // O "»": os menus que não couberam na faixa, cada um como um submenu.
+        if (chave === "mais")
+            return fonte.menus.filter(m => !fonte.titles.some(t => t.key === String(m.id)))
         for (const m of fonte.menus)
             if (String(m.id) === chave)
                 return m.children
