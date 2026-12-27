@@ -177,6 +177,36 @@ private slots:
         COMPARA_COR(modelo.look()->text(), rgb(0.02, 0.02, 0.03));
     }
 
+    // O "Vidro da Ilha" tinha uma tinta escura fixa: no tema claro a barra continuava escura.
+    void oVidroDoGurimAcompanhaOClaroEOEscuro()
+    {
+        for (const bool seguirJanela : {false, true}) {
+            LookModel look;
+            LookOptions opcoes;
+            opcoes.gurim = true;
+            opcoes.glassStyle = 1;
+            opcoes.followWindow = seguirJanela;
+            look.setOptions(opcoes);
+            look.setWindowColor(QColor(0x3D, 0xAE, 0xE9));
+            look.setSystemColors(QColor(0x3D, 0xAE, 0xE9), true);
+            look.advance(1);
+            QVERIFY(look.islandTint().lightnessF() < 0.1);
+            QVERIFY(look.panelTint().lightnessF() < 0.1);
+            QVERIFY(look.text().lightnessF() > 0.8);
+            look.setSystemColors(QColor(0x3D, 0xAE, 0xE9), false);
+            look.advance(0.2); // a troca leva menos que isso
+            QVERIFY(!look.changing());
+            QVERIFY(look.islandTint().lightnessF() > 0.9);
+            QVERIFY(look.panelTint().lightnessF() > 0.9);
+            QVERIFY(look.background().lightnessF() > 0.8);
+            QVERIFY(look.text().lightnessF() < 0.2);
+            QVERIFY(look.icon().lightnessF() < 0.45);
+            look.setSystemColors(QColor(0x3D, 0xAE, 0xE9), true);
+            look.advance(0.2);
+            QVERIFY(look.islandTint().lightnessF() < 0.1);
+        }
+    }
+
     void aIlhaSegueACorDoAplicativoEmPrimeiroPlano()
     {
         grava("islandTheme=1\nislandWindowColor=1\n");
@@ -222,9 +252,9 @@ private slots:
         COMPARA_COR(modelo.look()->background(), rgb(0.17, 0.17, 0.19));
     }
 
-    // --- A troca de cores: 0,45 s, curva cúbica de entrada e saída ---
+    // --- A troca de cores: 0,18 s (0,45 no mod), curva cúbica de entrada e saída ---
 
-    void aTrocaDeCoresLeva045SegundosComACurvaDoMod()
+    void aTrocaDeCoresLeva018SegundoComACurvaDoMod()
     {
         SettingsStore opcoes(m_arquivo, padroesDoMod());
         IslandModel modelo;
@@ -233,16 +263,16 @@ private slots:
         QVERIFY(modelo.look()->changing());
         COMPARA_COR(modelo.look()->background(), rgb(0, 0, 0));
         // Um quarto do tempo: 4 × 0,25³ = 0,0625 do caminho.
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(3, 3, 3));
         // Metade: metade do caminho.
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(22, 22, 24));
         // Três quartos: 1 − 0,5³ ÷ 2 = 0,9375.
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(41, 41, 45));
         QVERIFY(modelo.look()->changing());
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(43, 43, 48));
         QVERIFY(!modelo.look()->changing());
     }
@@ -276,12 +306,12 @@ private slots:
         IslandModel modelo;
         bindOptions(opcoes, modelo);
         opcoes.setValue(QStringLiteral("islandTheme"), 1);
-        modelo.look()->advance(0.225); // (22, 22, 24)
+        modelo.look()->advance(0.09); // (22, 22, 24)
         opcoes.setValue(QStringLiteral("islandTheme"), 2); // → claro (245, 245, 247)
         COMPARA_COR(modelo.look()->background(), QColor(22, 22, 24));
-        modelo.look()->advance(0.225); // metade do caminho a partir dali
+        modelo.look()->advance(0.09); // metade do caminho a partir dali
         COMPARA_COR(modelo.look()->background(), QColor(133, 133, 136));
-        modelo.look()->advance(0.225);
+        modelo.look()->advance(0.09);
         COMPARA_COR(modelo.look()->background(), rgb(0.96, 0.96, 0.97));
     }
 

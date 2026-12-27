@@ -11,7 +11,7 @@ AppIconWatch::AppIconWatch(QObject *parent)
 {
     // Vários avisos seguidos valem por um, e o KIconLoader desta sessão esvazia o cache dele antes.
     m_soon.setSingleShot(true);
-    m_soon.setInterval(400);
+    m_soon.setInterval(90);
     connect(&m_soon, &QTimer::timeout, this, &AppIconWatch::reloadWindows);
     // O Qt Quick guarda por 30 s as imagens que ninguém mais usa: um painel aberto nesse intervalo
     // ainda pegaria a antiga.

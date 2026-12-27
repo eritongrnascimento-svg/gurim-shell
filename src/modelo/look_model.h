@@ -120,7 +120,7 @@ class LookModel : public QObject {
     Q_PROPERTY(double lightness READ lightness NOTIFY changed)
 public:
     // A troca de cores (mod: kThemeChangeSeconds).
-    static constexpr double kChangeSeconds = 0.45;
+    static constexpr double kChangeSeconds = 0.18; // Gurim OS: 0,45 no mod; a troca de tema é imediata
 
     explicit LookModel(QObject *parent = nullptr);
 
@@ -231,6 +231,7 @@ private:
     Colors chosen() const;
     void retarget(bool blend);
     QColor shown(int at, double alpha = 1) const;
+    QColor gurimGlassTint(double alpha) const;
     // O fundo com uma opacidade, vezes a do tema e a escolhida (mod: Bg, 2765).
     QColor background(double alpha) const;
 

@@ -173,6 +173,16 @@ LookModel::Colors LookModel::chosen() const
         }
         colors[9] = 1; // mod: 3250
         colors[10] = 0;
+        // Gurim OS: no tema claro a cor do app clareia em vez de escurecer, com texto escuro.
+        if (m_options.gurim && !m_dark) {
+            constexpr double text[3] = {0.071, 0.082, 0.078};
+            for (int i = 0; i < 3; ++i) {
+                colors[i] = c[i] * 0.18 + 0.82;
+                colors[3 + i] = text[i];
+                colors[6 + i] = c[i] * 0.35 + text[i] * 0.65;
+            }
+            colors[10] = 1;
+        }
     }
     return colors;
 }
@@ -237,12 +247,20 @@ void LookModel::setGlassEnvironment(bool blurLoaded, bool energySaver)
 
 // A tinta sobre o desfoque: quanto da cor do fundo fica sobre o vidro, o bastante para ler os
 // textos sobre qualquer janela (mod: kLiquidTint e as outras, 29047-29056; GlassTint, 29077).
+// O "Vidro da Ilha" do Gurim: tinta escura ou clara, como o tema, e entre as duas durante a troca.
+QColor LookModel::gurimGlassTint(double alpha) const
+{
+    const double k = std::clamp(m_shown[10], 0.0, 1.0);
+    return QColor::fromRgbF(0.035 + (0.945 - 0.035) * k, 0.045 + (0.955 - 0.045) * k,
+                            0.065 + (0.970 - 0.065) * k, alpha);
+}
+
 QColor LookModel::islandTint() const
 {
     if (m_options.glassStyle == 1) {
         const double alpha = std::clamp(0.74 * m_shown[9] * m_options.opacity / 100.0
                                             * (m_options.glassTranslucent ? 0.88 : 1.0), 0.15, 0.92);
-        return QColor::fromRgbF(0.035, 0.045, 0.065, alpha);
+        return gurimGlassTint(alpha);
     }
     constexpr double kTint = 0.5, kTintLight = 0.38, kTranslucent = 0.5;
     const double tint = m_options.glassLight ? kTintLight : kTint;
@@ -255,7 +273,7 @@ QColor LookModel::panelTint() const
     if (m_options.glassStyle == 1) {
         const double alpha = std::clamp(0.84 * m_shown[9] * m_options.opacity / 100.0
                                             * (m_options.glassTranslucent ? 0.88 : 1.0), 0.15, 0.94);
-        return QColor::fromRgbF(0.035, 0.045, 0.065, alpha);
+        return gurimGlassTint(alpha);
     }
     // Em wallpapers claros, escurece a tinta sem remover o blur nem deixar o painel opaco.
     constexpr double kTint = 0.62, kTintLight = 0.46, kTranslucent = 0.5;
