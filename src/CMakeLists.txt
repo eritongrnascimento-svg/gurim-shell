@@ -106,7 +106,7 @@ add_library(ilha_agendas STATIC agendas/agenda_reader.cpp agendas/agendas.cpp ag
 target_include_directories(ilha_agendas PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(ilha_agendas PUBLIC Qt6::Gui Qt6::Network PRIVATE KF6::CalendarCore KF6::Holidays)
 
-add_executable(ilha main.cpp aplicativo/menu_global.cpp)
+add_executable(ilha main.cpp aplicativo/menu_global.cpp aplicativo/app_icon_watch.cpp)
 target_compile_definitions(ilha PRIVATE ILHA_LIBEXEC="${CMAKE_INSTALL_FULL_LIBEXECDIR}")
 # Rodando da pasta de compilação, o script do KWin é o do código (o binário não guarda o caminho dela).
 file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/share/kwin/scripts)

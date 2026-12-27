@@ -56,6 +56,7 @@
 #include "desenho/panel_view.h"
 #include "desenho/settings_view.h"
 #include "desenho/surface_view.h"
+#include "aplicativo/app_icon_watch.h"
 #include "aplicativo/menu_global.h"
 #include "fontes/bluez_bluetooth_source.h"
 #include "fontes/command_launcher.h"
@@ -1839,6 +1840,7 @@ static int run(int argc, char **argv)
             model.notifications()->whatsNew(QStringLiteral(ILHA_VERSION));
     });
 
+    AppIconWatch appIconWatch; // os ícones dos apps acompanham a cor de destaque
     const int result = app.exec();
     // A janela das Configurações antes do catálogo e dos modelos que ela lê: declarada antes deles, ia
     // embora depois, e os cartões soltavam TypeError ao encerrar (issue 139).
