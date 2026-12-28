@@ -56,6 +56,27 @@ double contrastRatio(int a, int b)
     const double la = relative(a), lb = relative(b);
     return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
 }
+
+int packed(double r, double g, double b)
+{
+    return (qRound(std::clamp(r, 0.0, 1.0) * 255) << 16) | (qRound(std::clamp(g, 0.0, 1.0) * 255) << 8)
+        | qRound(std::clamp(b, 0.0, 1.0) * 255);
+}
+
+int packed(const QColor &color)
+{
+    return int(color.rgb() & 0xFFFFFF);
+}
+
+QColor mixed(const QColor &a, const QColor &b, double k)
+{
+    return QColor::fromRgbF(a.redF() + (b.redF() - a.redF()) * k, a.greenF() + (b.greenF() - a.greenF()) * k,
+                            a.blueF() + (b.blueF() - a.blueF()) * k);
+}
+
+// Gurim OS: o contraste do texto sobre os painéis (7, o nível mais alto do WCAG) e sobre a pílula e a
+// barra (4,5), contando com o pior fundo possível atrás do vidro: branco sob tinta escura, preto sob clara.
+constexpr double kPanelContrast = 7, kIslandContrast = 4.5;
 }
 
 LookModel::LookModel(QObject *parent)
@@ -146,11 +167,11 @@ LookModel::Colors LookModel::chosen() const
         theme = m_dark ? Black : Light;
         if (m_dark) {
             put(colors, 0, 0.071, 0.082, 0.078);
-            put(colors, 3, 0.933, 0.945, 0.925);
+            put(colors, 3, 0.975, 0.98, 0.97);
             colors[10] = 0;
         } else {
             put(colors, 0, 0.965, 0.969, 0.957);
-            put(colors, 3, 0.071, 0.082, 0.078);
+            put(colors, 3, 0.03, 0.04, 0.035);
             colors[10] = 1;
         }
         colors[9] = 0.9;
@@ -175,13 +196,39 @@ LookModel::Colors LookModel::chosen() const
         colors[10] = 0;
         // Gurim OS: no tema claro a cor do app clareia em vez de escurecer, com texto escuro.
         if (m_options.gurim && !m_dark) {
-            constexpr double text[3] = {0.071, 0.082, 0.078};
+            constexpr double text[3] = {0.03, 0.04, 0.035};
             for (int i = 0; i < 3; ++i) {
                 colors[i] = c[i] * 0.18 + 0.82;
                 colors[3 + i] = text[i];
                 colors[6 + i] = c[i] * 0.35 + text[i] * 0.65;
             }
             colors[10] = 1;
+        }
+    }
+    // Gurim OS: o texto sempre se lê sobre o fundo. Nas cores próprias quem escolhe é a pessoa.
+    if (theme != Custom || (m_options.followWindow && m_windowColor.isValid())) {
+        const double ink = colors[10] > 0.5 ? 1 : 0; // para onde o fundo se afasta do texto
+        for (int step = 0; step < 40 && contrastRatio(packed(colors[0], colors[1], colors[2]),
+                                                      packed(colors[3], colors[4], colors[5])) < 8; ++step)
+            for (int i = 0; i < 3; ++i)
+                colors[i] += (ink - colors[i]) * 0.08;
+        // Os textos na cor de destaque, puxada para o texto até ler tão bem quanto ele.
+        if (m_options.accentText && accentColor().isValid()) {
+            const QColor text = QColor::fromRgbF(colors[3], colors[4], colors[5]);
+            // No vidro suave o fundo é a tinta dele, não a cor do app da frente.
+            const bool glass = glassOn() && m_options.glassStyle == 1;
+            const double k = colors[10];
+            const int fill = glass ? packed(0.035 + 0.910 * k, 0.045 + 0.910 * k, 0.065 + 0.905 * k)
+                                   : packed(colors[0], colors[1], colors[2]);
+            for (int step = 0; step <= 20; ++step) {
+                const QColor tone = mixed(accentColor(), text, step / 20.0);
+                put(colors, 3, tone.redF(), tone.greenF(), tone.blueF());
+                if (contrastRatio(packed(tone), fill) >= 10.5)
+                    break;
+            }
+            put(colors, 6, colors[3], colors[4], colors[5]);
+        } else if (contrastRatio(packed(colors[6], colors[7], colors[8]), packed(colors[0], colors[1], colors[2])) < 4.5) {
+            put(colors, 6, colors[3], colors[4], colors[5]);
         }
     }
     return colors;
@@ -233,7 +280,69 @@ QColor LookModel::background(double alpha) const
 
 QColor LookModel::background() const
 {
-    return background(1);
+    QColor fill = background(1);
+    fill.setAlphaF(readableAlpha(fill.alphaF(), false, kIslandContrast));
+    return fill;
+}
+
+// Conta com as cores de chegada, para o fundo não piscar no meio de uma troca de tema.
+double LookModel::readableAlpha(double alpha, bool glass, double contrast) const
+{
+    const Colors &c = m_target;
+    const double k = std::clamp(c[10], 0.0, 1.0);
+    const double fill[3] = {glass ? 0.035 + 0.910 * k : c[0], glass ? 0.045 + 0.910 * k : c[1],
+                            glass ? 0.065 + 0.905 * k : c[2]};
+    const int text = packed(c[3], c[4], c[5]);
+    const double behind = luminance(c[3], c[4], c[5]) > luminance(fill[0], fill[1], fill[2]) ? 1 : 0;
+    double value = std::clamp(alpha, 0.0, 1.0);
+    for (; value < 0.96; value += 0.01) {
+        const double rest = (1 - value) * behind;
+        const double seen[3] = {fill[0] * value + rest, fill[1] * value + rest, fill[2] * value + rest};
+        const int under = packed(seen[0], seen[1], seen[2]);
+        // Os textos secundários dos painéis são o texto a 75%.
+        const int faded = packed(c[3] * 0.75 + seen[0] * 0.25, c[4] * 0.75 + seen[1] * 0.25, c[5] * 0.75 + seen[2] * 0.25);
+        if (contrastRatio(under, text) >= contrast
+            && (contrast < kPanelContrast || contrastRatio(under, faded) >= 4.5))
+            break;
+    }
+    return std::max(alpha, std::min(value, 0.96));
+}
+
+QColor LookModel::panelFill() const
+{
+    if (glassOn())
+        return panelTint();
+    QColor fill = background(1);
+    fill.setAlphaF(readableAlpha(fill.alphaF(), false, kPanelContrast));
+    return fill;
+}
+
+// O fundo do painel com o pior caso atrás dele.
+QColor LookModel::worstPanel() const
+{
+    const QColor fill = panelFill();
+    const double behind = luminance(m_target[3], m_target[4], m_target[5]) > 0.5 ? 1 : 0;
+    return mixed(QColor::fromRgbF(behind, behind, behind), fill, fill.alphaF());
+}
+
+QColor LookModel::inkOn(const QColor &fill) const
+{
+    const int under = packed(fill);
+    return contrastRatio(0xFFFFFF, under) >= contrastRatio(0x0B0D0C, under) ? QColor(Qt::white) : QColor(0x0B, 0x0D, 0x0C);
+}
+
+QColor LookModel::legible(const QColor &color) const
+{
+    const int under = packed(worstPanel());
+    const QColor text = QColor::fromRgbF(m_target[3], m_target[4], m_target[5]);
+    QColor tone = color;
+    for (int step = 0; step <= 20; ++step) {
+        tone = mixed(color, text, step / 20.0);
+        if (contrastRatio(packed(tone), under) >= 4.5)
+            break;
+    }
+    tone.setAlphaF(color.alphaF());
+    return tone;
 }
 
 void LookModel::setGlassEnvironment(bool blurLoaded, bool energySaver)
@@ -242,7 +351,7 @@ void LookModel::setGlassEnvironment(bool blurLoaded, bool energySaver)
         return;
     m_blurLoaded = blurLoaded;
     m_energySaver = energySaver;
-    emit changed();
+    retarget(false); // o vidro muda o fundo contra o qual os textos se medem
 }
 
 // A tinta sobre o desfoque: quanto da cor do fundo fica sobre o vidro, o bastante para ler os
@@ -260,12 +369,14 @@ QColor LookModel::islandTint() const
     if (m_options.glassStyle == 1) {
         const double alpha = std::clamp(0.74 * m_shown[9] * m_options.opacity / 100.0
                                             * (m_options.glassTranslucent ? 0.88 : 1.0), 0.15, 0.92);
-        return gurimGlassTint(alpha);
+        return gurimGlassTint(readableAlpha(alpha, true, kIslandContrast));
     }
     constexpr double kTint = 0.5, kTintLight = 0.38, kTranslucent = 0.5;
     const double tint = m_options.glassLight ? kTintLight : kTint;
-    return wallpaperAdaptiveTint(background(m_options.glassTranslucent ? tint * kTranslucent : tint),
-                                 m_brightWallpaper && !m_options.adaptiveText, 0.08);
+    QColor fill = background(m_options.glassTranslucent ? tint * kTranslucent : tint);
+    fill.setAlphaF(readableAlpha(fill.alphaF(), false, kIslandContrast));
+    // Só a tinta escura escurece mais: a clara leva texto escuro.
+    return wallpaperAdaptiveTint(fill, m_brightWallpaper && !m_options.adaptiveText && m_target[10] < 0.5, 0.08);
 }
 
 QColor LookModel::panelTint() const
@@ -273,13 +384,15 @@ QColor LookModel::panelTint() const
     if (m_options.glassStyle == 1) {
         const double alpha = std::clamp(0.84 * m_shown[9] * m_options.opacity / 100.0
                                             * (m_options.glassTranslucent ? 0.88 : 1.0), 0.15, 0.94);
-        return gurimGlassTint(alpha);
+        return gurimGlassTint(readableAlpha(alpha, true, kPanelContrast));
     }
     // Em wallpapers claros, escurece a tinta sem remover o blur nem deixar o painel opaco.
     constexpr double kTint = 0.62, kTintLight = 0.46, kTranslucent = 0.5;
     const double tint = m_options.glassLight ? kTintLight : kTint;
-    return wallpaperAdaptiveTint(background(m_options.glassTranslucent ? tint * kTranslucent : tint),
-                                 m_brightWallpaper && !m_options.adaptiveText, 0.08);
+    QColor fill = background(m_options.glassTranslucent ? tint * kTranslucent : tint);
+    fill.setAlphaF(readableAlpha(fill.alphaF(), false, kPanelContrast));
+    // Só a tinta escura escurece mais: a clara leva texto escuro.
+    return wallpaperAdaptiveTint(fill, m_brightWallpaper && !m_options.adaptiveText && m_target[10] < 0.5, 0.08);
 }
 
 void LookModel::setWallpaperBands(double top, double bottom)
@@ -327,7 +440,7 @@ QColor LookModel::readableOver(const QColor &fill, double wallLuma) const
     const int under = qRgb(int(seen * 255), int(seen * 255), int(seen * 255));
     if (contrastRatio(int(theme.rgb() & 0xFFFFFF), int(under & 0xFFFFFF)) >= 4.5)
         return theme;
-    const QColor light = QColor::fromRgbF(0.96, 0.965, 0.95), dark = QColor::fromRgbF(0.08, 0.09, 0.1);
+    const QColor light(Qt::white), dark = QColor::fromRgbF(0.03, 0.035, 0.03);
     return contrastRatio(int(light.rgb() & 0xFFFFFF), int(under & 0xFFFFFF))
                    >= contrastRatio(int(dark.rgb() & 0xFFFFFF), int(under & 0xFFFFFF))
                ? light
@@ -346,7 +459,9 @@ void LookModel::setBrightWallpaper(bool bright)
 // (kClearFrostedTint, 58707; UpdateGlass, 110422-110425).
 QColor LookModel::frostedFill() const
 {
-    return background(0.45);
+    QColor fill = background(0.45);
+    fill.setAlphaF(readableAlpha(fill.alphaF(), false, kIslandContrast));
+    return fill;
 }
 
 QColor LookModel::frostedClearFill() const

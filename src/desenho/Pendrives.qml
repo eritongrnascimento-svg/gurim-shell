@@ -20,15 +20,15 @@ Item {
     signal tocado()
 
     // O que se escreve sobre o destaque: branco, ou escuro sobre um claro (mod: AccentInk, 2921).
-    readonly property color tinta: 0.299 * destaque.r + 0.587 * destaque.g + 0.114 * destaque.b > 0.62
-        ? Qt.rgba(0.08, 0.08, 0.08, 1) : "white"
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    readonly property color tinta: Gurim.sobre(destaque)
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     // O destaque um pouco mais claro sob o mouse (mod: AccentLit, 2913).
     function destaqueAceso(a, luz) {
         return Qt.rgba(destaque.r + (1 - destaque.r) * 0.12 * luz, destaque.g + (1 - destaque.g) * 0.1 * luz, destaque.b, a)
     }
     // As cores de como o ejetar foi (mod 60145 e 60200).
-    readonly property color verde: Qt.rgba(0.2, 0.78, 0.35, 1)
+    readonly property color verde: Gurim.legivel(Qt.rgba(0.2, 0.78, 0.35, 1))
     readonly property color laranja: Qt.rgba(1.0, 0.45, 0.3, 1)
 
     // O que está sob o mouse acende e apaga com uma mola de 0,2 s (mod: Hover, 30896); é

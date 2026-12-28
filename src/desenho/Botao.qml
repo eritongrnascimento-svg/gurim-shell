@@ -12,7 +12,7 @@ Rectangle {
 
     height: 32
     radius: Gurim.raio(16, width, height)
-    color: principal ? "#0A85FF" : Qt.rgba(1, 1, 1, area.containsMouse ? 0.18 : 0.1)
+    color: principal ? Gurim.destaque() : Gurim.veu(area.containsMouse ? 0.18 : 0.1)
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -24,6 +24,7 @@ Rectangle {
     Texto {
         anchors.centerIn: parent
         text: botao.texto
+        color: botao.principal ? Gurim.sobre(Gurim.destaque()) : Gurim.tinta()
     }
     // Foco pelo teclado.
     Rectangle {
@@ -31,7 +32,7 @@ Rectangle {
         anchors.margins: -3
         radius: height / 2
         color: "transparent"
-        border.color: "white"
+        border.color: Gurim.tinta()
         border.width: 1
         visible: botao.activeFocus
     }

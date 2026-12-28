@@ -74,7 +74,7 @@ Item {
         height: calendario.alturaDoRelogio - 8 - y
         verticalAlignment: Text.AlignTop
         text: calendario.dados.dateText
-        opacity: 0.6
+        opacity: 0.75
         elide: Text.ElideRight
     }
     Rectangle {

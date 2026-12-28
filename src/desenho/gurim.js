@@ -21,3 +21,39 @@ function raio(n, largura, altura) {
 function fonteDoRotulo(padrao) {
     return ligado() ? aparenciaDaIlha.labelFont : padrao
 }
+
+function aparencia() {
+    return typeof aparenciaDaIlha !== "undefined" && aparenciaDaIlha !== null ? aparenciaDaIlha : null
+}
+
+// O texto da janela de Configurações: escuro no fundo claro, claro no escuro.
+function tinta() {
+    const a = aparencia()
+    return a ? a.solidText : "white"
+}
+
+// Um véu na cor do texto (cartões, campos, bordas); como texto secundário, nunca abaixo de 0,75.
+function veu(quanto) {
+    return Qt.alpha(tinta(), quanto)
+}
+
+// A cor de destaque do sistema.
+function destaque() {
+    const a = aparencia()
+    return a ? a.accentColor : "#0A85FF"
+}
+
+// O que se escreve sobre uma cor cheia: preto ou branco, o que se ler melhor.
+function sobre(cor) {
+    const a = aparencia()
+    return a ? a.inkOn(cor) : "white"
+}
+
+// Uma cor (o destaque, os avisos) na versão que se lê sobre o fundo dos painéis.
+function legivel(cor) {
+    const a = aparencia()
+    if (!a)
+        return cor
+    void a.accentReadable // refaz a conta quando o tema muda
+    return a.legible(cor)
+}

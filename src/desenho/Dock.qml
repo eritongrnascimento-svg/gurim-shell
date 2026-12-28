@@ -665,7 +665,7 @@ Item {
                 elide: Text.ElideRight
                 text: qsTr("Pesquisar apps e arquivos")
                 color: ladosDaBarra.tinta
-                opacity: 0.55
+                opacity: 0.75
                 font.family: interDaBarra.font.family
                 font.pixelSize: 13
             }
@@ -794,7 +794,7 @@ Item {
                     text: modelData.rotulo + " " + (!estado.uso ? "" : modelData.chave === "cpu" ? estado.uso.cpuText
                                                     : modelData.chave === "ram" ? estado.uso.ramText : estado.uso.vramText)
                     color: ladosDaBarra.tinta
-                    opacity: 0.6
+                    opacity: 0.75
                     font.family: ladosDaBarra.mono
                     font.pixelSize: 11
                 }
@@ -806,14 +806,14 @@ Item {
                 Text {
                     text: estado.uso ? estado.uso.netUp : ""
                     color: ladosDaBarra.tinta
-                    opacity: 0.6
+                    opacity: 0.75
                     font.family: ladosDaBarra.mono
                     font.pixelSize: 10
                 }
                 Text {
                     text: estado.uso ? estado.uso.netDown : ""
                     color: ladosDaBarra.tinta
-                    opacity: 0.6
+                    opacity: 0.75
                     font.family: ladosDaBarra.mono
                     font.pixelSize: 10
                 }
@@ -863,7 +863,7 @@ Item {
                 Text {
                     text: Qt.formatDate(dock.agora, "dd/MM/yyyy")
                     color: ladosDaBarra.tinta
-                    opacity: 0.6
+                    opacity: 0.75
                     font.family: interDaBarra.font.family
                     font.pixelSize: 10
                 }

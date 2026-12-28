@@ -49,7 +49,8 @@ Item {
         }
     }
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
 
     FontLoader {
         id: inter
@@ -271,7 +272,7 @@ Item {
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.width - 8)
             text: botao.texto
-            color: botao.principal ? "white" : atalhos.cor
+            color: botao.principal ? Gurim.sobre(atalhos.destaque) : atalhos.cor
             font.pixelSize: 12
             font.weight: Font.DemiBold
         }

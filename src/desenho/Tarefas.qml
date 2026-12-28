@@ -87,7 +87,8 @@ Item {
     implicitWidth: 440 - 2 * 16
     implicitHeight: coluna.height
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     readonly property color verde: Qt.rgba(0.2, 0.78, 0.35, 1)
 
     // A caixa aberta, e a tarefa que ela edita (0 uma nova).
@@ -152,7 +153,7 @@ Item {
         Rotulo {
             anchors.centerIn: parent
             text: botao.texto
-            color: botao.principal ? "white" : tarefas.cor
+            color: botao.principal ? Gurim.sobre(tarefas.destaque) : tarefas.cor
             font.weight: Font.DemiBold
         }
         MouseArea {

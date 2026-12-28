@@ -23,7 +23,7 @@ Item {
         x: 10
         visible: lista.apps.length === 0
         text: qsTr("Um app aparece aqui quando tocar algo")
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: Gurim.veu(0.75)
         font.pixelSize: 12
     }
 
@@ -42,8 +42,8 @@ Item {
                 width: (lista.width - (lista.colunas - 1) * grade.spacing) / lista.colunas
                 height: 46
                 radius: Gurim.raio(12, width, height)
-                color: modelData.on ? Qt.rgba(10 / 255, 133 / 255, 1, 0.12) : Qt.rgba(1, 1, 1, 0.06)
-                border.color: modelData.on ? Qt.rgba(10 / 255, 133 / 255, 1, 0.45) : "transparent"
+                color: modelData.on ? Qt.alpha(Gurim.destaque(), 0.12) : Gurim.veu(0.06)
+                border.color: modelData.on ? Qt.alpha(Gurim.destaque(), 0.45) : "transparent"
                 border.width: 1
                 IconeDoApp {
                     id: doApp
@@ -54,7 +54,7 @@ Item {
                     height: 24
                     fonte: cartao.modelData.app
                     soIcone: true
-                    opacity: cartao.modelData.on ? 1 : 0.45
+                    opacity: cartao.modelData.on ? 1 : 0.7
                 }
                 // Sem ícone, o quadrado de 24 com a nota (mod: 87289-87297).
                 Rectangle {
@@ -64,11 +64,11 @@ Item {
                     width: 24
                     height: 24
                     radius: Gurim.raio(6, width, height)
-                    color: Qt.rgba(1, 1, 1, 0.12)
+                    color: Gurim.veu(0.12)
                     Icone {
                         anchors.centerIn: parent
                         nome: "music"
-                        cor: Qt.rgba(1, 1, 1, cartao.modelData.on ? 0.8 : 0.4)
+                        cor: Gurim.veu(cartao.modelData.on ? 0.8 : 0.4)
                         tamanho: 18
                     }
                 }
@@ -86,7 +86,7 @@ Item {
                         width: parent.width
                         text: cartao.modelData.on ? qsTr("Traz o visualizador") : qsTr("Não escolhido")
                         elide: Text.ElideRight
-                        opacity: 0.6
+                        opacity: 0.75
                         font.pixelSize: 11
                     }
                 }

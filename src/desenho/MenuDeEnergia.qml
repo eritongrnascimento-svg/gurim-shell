@@ -23,9 +23,9 @@ Item {
     signal tocado()
 
     // O que se escreve sobre o destaque: branco, ou escuro sobre um claro (mod: AccentInk, 2921).
-    readonly property color tinta: 0.299 * destaque.r + 0.587 * destaque.g + 0.114 * destaque.b > 0.62
-        ? Qt.rgba(0.08, 0.08, 0.08, 1) : "white"
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    readonly property color tinta: Gurim.sobre(destaque)
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
 
     readonly property int largura: 224 // 236 menos as duas margens de 6
     readonly property int linha: 36

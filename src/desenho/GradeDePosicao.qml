@@ -2,6 +2,7 @@
 // de cada borda, e o meio da tela). O ponto em uso fica azul; um lugar solto, vindo do
 // arrastar, ganha o seu ponto azul (mod: ControlPanel::DrawPlaceGrid, 83987).
 import QtQuick
+import "gurim.js" as Gurim
 
 Rectangle {
     id: grade
@@ -13,13 +14,13 @@ Rectangle {
     signal escolhido(int ponto)
 
     readonly property int margem: 6
-    readonly property color azul: "#0A85FF"
+    readonly property color azul: Gurim.destaque()
 
     width: 54
     height: 32
     radius: 5
-    color: Qt.rgba(1, 1, 1, 0.1)
-    border.color: Qt.rgba(1, 1, 1, 0.25)
+    color: Gurim.veu(0.1)
+    border.color: Gurim.veu(0.25)
     border.width: 1
 
     function noLugar(fx, fy) {
@@ -50,7 +51,7 @@ Rectangle {
             width: 2 * raio
             height: 2 * raio
             radius: raio
-            color: emUso ? grade.azul : Qt.rgba(1, 1, 1, sobOMouse ? 0.8 : 0.4)
+            color: emUso ? grade.azul : Gurim.veu(sobOMouse ? 0.8 : 0.4)
 
             // A área de clique é a terça parte da grade em volta do ponto (mod: PlaceDotAt).
             MouseArea {

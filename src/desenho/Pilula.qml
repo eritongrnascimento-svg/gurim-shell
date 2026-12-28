@@ -1235,7 +1235,7 @@ Rectangle {
                                 : botoesDeMidia.visible && pilula.tocando.playing ? "pause" : "play"
                             cor: pilula.aparencia.icon
                             tamanho: pilula.tamanhoDoIcone * botoesDeMidia.fator
-                            opacity: botao.ativo ? 1 : 0.4
+                            opacity: botao.ativo ? 1 : 0.7
                         }
                         TapHandler {
                             onTapped: botao.aperta()
@@ -2038,7 +2038,7 @@ Rectangle {
                     height: Math.round(9 * contagem.escala)
                     verticalAlignment: Text.AlignVCenter
                     text: contagem.visible ? pilula.ilha.countdownTitle : ""
-                    color: Qt.alpha(pilula.aparencia.glassText, 0.55)
+                    color: Qt.alpha(pilula.aparencia.glassText, 0.75)
                     font.family: pilula.aparencia.textFont || inter.font.family
                     font.pixelSize: Math.max(1, Math.round(7.5 * contagem.escala))
                     font.weight: Font.DemiBold
@@ -2941,14 +2941,14 @@ Rectangle {
                                 Icone {
                                     anchors.verticalCenter: parent.verticalCenter
                                     nome: vaga.dado ? vaga.dado.icon : "component"
-                                    cor: Qt.alpha(pilula.aparencia.glassText, 0.55)
+                                    cor: Qt.alpha(pilula.aparencia.glassText, 0.75)
                                     tamanho: Math.max(1, Math.round(7 * usoNaPilula.escala))
                                 }
                                 Text {
                                     objectName: "nomeDoUso"
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: vaga.dado ? vaga.dado.name : ""
-                                    color: Qt.alpha(pilula.aparencia.glassText, 0.55)
+                                    color: Qt.alpha(pilula.aparencia.glassText, 0.75)
                                     font.family: pilula.aparencia.textFont || inter.font.family
                                     font.pixelSize: Math.max(1, Math.round(7.5 * usoNaPilula.escala))
                                     font.weight: Font.DemiBold
@@ -3040,7 +3040,7 @@ Rectangle {
                     height: Math.round(9 * velocidadeDaRede.escala)
                     verticalAlignment: Text.AlignVCenter
                     text: velocidadeDaRede.dados !== null ? velocidadeDaRede.dados.netUp : ""
-                    color: Qt.alpha(pilula.aparencia.glassText, 0.55)
+                    color: Qt.alpha(pilula.aparencia.glassText, 0.75)
                     font.family: pilula.aparencia.textFont || inter.font.family
                     font.pixelSize: Math.max(1, Math.round(7.5 * velocidadeDaRede.escala))
                     font.weight: Font.DemiBold
@@ -3193,7 +3193,7 @@ Rectangle {
                                 height: Math.round(9 * relogiosMundiais.escala)
                                 verticalAlignment: Text.AlignVCenter
                                 text: relogio.modelData.name
-                                color: Qt.alpha(pilula.aparencia.glassText, 0.55)
+                                color: Qt.alpha(pilula.aparencia.glassText, 0.75)
                                 font.family: pilula.aparencia.textFont || inter.font.family
                                 font.pixelSize: Math.max(1, Math.round(7.5 * relogiosMundiais.escala))
                                 font.weight: Font.DemiBold
@@ -3452,7 +3452,7 @@ Rectangle {
                                 height: Math.round(9 * timerNaPilula.escala)
                                 verticalAlignment: Text.AlignVCenter
                                 text: vaga.modelData.name
-                                color: Qt.alpha(pilula.aparencia.glassText, 0.55)
+                                color: Qt.alpha(pilula.aparencia.glassText, 0.75)
                                 font: larguraDoNome.font
                             }
                             Text {
@@ -3723,7 +3723,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     text: pilula.dataEmPe
-                    color: Qt.alpha(pilula.aparencia.glassText, 0.6)
+                    color: Qt.alpha(pilula.aparencia.glassText, 0.75)
                     font.family: pilula.aparencia.clockFont || inter.font.family
                     font.pixelSize: Math.round(11.5 * pilula.aparencia.scale)
                 }

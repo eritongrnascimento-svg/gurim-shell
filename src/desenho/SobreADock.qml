@@ -362,7 +362,7 @@ Item {
             verticalAlignment: Text.AlignVCenter
             visible: busca.text.length === 0
             color: sobre.tinta
-            opacity: 0.5
+            opacity: 0.75
             font: busca.font
             text: qsTr("Buscar no GurimPad: apps, arquivos e configurações")
         }
@@ -672,7 +672,7 @@ Item {
             Text {
                 width: parent.width
                 color: sobre.tinta
-                opacity: 0.68
+                opacity: 0.75
                 font.family: inter.font.family
                 font.pixelSize: 11
                 elide: Text.ElideRight
@@ -842,7 +842,7 @@ Item {
                 verticalAlignment: Text.AlignVCenter
                 text: qsTr("PESQUISAR")
                 color: sobre.tinta
-                opacity: 0.55
+                opacity: 0.75
                 font.family: Gurim.fonteDoRotulo(inter.font.family)
                 font.pixelSize: 10
                 font.letterSpacing: 1.5
@@ -859,7 +859,7 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                     visible: buscaDaBarra.text.length === 0
                     color: sobre.tinta
-                    opacity: 0.5
+                    opacity: 0.75
                     font: buscaDaBarra.font
                     text: qsTr("Apps, arquivos, configurações ou a web")
                 }
@@ -947,7 +947,7 @@ Item {
                             elide: Text.ElideMiddle
                             text: achado.modelData.subtitle ?? (achado.modelData.source === "app" ? qsTr("Aplicativo") : "")
                             color: sobre.tinta
-                            opacity: 0.55
+                            opacity: 0.75
                             font.family: inter.font.family
                             font.pixelSize: 11
                         }
@@ -1062,7 +1062,7 @@ Item {
                 radius: Gurim.raio(7, width, height)
                 color: Qt.alpha(perigo ? "#e5484d" : sobre.tinta, toque.containsMouse && ativa ? (perigo ? 0.22 : 0.10) : 0)
                 Behavior on color { ColorAnimation { duration: 110 } }
-                opacity: ativa ? 1 : 0.45
+                opacity: ativa ? 1 : 0.7
                 Accessible.role: Accessible.Button
                 Accessible.name: texto
                 Accessible.onPressAction: if (ativa) escolhida()
@@ -1152,7 +1152,7 @@ Item {
                 wrapMode: Text.WordWrap
                 text: painelDeEnergia.energia ? painelDeEnergia.energia.question + " " + qsTr("Clique de novo para confirmar.") : ""
                 color: sobre.tinta
-                opacity: 0.7
+                opacity: 0.75
                 font.family: inter.font.family
                 font.pixelSize: 11
             }
@@ -1206,7 +1206,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: qsTr("CENTRAL DE CONTROLE")
                     color: sobre.tinta
-                    opacity: 0.6
+                    opacity: 0.75
                     font.family: Gurim.fonteDoRotulo(inter.font.family)
                     font.pixelSize: 10
                     font.letterSpacing: 1.5
@@ -1264,7 +1264,7 @@ Item {
                         border.width: 1
                         border.color: modelData.ligado ? Qt.alpha(sobre.aparencia.accentColor, 0.75)
                                                        : Qt.alpha(sobre.tinta, 0.16)
-                        opacity: modelData.pode ? 1 : 0.5
+                        opacity: modelData.pode ? 1 : 0.7
                         Accessible.role: Accessible.Button
                         Accessible.name: modelData.titulo + ": " + modelData.valor
                         Column {
@@ -1275,7 +1275,7 @@ Item {
                             Text {
                                 text: cartao.modelData.titulo
                                 color: sobre.tinta
-                                opacity: 0.65
+                                opacity: 0.75
                                 font.family: inter.font.family
                                 font.pixelSize: 11
                             }
@@ -1354,7 +1354,7 @@ Item {
                         y: 9
                         text: Math.round(deslize.modelData.parte * 100) + "%"
                         color: sobre.tinta
-                        opacity: 0.6
+                        opacity: 0.75
                         font.family: Gurim.fonteDoRotulo(inter.font.family)
                         font.pixelSize: 10
                     }
@@ -1517,7 +1517,7 @@ Item {
                 verticalAlignment: Text.AlignVCenter
                 text: qsTr("ITENS DA BARRA")
                 color: sobre.tinta
-                opacity: 0.6
+                opacity: 0.75
                 font.family: Gurim.fonteDoRotulo(inter.font.family)
                 font.pixelSize: 10
                 font.letterSpacing: 1.5
@@ -1648,7 +1648,7 @@ Item {
                         width: parent.width - 20
                         anchors.verticalCenter: parent.verticalCenter
                         color: sobre.tinta
-                        opacity: linha.modelData.enabled ? 1 : 0.4
+                        opacity: linha.modelData.enabled ? 1 : 0.7
                         font.family: inter.font.family
                         font.pixelSize: 13
                         elide: Text.ElideRight

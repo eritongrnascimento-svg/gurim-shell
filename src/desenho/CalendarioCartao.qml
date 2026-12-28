@@ -78,7 +78,7 @@ Item {
             width: parent.width
             height: 20
             text: cartao.dados.selectedMonth
-            opacity: 0.6
+            opacity: 0.75
         }
         Escrito {
             objectName: "diaGrande"
@@ -98,7 +98,7 @@ Item {
             width: parent.width
             height: 18
             text: qsTr("Semana %1").arg(cartao.dados.selectedWeek)
-            opacity: 0.55
+            opacity: 0.75
             font.pixelSize: 11 // 11,5 no mod
         }
         Escrito {
@@ -229,7 +229,7 @@ Item {
                 height: 24
                 horizontalAlignment: Text.AlignLeft
                 text: cartao.dados.dayTitle
-                opacity: 0.6
+                opacity: 0.75
                 font.pixelSize: 11 // 11,5 no mod
                 font.weight: Font.DemiBold
             }

@@ -42,9 +42,9 @@ Column {
             width: Math.min(470, lista.width)
             height: 32
             radius: Gurim.raio(16, width, height)
-            color: Qt.rgba(1, 1, 1, 0.08)
+            color: Gurim.veu(0.08)
             border.width: escolhido || activeFocus ? 1.5 : 0
-            border.color: "#0A85FF"
+            border.color: Gurim.destaque()
 
             activeFocusOnTab: !lista.inerte
             Accessible.role: Accessible.RadioButton
@@ -63,7 +63,7 @@ Column {
                 width: Math.max(height, parent.width * linha.progresso)
                 height: parent.height
                 radius: parent.radius
-                color: Qt.rgba(0.04, 0.52, 1, 0.35)
+                color: Qt.alpha(Gurim.destaque(), 0.35)
             }
 
             MouseArea {
@@ -83,7 +83,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 text: linha.detalhe
                 font.pixelSize: 12
-                color: Qt.rgba(1, 1, 1, 0.55)
+                color: Gurim.veu(0.75)
             }
 
             Item {
@@ -107,7 +107,7 @@ Column {
                     anchors.centerIn: parent
                     nome: "recycle-bin"
                     tamanho: 14
-                    cor: lixeira.activeFocus ? "#0A85FF" : "white"
+                    cor: lixeira.activeFocus ? Gurim.legivel(Gurim.destaque()) : Gurim.tinta()
                 }
                 MouseArea {
                     anchors.fill: parent

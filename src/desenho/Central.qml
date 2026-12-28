@@ -24,8 +24,7 @@ Item {
     // mod: Accent, 2890), e o que se escreve sobre ela, branco ou escuro sobre um destaque
     // claro (mod: AccentInk, 2921).
     property color destaque: "#0A85FF"
-    readonly property color tinta: 0.299 * destaque.r + 0.587 * destaque.g + 0.114 * destaque.b > 0.62
-        ? Qt.rgba(0.08, 0.08, 0.08, 1) : "white"
+    readonly property color tinta: Gurim.sobre(destaque)
     // O nível das animações (molas::Level).
     property int nivel: 0
     // O vidro com "luz e sombra" (LookModel.glassLightOn; mod: GlassLightOn, 29260): os cantos de até 22, a luz
@@ -170,7 +169,7 @@ Item {
         height: central.alturaDoBloco
         radius: central.raioDoControle(width, height)
         color: Qt.alpha(central.cor, sobOBloco.hovered && !esmaecido ? 0.14 : 0.08)
-        opacity: esmaecido ? 0.45 : 1
+        opacity: esmaecido ? 0.65 : 1
 
         Accessible.role: Accessible.Button
         Accessible.name: titulo + ": " + subtitulo
@@ -240,7 +239,7 @@ Item {
             fontSizeMode: Text.Fit
             minimumPixelSize: 9
             text: bloco.subtitulo
-            opacity: 0.55
+            opacity: 0.75
         }
     }
 
@@ -261,7 +260,7 @@ Item {
         height: central.alturaDoQuadrado
         radius: central.raioDoControle(width, height)
         color: ativo && !esmaecido ? central.destaque : Qt.alpha(central.cor, 0.08)
-        opacity: esmaecido ? 0.45 : 1
+        opacity: esmaecido ? 0.65 : 1
 
         Accessible.role: Accessible.Button
         Accessible.name: esmaecido ? titulo + ": " + motivo : titulo
@@ -352,7 +351,7 @@ Item {
         rightPadding: 12
         wrapMode: Text.WordWrap
         maximumLineCount: 2
-        opacity: 0.55
+        opacity: 0.75
     }
 
     // A página inicial: os controles da lista, em fileiras (ControlCenterModel.controlRows);
@@ -507,7 +506,7 @@ Item {
             height: 26
             text: qsTr("Adicionar controles")
             font.weight: Font.DemiBold
-            opacity: 0.55
+            opacity: 0.75
         }
         Grid {
             visible: central.editando && central.dados.addable.length > 0
@@ -767,7 +766,7 @@ Item {
             height: central.alturaDaLinha
             radius: central.raioDoControle(width, height)
             color: Qt.alpha(central.cor, 0.08)
-            opacity: 0.45
+            opacity: 0.75
             Escrito {
                 x: 12
                 width: parent.width - 24
@@ -827,7 +826,7 @@ Item {
             height: varias ? 40 + 52 * telas.length : 72
             radius: central.raioDoControle(width, height)
             color: Qt.alpha(central.cor, 0.08)
-            opacity: central.dados.brightnessAvailable ? 1 : 0.45
+            opacity: central.dados.brightnessAvailable ? 1 : 0.7
 
             Escrito {
                 x: 12
@@ -845,7 +844,7 @@ Item {
                 y: 34
                 width: parent.width - 24
                 height: 26
-                opacity: 0.55
+                opacity: 0.75
                 text: central.dados.brightnessResponds ? qsTr("Nenhuma tela permite ajustar o brilho")
                                                        : qsTr("O Plasma não informa o brilho")
             }
@@ -876,7 +875,7 @@ Item {
                         y: secao.varias ? parent.topo - 20 : 6
                         height: secao.varias ? 18 : 24
                         text: modelData.percent + "%"
-                        opacity: 0.55
+                        opacity: 0.75
                     }
                     Barra {
                         objectName: "barraDeBrilho" + index
@@ -963,7 +962,7 @@ Item {
                 y: 54
                 width: parent.width - 24
                 height: 20
-                opacity: 0.6
+                opacity: 0.75
                 font.pixelSize: 11
                 text: secao.dados !== null ? secao.dados.status : qsTr("O mosaico do KWin não está disponível")
             }
@@ -1083,7 +1082,7 @@ Item {
                 x: 10
                 anchors.verticalCenter: parent.verticalCenter
                 nome: "ethernet"
-                cor: central.dados.wiredConnected ? central.destaque : Qt.alpha(central.cor, 0.6)
+                cor: central.dados.wiredConnected ? Gurim.legivel(central.destaque) : Qt.alpha(central.cor, 0.75)
                 tamanho: 16
             }
             Escrito {
@@ -1091,7 +1090,7 @@ Item {
                 x: 36
                 width: parent.width - x - 8
                 height: parent.height
-                opacity: central.dados.wiredConnected ? 0.95 : 0.6
+                opacity: central.dados.wiredConnected ? 0.95 : 0.7
                 text: qsTr("Cabo de rede") + " · " + (!central.dados.wiredConnected ? qsTr("desconectado")
                     : qsTr("Conectado") + (central.dados.wiredSpeedText !== "" ? " · " + central.dados.wiredSpeedText : ""))
             }
@@ -1135,7 +1134,7 @@ Item {
                     x: 10
                     anchors.verticalCenter: parent.verticalCenter
                     nome: central.wifi(rede.dado.level ?? 0)
-                    cor: rede.dado.connected ? central.destaque : central.cor
+                    cor: rede.dado.connected ? Gurim.legivel(central.destaque) : central.cor
                     tamanho: 16
                 }
                 Escrito {
@@ -1156,7 +1155,7 @@ Item {
                         visible: rede.dado.connecting === true
                         height: 24
                         text: qsTr("Conectando…")
-                        opacity: 0.55
+                        opacity: 0.75
                     }
                     BotaoDaLinha {
                         objectName: "desconectar"
@@ -1178,7 +1177,7 @@ Item {
                         visible: rede.dado.secured === true
                         anchors.verticalCenter: parent.verticalCenter
                         nome: "lock"
-                        cor: Qt.alpha(central.cor, 0.5)
+                        cor: Qt.alpha(central.cor, 0.75)
                         tamanho: 12
                     }
                 }
@@ -1249,7 +1248,7 @@ Item {
                 height: parent.height
                 visible: campo.text === ""
                 text: qsTr("Senha")
-                opacity: 0.4
+                opacity: 0.75
                 font.pixelSize: 13
             }
         }
@@ -1263,7 +1262,7 @@ Item {
                 height: parent.height
                 wrapMode: Text.WordWrap
                 maximumLineCount: 2
-                opacity: 0.7
+                opacity: 0.75
                 text: central.dados.connecting === central.redeDaSenha ? qsTr("Conectando…")
                     : central.dados.failedNetwork === central.redeDaSenha ? central.motivo(central.dados.failure)
                     : ""
@@ -1277,7 +1276,7 @@ Item {
                 height: 32
                 radius: Gurim.raio(16, width, height)
                 color: central.destaque
-                opacity: campo.text !== "" ? 1 : 0.5
+                opacity: campo.text !== "" ? 1 : 0.7
 
                 Accessible.role: Accessible.Button
                 Accessible.name: qsTr("Conectar")
@@ -1344,7 +1343,7 @@ Item {
                     x: 10
                     anchors.verticalCenter: parent.verticalCenter
                     nome: "bluetooth"
-                    cor: dispositivo.dado.connected ? central.destaque : central.cor
+                    cor: dispositivo.dado.connected ? Gurim.legivel(central.destaque) : central.cor
                     tamanho: 16
                 }
                 Escrito {
@@ -1374,7 +1373,7 @@ Item {
                     width: 88
                     height: parent.height
                     horizontalAlignment: Text.AlignRight
-                    opacity: 0.5
+                    opacity: 0.75
                     text: dispositivo.dado.connecting === true ? qsTr("Conectando…")
                         : dispositivo.dado.connected === true ? qsTr("Conectado") : ""
                 }

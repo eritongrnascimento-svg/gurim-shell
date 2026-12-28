@@ -60,7 +60,7 @@ Rectangle {
     readonly property bool textoRuim: cores && ilha !== null && ilha.look.customTextHardToRead
     readonly property bool iconesRuins: cores && ilha !== null && ilha.look.customIconsHardToRead
     readonly property bool dificil: textoRuim || iconesRuins
-    readonly property color laranja: Qt.rgba(1, 0.62, 0.04, 1)
+    readonly property color laranja: Gurim.legivel(Qt.rgba(1, 0.62, 0.04, 1))
     // O catálogo não traz o ícone desta linha; o do mod é 0xE790 (86719).
     readonly property string glifo: dificil ? "0xE7BA" : cores ? "0xE790" : dados.glyph || ""
     readonly property string nome: dificil ? qsTr("Difícil de ler: cores parecidas")
@@ -100,7 +100,7 @@ Rectangle {
     // a tinta vem do tema claro/escuro do sistema, como os demais painéis da Ilha.
     // vidro fino: o cartão é só um véu claro sobre a tinta da janela, com a borda de 1 px
     color: ilha !== null ? Qt.alpha(ilha.look.text, 0.045) : "#1B1B1B"
-    border.color: ilha !== null ? Qt.alpha(ilha.look.text, 0.12) : Qt.rgba(1, 1, 1, 0.06)
+    border.color: ilha !== null ? Qt.alpha(ilha.look.text, 0.12) : Gurim.veu(0.06)
     border.width: 1
 
     // Esmaecida: o clique na linha mostra tudo de que ela precisa. O controle deslizante
@@ -119,8 +119,8 @@ Rectangle {
         y: textos.y + 2
         tamanho: 16
         nome: cartao.glifo
-        cor: cartao.dificil ? cartao.laranja : "white"
-        opacity: cartao.esmaecida ? 0.4 : 1
+        cor: cartao.dificil ? cartao.laranja : Gurim.tinta()
+        opacity: cartao.esmaecida ? 0.6 : 1
     }
 
     Column {
@@ -138,8 +138,8 @@ Rectangle {
             wrapMode: Text.WordWrap
             elide: Text.ElideNone
             text: cartao.nome + cartao.escolhida
-            color: cartao.dificil ? cartao.laranja : "white"
-            opacity: cartao.esmaecida ? 0.4 : 1
+            color: cartao.dificil ? cartao.laranja : Gurim.tinta()
+            opacity: cartao.esmaecida ? 0.6 : 1
         }
         Texto {
             objectName: "sobONome"
@@ -148,7 +148,7 @@ Rectangle {
             elide: Text.ElideNone
             text: cartao.esmaecida ? cartao.estado.reason : cartao.troca.description || cartao.dados.description
             visible: text.length > 0
-            color: Qt.alpha(cartao.dificil ? cartao.laranja : "white", 0.55)
+            color: cartao.dificil ? cartao.laranja : Gurim.veu(0.75)
             font.pixelSize: 12
 
             Accessible.role: Accessible.StaticText
@@ -176,7 +176,7 @@ Rectangle {
             elide: Text.ElideNone
             text: qsTr("As escolhas esmaecidas ainda não estão disponíveis")
             visible: !cartao.esmaecida && (cartao.opcoes || []).some(o => o.disabled)
-            color: Qt.alpha("white", 0.55)
+            color: Gurim.veu(0.75)
             font.pixelSize: 12
 
             Accessible.role: Accessible.StaticText
@@ -188,7 +188,7 @@ Rectangle {
         id: controle
         x: cartao.previa ? 0 : cartao.aoLado ? cartao.width - cartao.espaco - width : cartao.espaco
         y: cartao.previa ? 0 : cartao.aoLado ? Math.round((cartao.height - height) / 2) : cartao.espaco + textos.height
-        opacity: cartao.esmaecida ? 0.4 : 1
+        opacity: cartao.esmaecida ? 0.6 : 1
         sourceComponent: cartao.previa ? previaDaIlha : cartao.pacotes ? listaDePacotes : cartao.grade ? gradeDeIcones
             : cartao.dados.control === "toggle" ? chave
             : cartao.dados.control === "slider" ? deslizante
@@ -376,7 +376,7 @@ Rectangle {
             visible: !!cartao.dados.url
             width: visible ? implicitWidth : 0
             text: qsTr("Abrir")
-            color: "#0A85FF"
+            color: Gurim.legivel(Gurim.destaque())
             Accessible.role: Accessible.Link
             Accessible.name: cartao.dados.name
             Accessible.onPressAction: cartao.pedeDialogo("link", cartao.dados.url)
@@ -424,7 +424,7 @@ Rectangle {
                 selectByMouse: true
                 wrapMode: TextEdit.WrapAnywhere
                 text: cartao.registros ? cartao.registros.text() : ""
-                color: Qt.rgba(1, 1, 1, 0.7)
+                color: Gurim.veu(0.75)
                 font.family: "monospace"
                 font.pixelSize: 11
             }
@@ -451,7 +451,7 @@ Rectangle {
                 anchors.verticalCenter: cancelar.verticalCenter
                 text: qsTr("%1 de %2").arg(cartao.passo + 1).arg(6)
                 font.pixelSize: 12
-                opacity: 0.55
+                opacity: 0.75
             }
             Botao {
                 objectName: "assistente:voltar"
@@ -491,10 +491,10 @@ Rectangle {
             width: Math.max(180, rotuloDasTeclas.implicitWidth + 28)
             height: 32
             radius: Gurim.raio(16, width, height)
-            color: Qt.rgba(1, 1, 1, activeFocus ? 0.16 : 0.08)
+            color: Gurim.veu(activeFocus ? 0.16 : 0.08)
             border.width: activeFocus ? 1 : 0
-            border.color: "#0A85FF"
-            opacity: cartao.esmaecida ? 0.4 : 1
+            border.color: Gurim.destaque()
+            opacity: cartao.esmaecida ? 0.6 : 1
             activeFocusOnTab: !cartao.esmaecida
 
             Accessible.role: Accessible.Button
@@ -537,7 +537,7 @@ Rectangle {
             objectName: "controle:" + cartao.dados.id
             text: qsTr("Em construção")
             font.pixelSize: 12
-            opacity: 0.45
+            opacity: 0.75
         }
     }
 
@@ -552,7 +552,7 @@ Rectangle {
         verticalAlignment: Text.AlignVCenter
         visible: cartao.catalogo.restoreOption === cartao.dados.id
         text: qsTr("Restaurar o que mudou")
-        color: "#0A85FF"
+        color: Gurim.legivel(Gurim.destaque())
         font.pixelSize: 12
 
         Accessible.role: Accessible.Button

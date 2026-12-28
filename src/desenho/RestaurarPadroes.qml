@@ -76,9 +76,9 @@ Item {
         width: Math.min(520, restaurar.width - 48)
         height: Math.min(restaurar.height - 48, conteudo.implicitHeight + 32)
         radius: Gurim.raio(12, width, height)
-        color: Qt.rgba(0.09, 0.10, 0.10, 0.96)
+        color: Gurim.aparencia() ? Qt.alpha(Gurim.aparencia().panelTint, 0.98) : Qt.rgba(0.09, 0.10, 0.10, 0.96)
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, 0.14)
+        border.color: Gurim.veu(0.14)
         Keys.onEscapePressed: restaurar.fecha()
         MouseArea { anchors.fill: parent } // o clique no quadro não fecha
 
@@ -98,7 +98,7 @@ Item {
             Texto {
                 width: parent.width
                 wrapMode: Text.WordWrap
-                opacity: 0.7
+                opacity: 0.75
                 text: qsTr("Escolha as seções que voltam ao padrão. Os apps fixados na dock, os perfis e as listas ficam como estão.")
             }
 
@@ -166,7 +166,7 @@ Item {
                         objectName: "confirmarRestaurar"
                         width: 120
                         principal: true
-                        opacity: restaurar.quantas > 0 ? 1 : 0.4
+                        opacity: restaurar.quantas > 0 ? 1 : 0.7
                         texto: qsTr("Restaurar")
                         onAcionado: if (restaurar.quantas > 0) restaurar.confirma()
                     }

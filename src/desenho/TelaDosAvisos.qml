@@ -14,7 +14,7 @@ Item {
     property string nome: ""
     signal escolhido(int valor)
 
-    readonly property color azul: "#0A85FF"
+    readonly property color azul: Gurim.destaque()
     readonly property int largura: 168
     readonly property int altura: 96
     function texto(v) {
@@ -33,7 +33,7 @@ Item {
         width: 150
         height: 28
         radius: Gurim.raio(8, width, height)
-        color: Qt.rgba(1, 1, 1, tela.valor === 0 ? 0.16 : areaDoSino.containsMouse && !tela.inerte ? 0.1 : 0.05)
+        color: Gurim.veu(tela.valor === 0 ? 0.16 : areaDoSino.containsMouse && !tela.inerte ? 0.1 : 0.05)
         border.color: tela.valor === 0 ? tela.azul : "transparent"
         Accessible.role: Accessible.RadioButton
         Accessible.name: tela.texto(0)
@@ -53,7 +53,7 @@ Item {
             height: parent.height
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
-            color: "white"
+            color: Gurim.tinta()
             opacity: tela.valor === 0 ? 0.95 : 0.7
             font.pixelSize: 12
             text: tela.texto(0)
@@ -73,8 +73,8 @@ Item {
         width: tela.largura + 10
         height: tela.altura + 10
         radius: Gurim.raio(8, width, height)
-        color: Qt.rgba(1, 1, 1, 0.05)
-        border.color: Qt.rgba(1, 1, 1, 0.3)
+        color: Gurim.veu(0.05)
+        border.color: Gurim.veu(0.3)
 
         Grid {
             x: 5
@@ -102,7 +102,7 @@ Item {
                         radius: height / 2
                         x: celula.coluna === 0 ? 2 : celula.coluna === 2 ? parent.width - 2 - width : (parent.width - width) / 2
                         y: celula.linha === 0 ? 2 : celula.linha === 2 ? parent.height - 2 - height : (parent.height - height) / 2
-                        color: celula.emUso ? tela.azul : Qt.rgba(1, 1, 1, areaDaCelula.containsMouse && !tela.inerte ? 0.5 : 0.2)
+                        color: celula.emUso ? tela.azul : Gurim.veu(areaDaCelula.containsMouse && !tela.inerte ? 0.5 : 0.2)
                     }
                     MouseArea {
                         id: areaDaCelula
@@ -122,8 +122,8 @@ Item {
         y: miniatura.height + 4
         width: miniatura.width
         horizontalAlignment: Text.AlignHCenter
-        color: "white"
-        opacity: 0.7
+        color: Gurim.tinta()
+        opacity: 0.75
         font.pixelSize: 11
         text: tela.valor > 0 ? tela.texto(tela.valor) : ""
     }

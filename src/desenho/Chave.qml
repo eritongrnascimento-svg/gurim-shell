@@ -10,14 +10,14 @@ Rectangle {
     property bool ligada: false
     property string nome
     // O trilho ligado: o azul das Configurações; na Central, a cor de destaque.
-    property color destaque: "#0A85FF"
+    property color destaque: Gurim.destaque()
 
     signal alternada()
 
     width: 36
     height: 20
     radius: height / 2
-    color: ligada ? destaque : Qt.rgba(1, 1, 1, 0.22)
+    color: ligada ? destaque : Gurim.veu(0.22)
 
     activeFocusOnTab: true
     Accessible.role: Accessible.CheckBox
@@ -44,7 +44,7 @@ Rectangle {
         anchors.margins: -3
         radius: height / 2
         color: "transparent"
-        border.color: "white"
+        border.color: Gurim.tinta()
         border.width: 1
         visible: chave.activeFocus
     }

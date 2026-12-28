@@ -102,7 +102,7 @@ private slots:
         QTest::newRow("preto") << QByteArray("islandTheme=0") << true << preto << branco << branco;
         QTest::newRow("grafite") << QByteArray("islandTheme=1") << true << QColor(43, 43, 48) << branco << branco;
         QTest::newRow("claro") << QByteArray("islandTheme=2") << true << claro << escuroDoClaro << escuroDoClaro;
-        QTest::newRow("destaque") << QByteArray("islandTheme=3") << true << QColor(34, 96, 128) << branco << branco;
+        QTest::newRow("destaque") << QByteArray("islandTheme=3") << true << QColor(0x1C, 0x51, 0x6C) << branco << branco;
         QTest::newRow("automatico no escuro") << QByteArray("islandTheme=5") << true << preto << branco << branco;
         QTest::newRow("automatico no claro") << QByteArray("islandTheme=5") << false << claro << escuroDoClaro << escuroDoClaro;
         QTest::newRow("invertido no escuro") << QByteArray("islandTheme=6") << true << claro << escuroDoClaro << escuroDoClaro;
@@ -149,8 +149,8 @@ private slots:
         QVERIFY(ilha.pronta());
         COMPARA_PIXEL(ilha.imagem().pixel(ilha.preenchimento()), qRgb(0, 0, 0));
         ilha.janela.set(QColor(0xFF, 0x80, 0x00));
-        // #FF8000 × 0,55.
-        QTRY_VERIFY(perto(ilha.imagem().pixel(ilha.preenchimento()), qRgb(140, 70, 0)));
+        // #FF8000 × 0,55, escurecido até o branco se ler (Gurim OS).
+        QTRY_VERIFY(perto(ilha.imagem().pixel(ilha.preenchimento()), qRgb(0x77, 0x3C, 0)));
     }
 
     void aTrocaDeCoresNaoEInstantaneaETerminaNaCorEscolhida()
@@ -173,7 +173,7 @@ private slots:
         QVERIFY(ilha.pronta());
         const QImage imagem = ilha.imagem();
         const QRgb fundo = imagem.pixel(ilha.preenchimento());
-        QVERIFY2(qAbs(qAlpha(fundo) - 128) <= 2, qPrintable(nome(fundo)));
+        QVERIFY2(qAlpha(fundo) >= 126 && qAlpha(fundo) < 160, qPrintable(nome(fundo))); // Gurim OS: 50% ou o mínimo legível
         const QRgb texto = Ilha::tinta(imagem, ilha.area("hora"), fundo);
         QVERIFY2(perto(texto, qRgba(255, 255, 255, 255), 12), qPrintable(nome(texto)));
     }

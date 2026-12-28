@@ -193,7 +193,7 @@ Item {
             : superficie.mostrado === "desktops" || superficie.mostrado === "keyboard" ? 8 : superficie.mostrado === "tiling" ? 6 : superficie.mostrado === "recycleBin" || superficie.mostrado === "usage" ? 14 : superficie.mostrado === "power" ? 6 : 16
         lado: superficie.modelo.panelSide
         aparencia: superficie.modelo.look
-        cor: superficie.modelo.look.glassOn ? superficie.modelo.look.panelTint : superficie.modelo.look.background
+        cor: superficie.modelo.look.panelFill
         borda: superficie.modelo.look.glassOn ? "transparent" : superficie.modelo.look.edge
         // Aberto por atalho (âncora negativa): do meio da pílula.
         // Só a Ilha central centraliza os painéis; os entalhes laterais abrem junto ao ícone.
@@ -263,7 +263,7 @@ Item {
             : Math.round((superficie.ilha.barra ? 16 : 26) * avisos.bannerScale * avisos.bannerCorners)
         lado: superficie.modelo.panelSide
         aparencia: superficie.modelo.look
-        cor: superficie.modelo.look.glassOn ? superficie.modelo.look.panelTint : superficie.modelo.look.background
+        cor: superficie.modelo.look.panelFill
         borda: superficie.modelo.look.glassOn ? "transparent" : superficie.modelo.look.edge
         ancora: superficie.pilula.x + superficie.pilula.width / 2
         aberto: superficie.avisoAMostra
@@ -275,7 +275,7 @@ Item {
         Aviso {
             dados: superficie.modelo.notifications
             larguraMinima: aviso.ponto < 0 ? superficie.larguraDaIlha : 0
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             nivel: superficie.modelo.animationLevel
         }
     }
@@ -284,7 +284,7 @@ Item {
         id: listaDeNotificacoes
         ListaDeNotificacoes {
             dados: superficie.modelo.notifications
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             // Até a metade da tela, sem as margens do painel (mod: o centro de notificações),
             // medida antes do tamanho dos painéis.
             alturaMaxima: superficie.height / 2 / painel.escala - 2 * painel.espacoInterno
@@ -297,7 +297,7 @@ Item {
         id: listaDaBandeja
         BandejaLista {
             dados: superficie.modelo.tray
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             ancora: superficie.modelo.panelAnchor
             onTocado: superficie.modelo.pressPanel()
             onSoltoEm: (id, x, y) => superficie.ilha.soltaNaBandeja(id, x - superficie.pilula.x, y - superficie.pilula.y)
@@ -308,7 +308,7 @@ Item {
         id: menuDaBandeja
         MenuDaBandeja {
             dados: superficie.modelo.tray
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             onTocado: superficie.modelo.pressPanel()
         }
     }
@@ -317,7 +317,7 @@ Item {
         id: som
         Som {
             dados: superficie.modelo.sound
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             destaque: superficie.modelo.look.accentColor
             aberto: superficie.aberto
@@ -337,7 +337,7 @@ Item {
             nivel: superficie.modelo.animationLevel
             destaque: superficie.modelo.look.accentColor
             aberto: superficie.aberto
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             luz: superficie.modelo.look.glassLightOn
             claro: superficie.modelo.look.lightness > 0.5
@@ -358,7 +358,7 @@ Item {
             som: superficie.modelo.sound
             destaque: superficie.modelo.look.accentColor
             so: "battery"
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             luz: superficie.modelo.look.glassLightOn
             claro: superficie.modelo.look.lightness > 0.5
@@ -374,7 +374,7 @@ Item {
             som: superficie.modelo.sound
             destaque: superficie.modelo.look.accentColor
             so: "wifi"
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             luz: superficie.modelo.look.glassLightOn
             claro: superficie.modelo.look.lightness > 0.5
@@ -389,7 +389,7 @@ Item {
             som: superficie.modelo.sound
             destaque: superficie.modelo.look.accentColor
             so: "bluetooth"
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             luz: superficie.modelo.look.glassLightOn
             claro: superficie.modelo.look.lightness > 0.5
@@ -407,7 +407,7 @@ Item {
             nivel: superficie.modelo.animationLevel
             destaque: superficie.modelo.look.accentColor
             so: "komorebi"
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             luz: superficie.modelo.look.glassLightOn
             claro: superficie.modelo.look.lightness > 0.5
@@ -421,7 +421,7 @@ Item {
             som: superficie.modelo.sound
             destaque: superficie.modelo.look.accentColor
             so: "display"
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             luz: superficie.modelo.look.glassLightOn
             claro: superficie.modelo.look.lightness > 0.5
@@ -434,7 +434,7 @@ Item {
         id: perfis
         Perfis {
             dados: superficie.modelo
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             onTocado: superficie.modelo.pressPanel()
             onGerenciar: {
                 superficie.modelo.closePanel()
@@ -447,7 +447,7 @@ Item {
         id: painelDoTimer
         PainelDoTimer {
             dados: superficie.modelo.timer
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -459,7 +459,7 @@ Item {
         id: clima
         Clima {
             dados: superficie.modelo.weather
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             onTocado: superficie.modelo.pressPanel()
         }
@@ -469,7 +469,7 @@ Item {
         id: anotacoes
         Anotacoes {
             dados: superficie.modelo.notes
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             // Mod: ListMaxHeight (51235), 62% da tela.
             alturaMaxima: Math.max(320, superficie.height * 0.62 / painel.escala) - 2 * painel.espacoInterno
@@ -483,7 +483,7 @@ Item {
         id: tarefas
         Tarefas {
             dados: superficie.modelo.tasks
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             alturaMaxima: Math.max(320, superficie.height * 0.62 / painel.escala) - 2 * painel.espacoInterno
             aberto: superficie.modelo.openPanel === "tasks"
@@ -496,7 +496,7 @@ Item {
         id: pastas
         Pastas {
             dados: superficie.modelo.folders
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             fundo: superficie.modelo.look.background
             // Mod: Panel::MaxHeight (32061): o que a tela deixa do lado em que o painel sai,
@@ -515,7 +515,7 @@ Item {
         id: atalhos
         Atalhos {
             dados: superficie.modelo.shortcuts
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             // Mod: MaxHeight (32060), o espaço da tela do lado para onde o painel cresce, menos as
             // margens. shortcut: o lado maior, acima ou abaixo da pílula, em vez do lado do painel.
@@ -533,7 +533,7 @@ Item {
         id: prateleira
         Prateleira {
             dados: superficie.modelo.shelf
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             // Mod: Panel::MaxHeight (32060): o que a tela deixa do lado em que o painel sai, menos
             // 12 de cada lado, pelo menos 240.
@@ -550,7 +550,7 @@ Item {
         id: lancadorDeApps
         Lancador {
             dados: superficie.modelo.launcher
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             // Mod: ListMaxHeight (51235), 62% da tela.
             alturaMaxima: Math.max(320, superficie.height * 0.62 / painel.escala) - 2 * painel.espacoInterno
@@ -567,7 +567,7 @@ Item {
         id: atualizacoes
         Atualizacoes {
             dados: superficie.modelo.updates
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             alturaMaxima: Math.max(240, (superficie.modelo.atBottom ? superficie.pilula.y
                                          : superficie.height - superficie.pilula.y - superficie.pilula.height) - 24)
@@ -584,7 +584,7 @@ Item {
         id: usoDeIA
         UsoDeIA {
             dados: superficie.modelo.aiUsage
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             aberto: superficie.modelo.openPanel === "aiUsage"
             nivel: superficie.modelo.animationLevel
@@ -596,7 +596,7 @@ Item {
         id: comandos
         Comandos {
             dados: superficie.modelo.commands
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             // Mod: ListMaxHeight (51235), 62% da tela.
             alturaMaxima: Math.max(320, superficie.height * 0.62 / painel.escala) - 2 * painel.espacoInterno
@@ -610,7 +610,7 @@ Item {
         id: pendrives
         Pendrives {
             dados: superficie.modelo.drives
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -621,7 +621,7 @@ Item {
         id: idiomaDoTeclado
         IdiomaDoTeclado {
             dados: superficie.modelo.keyboard
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -633,7 +633,7 @@ Item {
         id: menuDoMosaico
         MenuDoMosaico {
             dados: superficie.modelo.tiling
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -644,7 +644,7 @@ Item {
         id: areasDeTrabalho
         AreasDeTrabalho {
             dados: superficie.modelo.desktops
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -655,7 +655,7 @@ Item {
         id: papeisDeParede
         PapeisDeParede {
             dados: superficie.modelo.wallpapers
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -667,7 +667,7 @@ Item {
         id: menuDeEnergia
         MenuDeEnergia {
             dados: superficie.modelo.power
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -678,7 +678,7 @@ Item {
         id: lixeira
         Lixeira {
             dados: superficie.modelo.recycleBin
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -689,7 +689,7 @@ Item {
         id: uso
         Uso {
             dados: superficie.modelo.usage
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
@@ -700,7 +700,7 @@ Item {
         id: letras
         Letras {
             dados: superficie.modelo.lyrics
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             destaque: superficie.modelo.look.accentColor
             // Mod: Panel::MaxHeight (32061), como o painel das pastas.
             alturaMaxima: Math.max(240, (superficie.modelo.atBottom ? superficie.pilula.y
@@ -716,7 +716,7 @@ Item {
         Midia {
             dados: superficie.modelo.media
             som: superficie.modelo.sound
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             fundo: superficie.modelo.look.background
             destaque: superficie.modelo.look.highlight
             nivel: superficie.modelo.animationLevel
@@ -749,7 +749,7 @@ Item {
         Calendario {
             dados: superficie.modelo.calendar
             relogios: superficie.modelo.worldClocks
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
         }
@@ -759,7 +759,7 @@ Item {
         CalendarioCartao {
             dados: superficie.modelo.calendar
             relogios: superficie.modelo.worldClocks
-            cor: superficie.modelo.look.glassText
+            cor: superficie.modelo.look.solidText
             nivel: superficie.modelo.animationLevel
             onTocado: superficie.modelo.pressPanel()
         }

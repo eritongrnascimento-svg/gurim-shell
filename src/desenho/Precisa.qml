@@ -25,8 +25,8 @@ Rectangle {
 
     height: coluna.height + 28
     radius: Gurim.raio(12, width, height)
-    color: "#0E0E0E"
-    border.color: Qt.rgba(0.04, 0.52, 1, 0.9)
+    color: Gurim.aparencia() ? Qt.alpha(Gurim.aparencia().panelTint, 1) : "#0E0E0E"
+    border.color: Qt.alpha(Gurim.destaque(), 0.9)
     border.width: 1.5
 
     Accessible.role: Accessible.Dialog

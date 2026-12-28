@@ -16,7 +16,7 @@ Item {
 
     // FoldersModel.
     required property QtObject dados
-    property color cor: "white"
+    property color cor: Gurim.sobre(pastas.destaque)
     property color destaque: "#0A85FF"
     property color fundo: "black"
     // A altura que as colunas podem ter, sem as margens (mod: MaxHeight, 32060), e a largura
@@ -27,7 +27,8 @@ Item {
     property bool aberto: false
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     function realce(a) { return Qt.rgba(destaque.r, destaque.g, destaque.b, a) }
     function rgb(c, a) { return Qt.rgba(((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255, a) }
     function glifo(g) { return g ? g.toString(16).toUpperCase() : "" }
@@ -622,7 +623,7 @@ Item {
                     x: 4 + (18 - tamanho) / 2
                     anchors.verticalCenter: parent.verticalCenter
                     nome: botaoDaOrdem.filtrado ? "filter" : "sort"
-                    cor: botaoDaOrdem.filtrado ? pastas.destaque : pastas.tom(0.7)
+                    cor: botaoDaOrdem.filtrado ? Gurim.legivel(pastas.destaque) : pastas.tom(0.7)
                     tamanho: 10
                 }
                 Rotulo {
@@ -762,7 +763,7 @@ Item {
                     direita: r.width - 4
                     nome: "close"
                     sobEle: pastas.sob.botao === "remove"
-                    corPropria: sobEle ? Qt.rgba(1, 0.36, 0.3, 1) : pastas.tom(0.55)
+                    corPropria: sobEle ? Gurim.legivel(Qt.rgba(1, 0.36, 0.3, 1)) : pastas.tom(0.55)
                 }
                 BotaoDaLinha {
                     visible: r.botoes && r.item.pinned && !r.arquivo
@@ -863,7 +864,7 @@ Item {
                     anchors.centerIn: parent
                     visible: pastas.dados.askRemember
                     nome: "check"
-                    cor: "white"
+                    cor: Gurim.sobre(pastas.destaque)
                     tamanho: 10
                 }
             }

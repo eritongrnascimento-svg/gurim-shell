@@ -369,7 +369,7 @@ Item {
                 visible: !imagem.pronta && !midia.pixel
                 anchors.centerIn: parent
                 nome: "music"
-                cor: Qt.alpha(midia.cor, 0.5)
+                cor: Qt.alpha(midia.cor, 0.75)
                 tamanho: Math.min(36, parent.height * 0.4)
             }
             Capa {
@@ -466,7 +466,7 @@ Item {
             width: camada.l.app.width - (iconeAoLadoDoNome.comIcone ? 19 : 0)
             height: camada.l.app.height
             text: camada.d.appName
-            opacity: 0.45
+            opacity: 0.75
             font.pixelSize: midia.aparencia === 3 ? 11 : 12
         }
         Inicial {
@@ -515,7 +515,7 @@ Item {
                 height: parent.height
                 text: camada.d.elapsedText
                 color: midia.pixel ? camada.tons.textoFraco : midia.cor
-                opacity: midia.pixel ? 1 : 0.55
+                opacity: midia.pixel ? 1 : 0.7
                 font.pixelSize: 11
             }
             Escrito {
@@ -524,7 +524,7 @@ Item {
                 height: parent.height
                 text: camada.d.remainingText
                 color: midia.pixel ? camada.tons.textoFraco : midia.cor
-                opacity: midia.pixel ? 1 : 0.55
+                opacity: midia.pixel ? 1 : 0.7
                 font.pixelSize: 11
             }
         }
@@ -577,7 +577,7 @@ Item {
                     cor: controle.cheio ? camada.tons.tintaDoBotao : camada.tinta
                     tamanho: midia.pixel ? 24 : midia.aparencia === 3 ? 16
                         : controle.tocar ? (midia.aparencia === 2 ? 30 : 26) : (midia.aparencia === 2 ? 24 : 20)
-                    opacity: controle.ativo || controle.cheio ? 1 : 0.35
+                    opacity: controle.ativo || controle.cheio ? 1 : 0.7
                 }
                 HoverHandler {
                     id: sobOControle
@@ -789,7 +789,7 @@ Item {
             height: parent.height
             horizontalAlignment: Text.AlignRight
             text: linha.mudo ? qsTr("Mudo") : linha.texto
-            opacity: 0.55
+            opacity: 0.75
         }
     }
 
@@ -1012,7 +1012,7 @@ Item {
                     text: "›"
                     font.pixelSize: 16
                     rotation: midia.dados.mixerOpen ? 90 : 0
-                    opacity: 0.6
+                    opacity: 0.75
                 }
                 HoverHandler {
                     id: sobOMixer
@@ -1038,7 +1038,7 @@ Item {
                     height: 28
                     horizontalAlignment: Text.AlignHCenter
                     text: qsTr("Nenhum aplicativo com som")
-                    opacity: 0.5
+                    opacity: 0.75
                 }
                 Repeater {
                     // Pela quantidade, para as linhas não serem refeitas a cada mudança de volume.
@@ -1058,7 +1058,7 @@ Item {
                             width: parent.width - 48 - 40
                             height: 16
                             text: aplicativo.dado.name ?? ""
-                            opacity: 0.6
+                            opacity: 0.75
                         }
                         LinhaDeVolume {
                             objectName: "volumeNoMixer" + aplicativo.index

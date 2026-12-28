@@ -18,8 +18,8 @@
    "themes": 8
   },
   "ilha": {
-   "options": 304,
-   "toggles": 182,
+   "options": 305,
+   "toggles": 183,
    "choices": 51,
    "sliders": 39,
    "sections": 36,
@@ -5119,6 +5119,40 @@
    }
   },
   {
+   "id": "pref:GurimAccentText",
+   "kind": "toggle",
+   "modKind": null,
+   "origin": "ilha",
+   "tab": "Look",
+   "section": "GurimLook",
+   "order": 327,
+   "follows": false,
+   "followsLevel": 0,
+   "line": null,
+   "key": "gurimAccentText",
+   "default": {
+    "value": 0,
+    "line": null,
+    "note": null
+   },
+   "name": {
+    "en": "Text in the accent color",
+    "pt": "Textos na cor de destaque"
+   },
+   "description": {
+    "en": "Texts and icons of the island, the panels and the settings use the accent color of the system, lightened or darkened as needed to stay easy to read. Off, they are black on light and white on dark",
+    "pt": "Textos e ícones da ilha, dos painéis e das configurações usam a cor de destaque do sistema, clareada ou escurecida o quanto precisar para continuar fácil de ler. Desligado, ficam pretos no claro e brancos no escuro"
+   },
+   "pref": "GurimAccentText",
+   "dimming": [],
+   "availability": {
+    "status": "available",
+    "reason": null,
+    "basis": "spec",
+    "note": null
+   }
+  },
+  {
    "id": "choice:IconPack",
    "kind": "choice",
    "modKind": "Choice",
@@ -8789,7 +8823,7 @@
    "origin": "ilha",
    "tab": "Tools",
    "section": "GurimSearch",
-   "order": 327,
+   "order": 328,
    "follows": false,
    "followsLevel": 0,
    "line": null,
@@ -8823,7 +8857,7 @@
    "origin": "ilha",
    "tab": "Tools",
    "section": "GurimSearch",
-   "order": 328,
+   "order": 329,
    "follows": true,
    "followsLevel": 1,
    "line": null,
@@ -8876,7 +8910,7 @@
    "origin": "ilha",
    "tab": "Tools",
    "section": "GurimSearch",
-   "order": 329,
+   "order": 330,
    "follows": true,
    "followsLevel": 1,
    "line": null,

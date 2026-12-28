@@ -170,7 +170,7 @@ Item {
         y: lista.linhas * lista.alturaDaCelula + 8
         width: lista.implicitWidth
         color: lista.cor
-        opacity: 0.6
+        opacity: 0.75
         font.family: inter.font.family
         font.pixelSize: 11
         wrapMode: Text.WordWrap

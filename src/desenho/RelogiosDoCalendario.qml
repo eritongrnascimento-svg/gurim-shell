@@ -43,7 +43,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             x: 11
             text: capsula.texto
-            color: capsula.ligada ? "white" : vista.cor
+            color: capsula.ligada ? Gurim.sobre(vista.azul) : vista.cor
             font.weight: Font.DemiBold
         }
         HoverHandler {
@@ -59,7 +59,7 @@ Column {
         width: parent.width
         height: 26
         text: qsTr("Relógios mundiais")
-        opacity: 0.6
+        opacity: 0.75
         font.pixelSize: 11
         font.weight: Font.DemiBold
     }
@@ -71,7 +71,7 @@ Column {
         wrapMode: Text.Wrap
         elide: Text.ElideNone
         text: qsTr("Nenhum relógio ainda. Procure uma cidade ou um fuso horário (até %1).").arg(vista.dados.maxClocks)
-        opacity: 0.55
+        opacity: 0.75
         font.pixelSize: 11
     }
 
@@ -82,7 +82,7 @@ Column {
         wrapMode: Text.Wrap
         elide: Text.ElideNone
         text: qsTr("São os do relógio digital do Plasma. Para mudar, use as configurações dele (Fusos horários).")
-        opacity: 0.55
+        opacity: 0.75
         font.pixelSize: 11
     }
 
@@ -109,7 +109,7 @@ Column {
                 width: parent.width - x - 28
                 height: 16
                 text: linha.modelData.id
-                opacity: 0.55
+                opacity: 0.75
                 font.pixelSize: 11
             }
             Item {
@@ -128,7 +128,7 @@ Column {
                     anchors.centerIn: parent
                     tamanho: 10
                     cor: vista.cor
-                    opacity: 0.6
+                    opacity: 0.75
                     nome: "close"
                 }
             }
@@ -147,7 +147,7 @@ Column {
         Escrito {
             anchors.fill: nome
             text: qsTr("Nome (opcional)")
-            opacity: 0.4
+            opacity: 0.75
             visible: nome.text.length === 0
         }
         TextInput {
@@ -179,7 +179,7 @@ Column {
         Escrito {
             anchors.fill: busca
             text: qsTr("Cidade ou fuso horário")
-            opacity: 0.4
+            opacity: 0.75
             visible: busca.text.length === 0
         }
         TextInput {
@@ -243,7 +243,7 @@ Column {
         width: parent.width
         height: 20
         text: qsTr("Nenhum fuso com esse nome")
-        opacity: 0.55
+        opacity: 0.75
         font.pixelSize: 11
     }
 

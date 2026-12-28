@@ -139,7 +139,7 @@ Item {
                     visible: !titulo.modelData.logo
                     anchors.centerIn: bloco
                     color: faixa.aparencia.text
-                    opacity: titulo.modelData.enabled === false ? 0.45 : 1
+                    opacity: titulo.modelData.enabled === false ? 0.65 : 1
                     font.family: inter.font.family
                     font.pixelSize: 13
                     font.weight: titulo.modelData.negrito ? Font.Bold : Font.Medium

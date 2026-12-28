@@ -129,7 +129,7 @@ class Catalogo(unittest.TestCase):
         self.assertEqual(mapa["pref:DockOn"]["default"]["value"], 1)
         self.assertEqual(mapa["pref:DockOn"]["dimming"][0]["when"], {"fact": "dockNoRoom"})
         for ident, o in mapa.items():
-            if ident not in ("pref:DockOn", "pref:GurimLook", "pref:LiquidGlassObsProfile", "pref:SearchFiles", "pref:GurimAdaptiveText"):
+            if ident not in ("pref:DockOn", "pref:GurimLook", "pref:GurimAccentText", "pref:LiquidGlassObsProfile", "pref:SearchFiles", "pref:GurimAdaptiveText"):
                 self.assertTrue(o["dimming"], f"{ident}: não depende de nada")
 
     def test_meta_repete_as_contagens_reais(self):
@@ -138,7 +138,7 @@ class Catalogo(unittest.TestCase):
                          (266, 162, 46, 25))
         self.assertEqual((mod["rows"], mod["labels"], mod["prefs"], mod["followsRows"]),
                          (291, 25, 205, 126))
-        self.assertEqual((ilha["options"], ilha["tabs"], ilha["sections"]), (304, 22, 36))
+        self.assertEqual((ilha["options"], ilha["tabs"], ilha["sections"]), (305, 22, 36))
 
     def test_linhas_por_aba_batem_com_as_notas_de_pesquisa(self):
         por_aba = Counter(self.titulo_aba[o["tab"]] for o in self.do_mod)

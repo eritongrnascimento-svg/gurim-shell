@@ -9,8 +9,8 @@ Rectangle {
 
     height: 32
     radius: Gurim.raio(6, width, height)
-    color: Qt.rgba(1, 1, 1, 0.07)
-    border.color: entrada.activeFocus ? "#0A85FF" : Qt.rgba(1, 1, 1, 0.08)
+    color: Gurim.veu(0.07)
+    border.color: entrada.activeFocus ? Gurim.destaque() : Gurim.veu(0.08)
     border.width: 1
 
     Texto { id: modeloDeTexto; visible: false }
@@ -19,7 +19,7 @@ Rectangle {
         anchors.fill: entrada
         verticalAlignment: Text.AlignVCenter
         text: qsTr("Buscar")
-        opacity: 0.45
+        opacity: 0.75
         visible: entrada.text.length === 0
     }
 
@@ -31,8 +31,8 @@ Rectangle {
         anchors.rightMargin: 32
         verticalAlignment: TextInput.AlignVCenter
         clip: true
-        color: "white"
-        selectionColor: "#0A85FF"
+        color: Gurim.tinta()
+        selectionColor: Gurim.destaque()
         font: modeloDeTexto.font
         activeFocusOnTab: true
         Accessible.role: Accessible.EditableText
@@ -56,7 +56,7 @@ Rectangle {
         verticalAlignment: Text.AlignVCenter
         text: "×"
         font.pixelSize: 16
-        opacity: 0.7
+        opacity: 0.75
         visible: entrada.text.length > 0
 
         Accessible.role: Accessible.Button

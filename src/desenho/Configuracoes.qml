@@ -5,6 +5,7 @@
 // seção "Configurações" da especificação.
 import QtQuick
 import "ajuste.js" as Ajuste
+import "gurim.js" as Gurim
 
 Item {
     id: configuracoes
@@ -294,7 +295,7 @@ Item {
         y: titulo.y + titulo.height + 10
         visible: configuracoes.linhas.length === 0 && configuracoes.busca.length > 0
         text: qsTr("Nada encontrado")
-        opacity: 0.6
+        opacity: 0.75
     }
 
     Flickable {

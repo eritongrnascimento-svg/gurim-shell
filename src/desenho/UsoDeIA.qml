@@ -22,7 +22,8 @@ Item {
     property int nivel: 0
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
 
     // "Copiada" por um instante (mod: AnimateContents, 63587, e o botão, 63821: o texto vale 2 s e a
     // ilha anima 2,2 s, pelo relógio e não pela velocidade das animações); a ilha chama `avancar`

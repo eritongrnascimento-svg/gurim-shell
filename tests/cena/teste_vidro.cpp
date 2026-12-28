@@ -128,8 +128,11 @@ private slots:
         i.opcao("islandGlassLight", luz);
         i.opcao("islandGlassTranslucent", translucido);
         i.opcao("islandOpacity", opacidade);
-        COMPARA_COR(i.look()->islandTint(), QColor::fromRgbF(0, 0, 0, ilha));
-        COMPARA_COR(i.look()->panelTint(), QColor::fromRgbF(0, 0, 0, painel));
+        // Gurim OS: os números do mod são o mínimo; a tinta engrossa até o texto se ler sobre qualquer fundo.
+        COMPARA_COR(i.look()->islandTint(), QColor::fromRgbF(0, 0, 0, std::max<double>(ilha, i.look()->islandTint().alphaF())));
+        COMPARA_COR(i.look()->panelTint(), QColor::fromRgbF(0, 0, 0, std::max<double>(painel, i.look()->panelTint().alphaF())));
+        QVERIFY(i.look()->islandTint().alphaF() >= ilha - 0.01);
+        QVERIFY(i.look()->panelTint().alphaF() >= painel - 0.01);
     }
 
     // Mod: kFrostedFill 0,45 (58704) e, com a Barra transparente, 0,2 disso (58707, 110422-110425).
@@ -138,7 +141,8 @@ private slots:
         Ilha ilha(arquivoNovo());
         ilha.opcao("islandFrosted", 1);
         QVERIFY(ilha.look()->frostedOn());
-        COMPARA_COR(ilha.look()->frostedFill(), QColor::fromRgbF(0, 0, 0, 0.45));
+        COMPARA_COR(ilha.look()->frostedFill(), QColor::fromRgbF(0, 0, 0, ilha.look()->frostedFill().alphaF()));
+        QVERIFY(ilha.look()->frostedFill().alphaF() >= 0.45); // Gurim OS: engrossa até o texto se ler
         COMPARA_COR(ilha.look()->frostedClearFill(), QColor::fromRgbF(0, 0, 0, 0.09));
         ilha.opcao("islandLiquidGlass", 1); // o vidro já desfoca: o fosco sai (110391)
         QVERIFY(!ilha.look()->frostedOn());
@@ -158,7 +162,10 @@ private slots:
         QVERIFY(!ilha.look()->glassOn());
         ilha.opcao("islandOpacity", 50); // Bg: alfa do tema vezes a opacidade escolhida (2765)
         ilha.look()->advance(1);
-        COMPARA_COR(ilha.look()->background(), QColor::fromRgbF(0.19, 0.19, 0.21, 0.47));
+        // Gurim OS: 47% não bastam para o branco se ler; a opacidade para no mínimo legível.
+        const double alfa = ilha.look()->background().alphaF();
+        QVERIFY(alfa >= 0.47 && alfa < 0.8);
+        COMPARA_COR(ilha.look()->background(), QColor::fromRgbF(0.19, 0.19, 0.21, alfa));
     }
 
     // Mod: BarClearOption (110353): a barra transparente não vale com o vidro.

@@ -57,7 +57,8 @@ Item {
     implicitWidth: 440 - 2 * 16
     implicitHeight: coluna.height
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     readonly property bool vazia: dados.draft.trim().length === 0
     readonly property bool editando: dados.editing !== 0
     // A anotação copiada mostra o visto por um momento (mod: m_copiedAt, 51418).
@@ -105,7 +106,7 @@ Item {
         Rotulo {
             anchors.centerIn: parent
             text: botao.texto
-            color: botao.principal ? "white" : notas.cor
+            color: botao.principal ? Gurim.sobre(notas.destaque) : notas.cor
             font.weight: Font.DemiBold
         }
         MouseArea {
@@ -334,8 +335,8 @@ Item {
             horizontalAlignment: Text.AlignRight
             font.pixelSize: 11
             text: escrita.length + " / " + notas.dados.maxLength
-            color: escrita.length >= notas.dados.maxLength ? Qt.rgba(1, 0.4, 0.35, 1)
-                 : escrita.length > notas.dados.maxLength * 0.9 ? Qt.rgba(1, 0.75, 0.3, 1) : notas.tom(0.4)
+            color: escrita.length >= notas.dados.maxLength ? Gurim.legivel(Qt.rgba(1, 0.4, 0.35, 1))
+                 : escrita.length > notas.dados.maxLength * 0.9 ? Gurim.legivel(Qt.rgba(1, 0.75, 0.3, 1)) : notas.tom(0.4)
         }
 
         Item {

@@ -41,6 +41,7 @@ inline LookOptions lookOptions(const SettingsStore &store, int ownSize = -1)
     look.glassBlur = number("islandGlassBlur");
     look.gurim = number("gurimLook") != 0;
     look.adaptiveText = number("gurimAdaptiveText") != 0;
+    look.accentText = number("gurimAccentText") != 0;
     return look;
 }
 
