@@ -1,5 +1,6 @@
 #include "usage_source.h"
 
+#include <QStorageInfo>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -342,6 +343,10 @@ void UsageSource::measure()
         keep(2, float(m_details.gpu));
     if (m_details.gpuTemperature >= 0)
         keep(3, m_details.gpuTemperature / 10.0f);
+    if (const QStorageInfo disk(m_root); disk.isValid() && disk.bytesTotal() > 0) {
+        m_details.diskTotal = disk.bytesTotal();
+        m_details.diskUsed = disk.bytesTotal() - disk.bytesAvailable();
+    }
     m_details.measuredAt = seconds();
     emit measured();
 }

@@ -42,6 +42,10 @@ struct DockLook {
     // Gurim OS (layout Gurim 11): a dock vira uma barra flutuante na largura da tela, com os ícones no
     // centro e sem a ampliação.
     bool bar = false;
+    // Gurim OS: o botão dos apps abre o menu de apps (um painel no meio) em vez da grade em tela cheia, e
+    // se ele mostra o monitor, o calendário e as notificações.
+    bool appMenu = false;
+    bool appMenuWidgets = true;
     bool operator==(const DockLook &) const = default;
 };
 
@@ -69,6 +73,10 @@ class DockModel : public QObject {
     Q_PROPERTY(int glassStyle READ glassStyle NOTIFY lookChanged)
     Q_PROPERTY(bool dropActivate READ dropActivate NOTIFY lookChanged)
     Q_PROPERTY(bool bar READ bar NOTIFY lookChanged)
+    Q_PROPERTY(bool appMenu READ appMenu NOTIFY lookChanged)
+    Q_PROPERTY(bool appMenuWidgets READ appMenuWidgets NOTIFY lookChanged)
+    // Os favoritos do menu de apps que estão instalados, na ordem: [{id, name, icon}].
+    Q_PROPERTY(QVariantList favoriteApps READ favoriteApps NOTIFY favoritesChanged)
     // Gurim OS: os itens à direita da barra do Gurim 11 (as chaves de kBarItems ligadas, na ordem dela).
     Q_PROPERTY(QStringList barItems READ barItems NOTIFY barItemsChanged)
     Q_PROPERTY(int bottomGap READ bottomGap NOTIFY lookChanged)
@@ -158,6 +166,19 @@ public:
     int glassStyle() const { return m_look.glassStyle; }
     bool dropActivate() const { return m_look.dropActivate; }
     bool bar() const { return m_look.bar; }
+    bool appMenu() const { return m_look.appMenu; }
+    bool appMenuWidgets() const { return m_look.appMenuWidgets; }
+    // Trocar o menu de apps pela grade (e voltar), e mostrar ou não os cartões dele: vale na hora e fica guardado.
+    Q_INVOKABLE void requestAppMenu(bool on);
+    Q_INVOKABLE void requestAppMenuWidgets(bool on);
+    // Os favoritos do menu de apps guardados em `dockMenuFavorites`, um id de .desktop por linha;
+    // kInitialPins: os iniciais (os fixados da dock e os apps mais usados que estiverem instalados).
+    void setFavoritesText(const QString &text);
+    QStringList favorites() const;
+    QVariantList favoriteApps() const;
+    // Arrastar: o favorito passa à posição `to` entre os que o menu mostra.
+    Q_INVOKABLE void moveFavorite(const QString &id, int to);
+    Q_INVOKABLE void toggleFavorite(const QString &id);
     int bottomGap() const { return m_look.bottomGap; }
     double maxWidthShare() const { return m_look.maxWidth / 100.0; }
 
@@ -204,6 +225,11 @@ signals:
     // Os fixados mudaram por aqui (menu, arrastar): o texto novo de `dockPinned`.
     void pinsChanged(const QString &text);
     void barItemsChanged();
+    void favoritesChanged();
+    // O texto novo de `dockMenuFavorites`.
+    void favoritesRequested(const QString &text);
+    void appMenuRequested(bool on);
+    void appMenuWidgetsRequested(bool on);
     void barItemsRequested(const QString &text);
     // O ícone do app `id` pula `groups` grupos de três pulos: enquanto o app clicado abre (muitos, até
     // bounceSettled dizer que abriu) e quando um app abre por fora da dock.
@@ -249,6 +275,8 @@ private:
     bool m_on = false;
     QList<LauncherApp> m_apps;
     QString m_pinnedText = kInitialPins;
+    QString m_favoritesText = kInitialPins;
+    void setFavorites(const QStringList &ids);
     QString m_groupMode = QStringLiteral("auto");
     QHash<QString, QString> m_gridFolders;
     int m_gridFoldersVersion = 0;

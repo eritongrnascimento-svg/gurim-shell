@@ -33,6 +33,18 @@ Item {
     readonly property bool aberto: menuDe !== ""
     // A grade de apps: o item é o botão dos apps.
     readonly property bool grade: menuDe === "launcher"
+    // Gurim OS: no lugar da grade, o menu de apps (MenuDeApps.qml).
+    readonly property bool emMenu: grade && modelo.appMenu
+    // Onde o menu do botão direito se apoia quando sai do menu de apps (`chao` segura o próprio menu).
+    property real chaoDoContexto: 0
+    // Uma linha do menu do botão direito escolhida dentro do menu de apps: fixar e favoritar deixam o
+    // menu aberto; o resto abre outra coisa, e ele sai da frente.
+    function executaDoMenu(de, qual) {
+        const modelo = sobre.modelo
+        if (["pin", "unpin", "favorite", "outfolder", "fcopy"].indexOf(qual) < 0)
+            fecha()
+        modelo.runMenu(de, qual)
+    }
     // Gurim OS (barra do Gurim 11): a busca, que se apoia na ponta esquerda da barra, e a central de
     // controle, na direita. Não são menus da dock: o DockModel não tem linhas para elas.
     readonly property bool buscaAberta: menuDe === "busca"
@@ -67,7 +79,7 @@ Item {
     readonly property var apps: {
         if (!grade && !buscaAberta)
             return []
-        const query = buscaAberta ? buscaDaBarra.text : busca.text
+        const query = buscaAberta ? buscaDaBarra.text : emMenu ? menuDeApps.consulta : busca.text
         const local = modelo.appsMatching(query)
         const merged = []
         const names = new Set()
@@ -79,6 +91,8 @@ Item {
                          categories: app.categories, folder: app.folder, source: "app"})
         }
         // Sem busca, a grade junta em pastas os apps de contêineres e os módulos de um mesmo programa.
+        if (!query.trim() && emMenu)
+            return []
         if (!query.trim() && grade)
             return (modelo.gridFoldersVersion, Pastas.agrupar(merged, modelo.groupMode))
         if (!query.trim() || !buscaGlobal)
@@ -117,6 +131,10 @@ Item {
     readonly property var formasDoVidro: {
         if (!modelo.glassShown)
             return []
+        if (emMenu)
+            return menuDeApps.opacity <= 0 ? []
+                : [{x: menuDeApps.x, y: menuDeApps.y + (1 - menuDeApps.passo) * 14, largura: menuDeApps.width, altura: menuDeApps.height,
+                    raio: menuDeApps.radius, ombro: -1, esquerda: false, direita: false, opacidade: menuDeApps.opacity}]
         if (grade)
             return [{x: 0, y: 0, largura: width, altura: height, raio: 0, ombro: -1, esquerda: false, direita: false, opacidade: 1}]
         const formas = []
@@ -133,7 +151,11 @@ Item {
             busca.text = ""
             if (buscaGlobal)
                 buscaGlobal.setQuery("")
-            busca.forceActiveFocus()
+            // (emMenu ainda pode não ter mudado: depende da mesma `grade`)
+            if (modelo.appMenu)
+                menuDeApps.abriu()
+            else
+                busca.forceActiveFocus()
             gradeSaindo.stop()
             progressoGrade = 0
             gradeEntrando.restart()
@@ -241,6 +263,8 @@ Item {
             contextoDaGrade = ""
             return
         }
+        if (emMenu && voltando && menuDeApps.volta())
+            return
         if (grade) {
             gradeEntrando.stop()
             gradeSaindo.stop()
@@ -307,7 +331,13 @@ Item {
     }
 
     focus: true
-    Keys.onEscapePressed: fecha()
+    // No menu de apps o Esc volta por partes; o clique fora fecha de uma vez.
+    property bool voltando: false
+    Keys.onEscapePressed: {
+        voltando = true
+        fecha()
+        voltando = false
+    }
 
     // O clique fora fecha.
     MouseArea {
@@ -323,7 +353,7 @@ Item {
     Item {
         id: conteudoDaGrade
         anchors.fill: parent
-        visible: sobre.grade
+        visible: sobre.grade && !sobre.emMenu
         objectName: "zoomDaGrade"
         transformOrigin: Item.Center
         // Mola crítica do Umbriel (massa 1, amortecimento 1, rigidez 900).
@@ -454,7 +484,7 @@ Item {
         cacheBuffer: cellHeight * 2
         flickDeceleration: 2600
         maximumFlickVelocity: 5200
-        model: sobre.apps
+        model: sobre.emMenu ? [] : sobre.apps
         // O toque num lugar vazio da grade fecha (arrastar rola a lista).
         TapHandler {
             onTapped: (ponto) => {
@@ -1084,6 +1114,15 @@ Item {
                 texto: qsTr("Todos os apps")
                 onEscolhida: sobre.pedeGrade()
             }
+            LinhaDeEnergia {
+                objectName: "energiaTrocaDoMenu"
+                icone: sobre.modelo.appMenu ? "grid-view" : "widgets"
+                texto: sobre.modelo.appMenu ? qsTr("Usar a grade em tela cheia") : qsTr("Usar o menu de apps")
+                onEscolhida: {
+                    sobre.modelo.requestAppMenu(!sobre.modelo.appMenu)
+                    sobre.pedeGrade()
+                }
+            }
             Rectangle {
                 width: parent.width
                 height: 9
@@ -1580,7 +1619,20 @@ Item {
         }
     }
 
+    MenuDeApps {
+        id: menuDeApps
+        sobre: sobre
+        visible: sobre.emMenu
+    }
+
     // --- O menu e a lista de janelas ---
+    // Sobre o menu de apps, o clique fora do menu do botão direito só dispensa este.
+    MouseArea {
+        anchors.fill: parent
+        visible: sobre.emMenu && sobre.contextoDaGrade !== ""
+        acceptedButtons: Qt.AllButtons
+        onPressed: sobre.contextoDaGrade = ""
+    }
     Rectangle {
         id: menu
         objectName: "menuDaDock"
@@ -1588,7 +1640,7 @@ Item {
         width: 240
         height: coluna.height + 12
         x: Math.max(8, Math.min(sobre.width - width - 8, Math.round(sobre.ancora - width / 2)))
-        y: sobre.menuGradeOpen ? Math.max(8, Math.min(sobre.height - height - 8, Math.round(sobre.chao)))
+        y: sobre.menuGradeOpen ? Math.max(8, Math.min(sobre.height - height - 8, Math.round(sobre.emMenu ? sobre.chaoDoContexto : sobre.chao)))
                                : Math.round(sobre.chao - height)
         radius: Gurim.raio(12, width, height)
         color: sobre.aparencia.solidBackground
@@ -1654,6 +1706,12 @@ Item {
                             // Fecha antes de pedir: o pedido pode refazer estas linhas, e esta some.
                             const modelo = sobre.modelo, de = sobre.menuGradeOpen ? sobre.contextoDaGrade : sobre.menuDe,
                                   qual = linha.modelData.id, grade = sobre.menuGradeOpen
+                            if (sobre.emMenu) {
+                                const acima = sobre
+                                acima.contextoDaGrade = ""
+                                acima.executaDoMenu(de, qual)
+                                return
+                            }
                             if (!linha.modelData.stays) {
                                 if (grade)
                                     sobre.contextoDaGrade = ""

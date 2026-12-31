@@ -198,6 +198,8 @@ public:
     Q_INVOKABLE void activate(uint id);
     // Limpar na Ilha não fecha nada no Plasma; com a ilha cuidando, avisa o aplicativo.
     Q_INVOKABLE void clear(uint id);
+    // Gurim OS: a resposta escrita na lista do menu de apps (a de um aviso é replyToBanner).
+    Q_INVOKABLE void reply(uint id, const QString &text);
     Q_INVOKABLE void clearAll();
     // O botão do meio no sino e a engrenagem da lista.
     Q_INVOKABLE void toggleDoNotDisturb();

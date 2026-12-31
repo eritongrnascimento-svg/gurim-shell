@@ -54,6 +54,10 @@ inline void bindLauncher(ActionLauncher &launcher, IslandModel &model)
     for (const QString &key : ControlCenterModel::buttonKeys())
         if (launcher.canLaunch(key) && (key != QLatin1String("darkMode") || launcher.canLaunch(QStringLiteral("lightMode"))))
             launchable << key;
+    // Gurim OS: o botão da conta no menu de apps e o clique direito dele.
+    for (const char *key : {"account", "accountLock", "accountLook", "accountNotices"})
+        if (launcher.canLaunch(QLatin1String(key)))
+            launchable << QLatin1String(key);
     center->setLaunchable(launchable);
     QObject::connect(center, &ControlCenterModel::launchRequested, &launcher, &ActionLauncher::launch);
 }

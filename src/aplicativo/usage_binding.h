@@ -23,7 +23,7 @@ inline void bindUsage(UsageSource &source, IslandModel &model)
     };
     QObject::connect(usage, &UsageModel::demandChanged, usage, [&source, usage, demand] {
         demand();
-        if (usage->panelOpen() && usage->fast())
+        if ((usage->panelOpen() || usage->menuOpen()) && usage->fast())
             source.wake();
     });
     QObject::connect(&source, &UsageSource::measured, usage, [&source, usage] { usage->setDetails(source.details()); });

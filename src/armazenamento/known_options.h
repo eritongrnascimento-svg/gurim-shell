@@ -64,6 +64,8 @@ inline QList<OptionSpec> knownOptions()
     // nunca mexeu neles (DockModel::kInitialPins). Como os favoritos do lançador, fora dos perfis e do
     // Redefinir.
     options.append({QStringLiteral("dockPinned"), QStringLiteral("*")});
+    // Gurim OS: os favoritos do menu de apps, como os fixados; "*": os iniciais.
+    options.append({QStringLiteral("dockMenuFavorites"), QStringLiteral("*")});
     // Gurim OS: o que a barra do Gurim 11 mostra à direita, na ordem, separado por vírgulas
     // (DockModel::kBarItems diz quais existem).
     options.append({QStringLiteral("dockBarItems"), QStringLiteral("cpu,rede,som,bateria,relogio")});
@@ -160,7 +162,7 @@ inline QStringList keptKeys()
             QStringLiteral("pomodoroBreak"), QStringLiteral("alarms"),
             QStringLiteral("lyricsApps"), QStringLiteral("vizApps"), QStringLiteral("folderPins"),
             QStringLiteral("folderLooks"), QStringLiteral("folderOrder"),
-            QStringLiteral("wallpaperFolder"), QStringLiteral("launcherFavorites"), QStringLiteral("dockPinned"), QStringLiteral("gradePastas"),
+            QStringLiteral("wallpaperFolder"), QStringLiteral("launcherFavorites"), QStringLiteral("dockPinned"), QStringLiteral("dockMenuFavorites"), QStringLiteral("gradePastas"),
             QStringLiteral("updatesIgnored"), QStringLiteral("updatesCheckEvery")}; // mod: kBackupValues (99014-99034)
 }
 

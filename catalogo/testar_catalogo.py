@@ -117,7 +117,7 @@ class Catalogo(unittest.TestCase):
         self.assertEqual((glass_style[0]["tab"], glass_style[0]["key"], glass_style[0]["default"]["value"]),
                          ("Look", "islandGlassStyle", 1))
         da_dock = [o for o in self.da_ilha if o["tab"] == "Dock"]
-        self.assertEqual(len(da_dock), 32)  # Gurim OS: + dockBar, dockDropActivate, dockIndicator, dockLabels
+        self.assertEqual(len(da_dock), 34)  # Gurim OS: + dockAppMenu, dockAppMenuWidgets, dockBar, dockDropActivate, dockIndicator, dockLabels
         self.assertEqual({o["tab"] for o in da_dock}, {"Dock"})
         self.assertEqual([o["id"] for o in self.opcoes if o["tab"] == "Dock"],
                          [o["id"] for o in da_dock])
@@ -138,7 +138,7 @@ class Catalogo(unittest.TestCase):
                          (266, 162, 46, 25))
         self.assertEqual((mod["rows"], mod["labels"], mod["prefs"], mod["followsRows"]),
                          (291, 25, 205, 126))
-        self.assertEqual((ilha["options"], ilha["tabs"], ilha["sections"]), (305, 22, 36))
+        self.assertEqual((ilha["options"], ilha["tabs"], ilha["sections"]), (307, 22, 36))
 
     def test_linhas_por_aba_batem_com_as_notas_de_pesquisa(self):
         por_aba = Counter(self.titulo_aba[o["tab"]] for o in self.do_mod)

@@ -627,6 +627,20 @@ void NotificationsModel::replyToBanner(const QString &text)
     emit changed();
 }
 
+void NotificationsModel::reply(uint id, const QString &text)
+{
+    Entry *entry = find(id);
+    if (!entry || !entry->notification.canReply || text.trimmed().isEmpty())
+        return;
+    if (m_current && isNotification(*m_current, id)) {
+        replyToBanner(text);
+        return;
+    }
+    entry->unread = false;
+    emit replyRequested(id, text);
+    emit changed();
+}
+
 void NotificationsModel::closeBanner()
 {
     if (!m_current)

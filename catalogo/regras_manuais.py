@@ -982,6 +982,19 @@ DA_ILHA = [
            "with search for apps, files and settings. The Super key (the one with the logo) opens it too",
            "Um botão no começo da dock que abre o GurimPad: todos os apps em uma grade em tela cheia, "
            "com busca de apps, arquivos e configurações. A tecla Super (a do logo) também abre", segue=True),
+    # Gurim OS: o menu de apps no meio da tela, no lugar da grade.
+    _chave("DockAppMenu", "dockAppMenu", 0, "DockGeneral",
+           "Apps menu instead of the full-screen grid", "Menu de apps no lugar da grade",
+           "The button and the Super key open a menu in the middle of the screen: your favorites, which you drag "
+           "into any order, every app and the same search. Off, they open the full-screen grid",
+           "O botão e a tecla Super abrem um menu no meio da tela: os favoritos, que você arrasta para a ordem "
+           "que quiser, todos os apps e a mesma busca. Desligado, abrem a grade em tela cheia",
+           segue=True, precisa_de="DockLauncher"),
+    _chave("DockAppMenuWidgets", "dockAppMenuWidgets", 1, "DockGeneral",
+           "Widgets in the apps menu", "Widgets no menu de apps",
+           "The computer monitor, the calendar and the notifications, below the favorites",
+           "O monitor do computador, o calendário e as notificações, abaixo dos favoritos",
+           segue=True, precisa_de="DockAppMenu"),
     _chave("DockTrash", "dockTrash", 1, "DockGeneral",
            "Trash", "Lixeira",
            "The trash at the end of the dock", "A lixeira no fim da dock", segue=True),

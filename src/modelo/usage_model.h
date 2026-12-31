@@ -39,6 +39,7 @@ class UsageModel : public QObject {
     Q_PROPERTY(QString cpuText READ cpuText NOTIFY valuesChanged)
     Q_PROPERTY(QString ramText READ ramText NOTIFY valuesChanged)
     Q_PROPERTY(QString vramText READ vramText NOTIFY valuesChanged)
+    Q_PROPERTY(QVariantList meters READ meters NOTIFY metersChanged)
 
 public:
     enum Kind { Cpu = 0, Ram = 1, Gpu = 2, Net = 3 };
@@ -60,6 +61,11 @@ public:
     void setForApp(bool on);
     // Gurim OS: a barra do Gurim 11 mostra o processador, então ele é medido mesmo fora da ilha.
     void setForBar(bool usage, bool gpu, bool net);
+    // Gurim OS: o cartão do monitor no menu de apps, enquanto está à vista.
+    Q_INVOKABLE void setForMenu(bool on);
+    bool menuOpen() const { return m_menu; }
+    // As linhas dele: {key, name, percent (-1, não se sabe), detail}.
+    QVariantList meters() const;
     QString cpuText() const;
     QString ramText() const { return valueText(Ram); }
     QString vramText() const { return valueText(Gpu); }
@@ -98,9 +104,9 @@ public:
     Q_INVOKABLE void openSystemMonitor() { emit systemMonitorRequested(); }
 
     // O que o sistema precisa medir (mod: UpdateUsageWatch, 101463, e UpdateNetSpeedWatch, 101762).
-    bool wantsUsage() const { return usageShown() || m_barUsage || (m_open && m_kind != Net); }
-    bool wantsGpu() const { return m_vram || m_barGpu || (m_forApp && !optionsOn()) || (m_open && m_kind == Gpu); }
-    bool fast() const { return m_open && m_kind != Net; }
+    bool wantsUsage() const { return usageShown() || m_barUsage || m_menu || (m_open && m_kind != Net); }
+    bool wantsGpu() const { return m_vram || m_barGpu || m_menu || (m_forApp && !optionsOn()) || (m_open && m_kind == Gpu); }
+    bool fast() const { return m_menu || (m_open && m_kind != Net); }
     bool wantsNet() const { return m_net || m_barNet || (m_open && m_kind == Net); }
 
     // O tempo é o do relógio (em segundos, o dos testes é trocado por setClock): o que conta e o que anda é
@@ -110,6 +116,7 @@ public:
 
 signals:
     void valuesChanged();
+    void metersChanged();
     void optionsChanged();
     void panelChanged();
     // O que se mede mudou: a opção, a aba ou o painel.
@@ -128,6 +135,7 @@ private:
     bool m_net = false;
     bool m_forApp = false;
     bool m_barUsage = false;
+    bool m_menu = false;
     bool m_barGpu = false;
     bool m_barNet = false;
     UsageDetails m_details;

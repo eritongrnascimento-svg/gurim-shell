@@ -95,6 +95,8 @@ inline DockLook dockLookOf(const SettingsStore &store)
     look.magnificationRange = number("dockMagnificationRange");
     look.bounce = number("dockBounce") != 0;
     look.bar = number("dockBar") != 0;
+    look.appMenu = number("dockAppMenu") != 0;
+    look.appMenuWidgets = number("dockAppMenuWidgets") != 0;
     return look;
 }
 
@@ -154,6 +156,7 @@ inline void bindDock(DesktopApps &source, SettingsStore &store, DockModel &dock,
             source.readAsync();
         dock.setLook(dockLookOf(store));
         dock.setPinnedText(store.value(QStringLiteral("dockPinned")).toString());
+        dock.setFavoritesText(store.value(QStringLiteral("dockMenuFavorites")).toString());
         dock.setBarItemsText(store.value(QStringLiteral("dockBarItems")).toString());
         dock.setGroupMode(store.value(QStringLiteral("gradeAgrupar")).toString());
         dock.setGridFoldersText(store.value(QStringLiteral("gradePastas")).toString());
@@ -176,6 +179,12 @@ inline void bindDock(DesktopApps &source, SettingsStore &store, DockModel &dock,
     dock.setStarter(std::move(start));
     // Fixar, desafixar e mudar a ordem pela dock vão para o que fica guardado.
     QObject::connect(&dock, &DockModel::pinsChanged, &store, [&store](const QString &text) { store.setValue(QStringLiteral("dockPinned"), text); });
+    QObject::connect(&dock, &DockModel::favoritesRequested, &store,
+                     [&store](const QString &text) { store.setValue(QStringLiteral("dockMenuFavorites"), text); });
+    QObject::connect(&dock, &DockModel::appMenuRequested, &store,
+                     [&store](bool on) { store.setValue(QStringLiteral("dockAppMenu"), on ? 1 : 0); });
+    QObject::connect(&dock, &DockModel::appMenuWidgetsRequested, &store,
+                     [&store](bool on) { store.setValue(QStringLiteral("dockAppMenuWidgets"), on ? 1 : 0); });
     QObject::connect(&dock, &DockModel::barItemsRequested, &store,
                      [&store](const QString &text) { store.setValue(QStringLiteral("dockBarItems"), text); });
     QObject::connect(&dock, &DockModel::groupModeRequested, &store,

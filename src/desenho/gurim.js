@@ -17,6 +17,16 @@ function raio(n, largura, altura) {
     return Math.min(n, aparenciaDaIlha.cardRadius)
 }
 
+// Os painéis soltos na tela com a forma de uma janela do Gurim (o menu de apps): o canto das janelas dos
+// apps, 14 px, e o dos cartões dentro deles, 8. No vidro suave, o canto dos painéis dele.
+function raioDaJanela() {
+    const a = aparencia()
+    return a ? Math.max(14, a.panelRadius) : 14
+}
+function raioDoCartao() {
+    return 8
+}
+
 // Rótulos (títulos de seção, selos, cabeçalhos): mono maiúsculo e espaçado no Gurim.
 function fonteDoRotulo(padrao) {
     return ligado() ? aparenciaDaIlha.labelFont : padrao
