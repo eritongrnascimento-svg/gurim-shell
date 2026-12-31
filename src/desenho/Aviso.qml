@@ -233,7 +233,7 @@ Item {
                     // O rascunho de antes da chamada aparece como dica; o foco o traz para o campo.
                     text: (aviso.dado.draft || "") !== "" ? aviso.dado.draft.replace(/\n/g, " ")
                         : (aviso.dado.placeholder || "") !== "" ? aviso.dado.placeholder : qsTr("Responder")
-                    opacity: 0.5
+                    opacity: 0.75
                 }
                 TextEdit {
                     id: resposta

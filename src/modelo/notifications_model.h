@@ -211,6 +211,7 @@ public:
 signals:
     void changed();
     void defaultActionRequested(uint id);
+    void senderRequested(const QString &desktopEntry, const QString &appName);
     void replyRequested(uint id, const QString &text);
     void dismissed(uint id); // a pessoa limpou, ou a lista cheia deixou a mais antiga
     // O som de uma notificação nova: um arquivo, um nome do tema de sons ou vazio (o de sempre);

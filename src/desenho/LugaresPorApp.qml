@@ -28,11 +28,12 @@ Column {
         width: rotulo.implicitWidth + 16
         height: 22
         radius: Gurim.raio(11, width, height)
-        color: ligada ? "#0A85FF" : Qt.rgba(1, 1, 1, 0.08)
+        color: ligada ? Gurim.destaque() : Gurim.veu(0.08)
         Texto {
             id: rotulo
             anchors.centerIn: parent
             text: escolha.texto
+            color: escolha.ligada ? Gurim.sobre(Gurim.destaque()) : Gurim.tinta()
             font.pixelSize: 12
         }
         MouseArea {
@@ -169,7 +170,7 @@ Column {
                 objectName: "remover:" + app.modelData.app
                 text: "×"
                 font.pixelSize: 16
-                opacity: 0.6
+                opacity: 0.75
                 Accessible.role: Accessible.Button
                 Accessible.name: qsTr("Remover %1").arg(app.modelData.app)
                 Accessible.onPressAction: lista.catalogo.removeAppPlace(app.index)
@@ -187,7 +188,7 @@ Column {
         text: lista.recentes.length > 0 ? qsTr("Adicionar um app usado há pouco:")
             : qsTr("Use o app que quer à parte e volte aqui: ele aparece para adicionar")
         font.pixelSize: 12
-        opacity: 0.55
+        opacity: 0.75
     }
     Flow {
         width: lista.width

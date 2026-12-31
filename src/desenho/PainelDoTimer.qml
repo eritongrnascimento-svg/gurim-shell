@@ -26,9 +26,10 @@ Item {
     implicitWidth: (dados.activity ? 340 : 320) - 2 * 16
     implicitHeight: dados.activity ? atividades.height : coluna.height
 
-    readonly property color laranja: Qt.rgba(1, 0.62, 0.04, 1)
-    readonly property color verde: Qt.rgba(0.19, 0.82, 0.35, 1)
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    readonly property color laranja: Gurim.legivel(Qt.rgba(1, 0.62, 0.04, 1))
+    readonly property color verde: Gurim.legivel(Qt.rgba(0.19, 0.82, 0.35, 1))
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     readonly property int aba: dados.tab
     readonly property int modo: aba === 1 ? 1 : aba === 2 ? 2 : 0
     readonly property var estado: dados.modes[modo]
@@ -187,13 +188,13 @@ Item {
             text: botao.texto
             font.pixelSize: 12
             font.weight: Font.DemiBold
-            color: botao.aceso ? "white" : painel.tom(0.9)
+            color: botao.aceso ? Gurim.sobre(painel.destaque) : painel.tom(0.9)
         }
         Icone {
             visible: botao.icone !== ""
             anchors.centerIn: parent
             nome: botao.icone
-            cor: botao.aceso ? "white" : painel.tom(0.9)
+            cor: botao.aceso ? Gurim.sobre(painel.destaque) : painel.tom(0.9)
             tamanho: 14
         }
         MouseArea {
@@ -221,7 +222,7 @@ Item {
         height: width
         radius: width / 2
         color: Qt.rgba(tinta.r, tinta.g, tinta.b, toqueRedondo.containsMouse && ativo ? 0.3 : 0.2)
-        opacity: ativo ? 1 : 0.45
+        opacity: ativo ? 1 : 0.7
         Accessible.role: Accessible.Button
         Accessible.name: texto
         Accessible.onPressAction: if (ativo) redondo.clicado()
@@ -950,7 +951,7 @@ Item {
                                 anchors.fill: parent
                                 verticalAlignment: Text.AlignVCenter
                                 text: dia.modelData.letter
-                                color: dia.aceso ? "white" : painel.tom(0.8)
+                                color: dia.aceso ? Gurim.sobre(painel.destaque) : painel.tom(0.8)
                                 font.pixelSize: 12
                                 font.weight: Font.DemiBold
                             }

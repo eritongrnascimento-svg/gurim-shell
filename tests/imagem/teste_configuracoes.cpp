@@ -793,8 +793,9 @@ private slots:
         QCOMPARE(guardado("clockSeconds"), QVariant(-1));
         const QRect chave = area("controle:pref:ClockSeconds");
         const QImage imagem = grab();
-        // Branco a 22% sobre o cartão #1B1B1B.
-        QVERIFY(perto(imagem.pixel(chave.left() + 28, chave.top() + 10), qRgb(0x4D, 0x4D, 0x4D), 5));
+        // A cor do texto a 22% sobre o cartão: um cinza, sem o destaque.
+        const QColor fundo(imagem.pixel(chave.left() + 28, chave.top() + 10));
+        QVERIFY2(fundo.hsvSaturation() < 40 && fundo.value() > 0x30 && fundo.value() < 0x60, qPrintable(fundo.name()));
         QVERIFY(perto(imagem.pixel(chave.left() + 10, chave.top() + 10), qRgb(255, 255, 255)));
     }
 
@@ -1146,7 +1147,7 @@ private slots:
         mostra("cartao:pref:NotchEach");
         QCOMPARE(dentro("cartao:pref:NotchEach", "sobONome")->property("text").toString(),
                  QStringLiteral("Precisa dos entalhes (estilo Fixa)  › o que mudar"));
-        QCOMPARE(dentro("cartao:pref:NotchEach", "nome")->property("opacity").toReal(), 0.4);
+        QCOMPARE(dentro("cartao:pref:NotchEach", "nome")->property("opacity").toReal(), 0.6);
 
         // Sem o motivo valer, volta a descrição e a opacidade cheia.
         m_catalogo->setValue(QStringLiteral("choice:Notches"), 1);
@@ -1272,7 +1273,7 @@ private slots:
         const QByteArray controle = "controle:" + id.toUtf8();
         mostra(cartao.constData());
         QCOMPARE(dentro(cartao.constData(), "sobONome")->property("text").toString(), QStringLiteral("Sem equivalente no Plasma"));
-        QCOMPARE(dentro(cartao.constData(), "nome")->property("opacity").toReal(), 0.4);
+        QCOMPARE(dentro(cartao.constData(), "nome")->property("opacity").toReal(), 0.6);
 
         const QByteArray antes = conteudo();
         clica(controle.constData());

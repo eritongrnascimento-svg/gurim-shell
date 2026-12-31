@@ -871,6 +871,37 @@ private slots:
         QVERIFY(!o.fullscreenGuard);
     }
 
+    void barraPreservaAEscolhaDaBandeja()
+    {
+        DockModel dock;
+        dock.setBarItemsText(QStringLiteral("cpu,bandeja,desconhecido"));
+        QCOMPARE(dock.barItems(), QStringList({QStringLiteral("cpu"), QStringLiteral("bandeja")}));
+    }
+
+    void visaoGeralNaoSeguraADock()
+    {
+        DockModel dock;
+        LauncherApp atalho;
+        atalho.id = QStringLiteral("gurim-visao-geral.desktop");
+        atalho.desktopPath = QStringLiteral("/teste/gurim-visao-geral.desktop");
+        dock.setApps({atalho});
+        dock.setPinnedText(atalho.id + QLatin1Char('\n'));
+        dock.setOn(true);
+        QStringList chamados;
+        dock.setStarter([&](const LauncherApp &app) {
+            chamados << app.id;
+            return true;
+        });
+        QSignalSpy abrindo(&dock, &DockModel::launchingChanged);
+        QSignalSpy pula(&dock, &DockModel::bounceRequested);
+        dock.click(0);
+        dock.click(0);
+        QCOMPARE(chamados, QStringList({atalho.id, atalho.id}));
+        QVERIFY(!dock.launching());
+        QCOMPARE(abrindo.size(), 0);
+        QCOMPARE(pula.size(), 0);
+    }
+
     void oAppClicadoQueNaoAbreEEsquecido()
     {
         Cena c;

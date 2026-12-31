@@ -40,7 +40,7 @@ Column {
             width: parent.width - x
             anchors.verticalCenter: parent.verticalCenter
             color: menu.cor
-            opacity: 0.6
+            opacity: 0.75
             font.family: inter.font.family
             font.pixelSize: 12
             font.weight: Font.DemiBold
@@ -90,7 +90,7 @@ Column {
             Item {
                 visible: !linha.modelData.separator
                 anchors.fill: parent
-                opacity: linha.modelData.enabled ? 1 : 0.35
+                opacity: linha.modelData.enabled ? 1 : 0.7
                 // A marca de um item que liga e desliga, ou o ponto do rádio.
                 Icone {
                     objectName: "marcaDoMenu"

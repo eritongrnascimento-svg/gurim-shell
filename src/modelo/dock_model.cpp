@@ -15,6 +15,7 @@ bool same(const QString &a, const QString &b)
     return !a.isEmpty() && a.compare(b, Qt::CaseInsensitive) == 0;
 }
 const QLatin1String kDesktop(".desktop");
+const QLatin1String kOverview("gurim-visao-geral.desktop");
 }
 
 DockModel::DockModel(QObject *parent)
@@ -83,9 +84,23 @@ void DockModel::setOn(bool on)
 
 void DockModel::setApps(const QList<LauncherApp> &apps)
 {
-    if (apps == m_apps)
+    // Visão geral é um controle da sessão. NoDisplay mantém o atalho fora
+    // dos lançadores. Só a dock o resolve, pelo arquivo do pacote.
+    QList<LauncherApp> available = apps;
+    const QString overviewPath = QStringLiteral("/usr/share/gurim-desktop/ocultar/applications/gurim-visao-geral.desktop");
+    if (qEnvironmentVariable("XDG_CURRENT_DESKTOP").split(QLatin1Char(':')).contains(QStringLiteral("Gurim"))
+        && QFileInfo::exists(overviewPath)
+        && std::none_of(available.cbegin(), available.cend(), [](const LauncherApp &app) { return app.id == kOverview; })) {
+        LauncherApp overview;
+        overview.id = kOverview;
+        overview.name = tr("Visão geral");
+        overview.icon = QStringLiteral("gurim-visao-geral");
+        overview.desktopPath = overviewPath;
+        available.append(overview);
+    }
+    if (available == m_apps)
         return;
-    change([&] { m_apps = apps; });
+    change([&] { m_apps = available; });
     emit menuChanged(); // a grade de apps mostra a lista nova
 }
 
@@ -156,6 +171,8 @@ QVariantList DockModel::appsMatching(const QString &query) const
     // sem o nome, pelo programa que o app abre ("dolphin" acha "Gerenciador de arquivos").
     QList<std::pair<int, const LauncherApp *>> found;
     for (const LauncherApp &app : m_apps) {
+        if (app.id == kOverview)
+            continue;
         int rank = TextSearch::score(app.name, query);
         if (rank < 0 && !app.file.isEmpty()) {
             const int byProgram = TextSearch::score(QFileInfo(app.file).fileName(), query);
@@ -553,6 +570,13 @@ void DockModel::click(int index)
     }
     if (entry.launcher)
         return; // a grade abre por cima da dock: quem a abre é o desenho
+    // A Visão geral alterna um estado do compositor. Não há janela para
+    // encerrar a espera de abertura nem motivo para segurar a dock.
+    if (entry.app.id == kOverview) {
+        if (m_start)
+            m_start(entry.app);
+        return;
+    }
     if (entry.windows.isEmpty()) {
         // Pula até abrir (mod: OnDockPressed e kLaunchWaitBounceGroups).
         if (m_start && m_start(entry.app)) {

@@ -21,7 +21,8 @@ Item {
     property int nivel: 0
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
 
     // Os gráficos andam e os números contam com o relógio do modelo; cada quadro só pede que se leia de novo.
     property int quadro: 0

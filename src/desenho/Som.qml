@@ -145,7 +145,7 @@ Item {
                 x: parent.width - 12
                 y: parent.height - 12
                 nivel: -1
-                cor: Qt.rgba(1, 0.27, 0.23, 1)
+                cor: Gurim.legivel(Qt.rgba(1, 0.27, 0.23, 1))
                 tamanho: 14
             }
             HoverHandler {
@@ -163,7 +163,7 @@ Item {
             width: parent.width - 46 - 6 - 48
             height: 18
             text: linha.nome
-            opacity: 0.6
+            opacity: 0.75
         }
         Escrito {
             objectName: "porcentagemDaLinha"
@@ -172,7 +172,7 @@ Item {
             y: 6
             height: 18
             text: linha.mudo ? qsTr("Mudo") : linha.porcentagem
-            opacity: 0.55
+            opacity: 0.75
         }
         Barra {
             objectName: "volumeDaLinha"
@@ -248,7 +248,7 @@ Item {
             y: 6
             height: 24
             text: som.dados.muted ? qsTr("Mudo") : som.dados.percentText
-            opacity: 0.55
+            opacity: 0.75
         }
         Barra {
             objectName: "volumeDaSaida"
@@ -294,7 +294,7 @@ Item {
                 width: Math.min(Math.ceil(implicitWidth), parent.width - 16 - x)
                 height: parent.height
                 text: som.saidaEmUso ? som.saidaEmUso.name : qsTr("Saída")
-                opacity: sobALinha.hovered ? 0.9 : 0.55
+                opacity: sobALinha.hovered ? 0.9 : 0.7
             }
             Escrito {
                 x: nomeDaSaida.x + nomeDaSaida.width + 5
@@ -338,7 +338,7 @@ Item {
                 width: Math.min(Math.ceil(implicitWidth), parent.width - 16 - x)
                 height: parent.height
                 text: som.entradaEmUso ? som.entradaEmUso.name : qsTr("Microfone")
-                opacity: sobAEntradaDoBloco.hovered ? 0.9 : 0.55
+                opacity: sobAEntradaDoBloco.hovered ? 0.9 : 0.7
             }
             Escrito {
                 x: nomeDaEntrada.x + nomeDaEntrada.width + 5
@@ -439,7 +439,7 @@ Item {
                     x: parent.width - 36 + (36 - width) / 2
                     anchors.verticalCenter: parent.verticalCenter
                     nome: "check"
-                    cor: som.destaque
+                    cor: Gurim.legivel(som.destaque)
                     tamanho: 15
                 }
                 HoverHandler {
@@ -506,7 +506,7 @@ Item {
                     x: parent.width - 36 + (36 - width) / 2
                     anchors.verticalCenter: parent.verticalCenter
                     nome: "check"
-                    cor: som.destaque
+                    cor: Gurim.legivel(som.destaque)
                     tamanho: 15
                 }
                 HoverHandler {

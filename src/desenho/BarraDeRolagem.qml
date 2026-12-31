@@ -2,6 +2,7 @@
 // fica mais visível com o mouse em cima e dá para arrastar ou clicar no trilho.
 // Sem QtQuick.Controls, como o resto da Ilha.
 import QtQuick
+import "gurim.js" as Gurim
 
 Item {
     id: barra
@@ -14,7 +15,7 @@ Item {
 
     width: 10
     visible: precisa
-    opacity: arrasto.pressed || area.containsMouse || alvo.moving ? 1 : 0.55
+    opacity: arrasto.pressed || area.containsMouse || alvo.moving ? 1 : 0.7
     Behavior on opacity { NumberAnimation { duration: 150 } }
 
     MouseArea {
@@ -38,7 +39,7 @@ Item {
         height: barra.alturaDoPegador
         y: (barra.height - height) * Math.min(1, Math.max(0, barra.alvo.contentY / barra.folga))
         radius: 2
-        color: Qt.rgba(1, 1, 1, arrasto.pressed ? 0.55 : 0.35)
+        color: Gurim.veu(arrasto.pressed ? 0.55 : 0.35)
         Behavior on width { NumberAnimation { duration: 120 } }
 
         MouseArea {

@@ -232,6 +232,63 @@ QtObject {
                                                      QVariantMap{{QStringLiteral("key"), QStringLiteral("1")}, {QStringLiteral("x"), 117}, {QStringLiteral("width"), 70}}});
     }
 
+    // Os menus que não cabem na faixa ficam no "»", nenhum some; com espaço, o "»" não aparece.
+    void osMenusQueNaoCabemFicamNoMais()
+    {
+        const QVariant menusDeAntes = m_fonte->property("menus");
+        const QVariant titulosDeAntes = m_fonte->property("titles");
+        QVariantList menus;
+        for (int i = 1; i <= 14; ++i)
+            menus << QVariantMap{{QStringLiteral("id"), i * 10}, {QStringLiteral("label"), QStringLiteral("Menu %1").arg(i)},
+                                 {QStringLiteral("enabled"), true}, {QStringLiteral("submenu"), true},
+                                 {QStringLiteral("children"), QVariantList{QVariantMap{{QStringLiteral("id"), i * 10 + 1},
+                                     {QStringLiteral("label"), QStringLiteral("item %1").arg(i)}, {QStringLiteral("enabled"), true}}}}};
+        m_fonte->setProperty("menus", menus);
+        QQuickView faixa(m_janela.engine(), nullptr);
+        faixa.setInitialProperties({{QStringLiteral("fonte"), QVariant::fromValue(m_fonte)}, {QStringLiteral("larguraMaxima"), 500},
+                                    {QStringLiteral("aparencia"), QVariant::fromValue(static_cast<QObject *>(m_ilha.look()))}});
+        faixa.setSource(QUrl(QStringLiteral("qrc:/ilha/FaixaDoMenu.qml")));
+        QCOMPARE(faixa.status(), QQuickView::Ready);
+        faixa.rootObject()->setHeight(28);
+        faixa.resize(2000, 28);
+        faixa.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&faixa));
+        auto chaves = [this] {
+            QStringList c;
+            for (const QVariant &t : m_fonte->property("titles").toList())
+                c << t.toMap().value(QStringLiteral("key")).toString();
+            return c;
+        };
+        QTRY_VERIFY(chaves().contains(QStringLiteral("mais")));
+        const int naFaixa = chaves().size() - 2; // sem o app e o "»"
+        QVERIFY(naFaixa > 0 && naFaixa < 14);
+        const QVariantMap ultimo = m_fonte->property("titles").toList().constLast().toMap();
+        QVERIFY(ultimo.value(QStringLiteral("x")).toReal() + ultimo.value(QStringLiteral("width")).toReal() <= 500);
+        QMetaObject::invokeMethod(m_fonte, "open", Q_ARG(QVariant, QStringLiteral("mais")), Q_ARG(QVariant, ultimo.value(QStringLiteral("x"))));
+        QTRY_VERIFY(!m_janela.rootObject()->property("emMovimento").toBool());
+        QQuickItem *painel = procura(m_janela.rootObject(), QStringLiteral("painelDoMenuGlobal"));
+        QVERIFY(painel);
+        QCOMPARE(painel->property("linhas").toList().size(), 14 - naFaixa);
+        QQuickItem *linha = procura(painel, QStringLiteral("linhaDoMenuGlobal:Menu 14"));
+        QVERIFY(linha);
+        QTest::mouseClick(&m_janela, Qt::LeftButton, {}, meio(linha));
+        QCoreApplication::processEvents();
+        QQuickItem *item = procura(m_janela.rootObject(), QStringLiteral("linhaDoMenuGlobal:item 14"));
+        QVERIFY(item);
+        QTest::mouseClick(&m_janela, Qt::LeftButton, {}, meio(item));
+        QCOMPARE(m_fonte->property("acao").toString(), QStringLiteral("item:141"));
+
+        faixa.rootObject()->setProperty("larguraMaxima", 1900);
+        QTRY_COMPARE(chaves().size(), 15);
+        QVERIFY(!chaves().contains(QStringLiteral("mais")));
+        faixa.rootObject()->setProperty("larguraMaxima", 0);
+        QTRY_COMPARE(chaves(), (QStringList{QStringLiteral("app"), QStringLiteral("mais")}));
+        QVERIFY2(g_erros.isEmpty(), qPrintable(g_erros.join(QLatin1Char('\n'))));
+        faixa.setSource(QUrl());
+        m_fonte->setProperty("menus", menusDeAntes);
+        m_fonte->setProperty("titles", titulosDeAntes);
+    }
+
     // O menu do logo é separado do menu global: o mouse que passa pelo nome do app (o caminho do logo até o
     // menu dele) não troca para o menu da janela, as setas não saem dele, e um clique num título só o fecha.
     // Do outro lado, passar pelo logo com um menu do app aberto não abre o do sistema.

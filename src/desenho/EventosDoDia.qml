@@ -102,7 +102,7 @@ Column {
             id: rotulo
             anchors.centerIn: parent
             text: capsula.texto
-            color: capsula.ligada ? "white" : lista.cor
+            color: capsula.ligada ? Gurim.sobre(lista.azul) : lista.cor
             font.weight: Font.DemiBold
         }
         HoverHandler {
@@ -180,7 +180,7 @@ Column {
         width: parent.width
         height: lista.compacto ? 24 : 30
         text: lista.dados.dayTitle
-        opacity: 0.6
+        opacity: 0.75
         font.pixelSize: 11 // 11,5 no mod
         font.weight: Font.DemiBold
         visible: !lista.compacto
@@ -229,7 +229,7 @@ Column {
                 width: lista.colunaDaHora - 12
                 height: parent.height
                 text: linha.modelData.time
-                opacity: 0.6
+                opacity: 0.75
                 font.pixelSize: 11 // 11,5 no mod
                 visible: linha.modelData.time !== ""
             }
@@ -267,7 +267,7 @@ Column {
                     anchors.centerIn: parent
                     tamanho: 10
                     cor: lista.cor
-                    opacity: 0.6
+                    opacity: 0.75
                     nome: "close"
                 }
             }
@@ -280,7 +280,7 @@ Column {
         width: parent.width
         height: lista.alturaDaLinha
         text: qsTr("Nenhum evento")
-        opacity: 0.45
+        opacity: 0.75
     }
 
     Escrito {
@@ -331,7 +331,7 @@ Column {
             Escrito {
                 anchors.fill: titulo
                 text: qsTr("Título")
-                opacity: 0.4
+                opacity: 0.75
                 visible: titulo.text.length === 0
             }
             TextInput {
@@ -400,7 +400,7 @@ Column {
                 Icone {
                     anchors.centerIn: parent
                     tamanho: 13
-                    cor: lista.sino ? "white" : lista.cor
+                    cor: lista.sino ? Gurim.sobre(lista.azul) : lista.cor
                     nome: lista.sino ? "bell" : "ringer-silent"
                 }
                 TapHandler {
@@ -417,7 +417,7 @@ Column {
             height: 18
             text: lista.sino ? qsTr("Um aviso na hora do evento (às 9h no dia todo)")
                              : qsTr("Sem lembrete (o sino liga)")
-            opacity: 0.55
+            opacity: 0.75
             font.pixelSize: 11 // 11,5 no mod
         }
 

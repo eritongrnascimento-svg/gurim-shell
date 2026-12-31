@@ -85,7 +85,7 @@ Rectangle {
                     width: parent.width - 20 - atalho.width
                     elide: Text.ElideRight
                     color: linha.marcada ? painel.sobreODestaque : raiz.aparencia.text
-                    opacity: linha.ativa ? 1 : 0.45
+                    opacity: linha.ativa ? 1 : 0.7
                     font.family: raiz.familia
                     font.pixelSize: 13
                     text: (linha.modelData.toggle > 0 ? (linha.modelData.checked ? (linha.modelData.toggle === 2 ? "● " : "✓ ") : "    ") : "")

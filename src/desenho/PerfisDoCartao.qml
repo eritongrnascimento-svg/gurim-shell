@@ -28,11 +28,12 @@ Column {
         width: rotulo.implicitWidth + 20
         height: 26
         radius: Gurim.raio(13, width, height)
-        color: perigo ? Qt.rgba(0.86, 0.2, 0.18, 0.9) : ligada ? "#0A85FF" : Qt.rgba(1, 1, 1, toque.containsMouse ? 0.14 : 0.08)
+        color: perigo ? Qt.rgba(0.86, 0.2, 0.18, 0.9) : ligada ? Gurim.destaque() : Gurim.veu(toque.containsMouse ? 0.14 : 0.08)
         Texto {
             id: rotulo
             anchors.centerIn: parent
             text: ficha.texto
+            color: ficha.perigo ? "white" : ficha.ligada ? Gurim.sobre(Gurim.destaque()) : Gurim.tinta()
             font.pixelSize: 12
         }
         MouseArea {
@@ -93,7 +94,7 @@ Column {
                 width: 180
                 height: 26
                 radius: Gurim.raio(6, width, height)
-                color: Qt.rgba(1, 1, 1, 0.08)
+                color: Gurim.veu(0.08)
                 TextInput {
                     id: campo
                     objectName: "nomeDoPerfil"
@@ -101,7 +102,7 @@ Column {
                     anchors.leftMargin: 8
                     anchors.rightMargin: 8
                     verticalAlignment: TextInput.AlignVCenter
-                    color: "white"
+                    color: Gurim.tinta()
                     font.pixelSize: 13
                     maximumLength: 32
                     clip: true
@@ -197,7 +198,7 @@ Column {
         wrapMode: Text.WordWrap
         elide: Text.ElideNone
         font.pixelSize: 12
-        color: Qt.rgba(1, 1, 1, 0.45)
+        color: Gurim.veu(0.75)
         text: cartao.lista.length === 0 ? qsTr("+ salva as configurações atuais como um perfil, para voltar a elas depois.")
             : cartao.perfis.active < 0 ? qsTr("Nenhum perfil em uso: clique num para aplicar")
             : qsTr("As mudanças ficam salvas no perfil em uso · o lápis renomeia, salva ou exclui")

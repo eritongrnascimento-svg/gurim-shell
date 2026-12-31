@@ -30,7 +30,8 @@ Item {
     property bool aberto: false
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     readonly property color verde: Qt.rgba(0.19, 0.82, 0.35, 1)
     readonly property int largura: 532
     readonly property int alturaDaCaixa: 38
@@ -187,7 +188,7 @@ Item {
             font.pixelSize: 13
             font.weight: Font.DemiBold
             text: botao.texto
-            color: botao.ativo ? "white" : comandos.cor
+            color: botao.ativo ? Gurim.sobre(comandos.destaque) : comandos.cor
         }
         MouseArea {
             id: toque
@@ -617,7 +618,7 @@ Item {
             elide: Text.ElideRight
             font.family: inter.font.family
             font.pixelSize: 11
-            color: Qt.rgba(1, 0.55, 0.5, 1)
+            color: Gurim.legivel(Qt.rgba(1, 0.55, 0.5, 1))
             text: comandos.dados.status
         }
         Item { width: 1; height: comandos.dados.status !== "" ? 4 : 0 }

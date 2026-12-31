@@ -4,6 +4,7 @@
 // existe ao abrirem; no Wayland o próprio Qt (QtWaylandClient) avisa o KWin, pelo org_kde_kwin_appmenu,
 // onde fica o menu de cada janela. Aqui a Ilha registra esse serviço enquanto o Painel está ligado e,
 // pelo PlasmaWindowManagement, segue a janela ativa e lê o menu dela (GetLayout, AboutToShow, Event).
+// Os apps X11 (XWayland) dão o endereço só ao registro: a Ilha o grava na janela, e o KWin o repassa.
 // Apps abertos antes de ligar (ou depois de desligar) só mudam ao serem abertos de novo: o Qt guarda a
 // resposta da primeira consulta.
 #pragma once
@@ -23,8 +24,8 @@ class PlasmaWindowManagement;
 class PlasmaWindow;
 }
 
-// O serviço que faz os apps Qt exportarem o menu. Os métodos existem só para quem os chama (apps no
-// XWayland): no Wayland o endereço do menu vem do KWin.
+// O serviço que faz os apps Qt exportarem o menu. No Wayland o endereço do menu vem do KWin; os apps no
+// XWayland o dão aqui, e ele vai para a janela deles, onde o KWin o lê.
 class AppMenuRegistrar : public QObject, protected QDBusContext {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "com.canonical.AppMenu.Registrar")

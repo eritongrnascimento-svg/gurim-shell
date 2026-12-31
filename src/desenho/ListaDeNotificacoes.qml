@@ -67,7 +67,7 @@ Item {
         anchors.right: parent.right
         height: lista.alturaDoTitulo
         text: qsTr("Limpar tudo")
-        opacity: 0.7
+        opacity: 0.75
         Accessible.role: Accessible.Button
         Accessible.name: text
         Accessible.onPressAction: lista.dados.clearAll()
@@ -112,7 +112,7 @@ Item {
         signal alternada()
         width: chaves.width
         height: 40
-        opacity: inerte ? 0.45 : 1
+        opacity: inerte ? 0.65 : 1
         Column {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - chave.width - 8
@@ -179,7 +179,7 @@ Item {
         height: lista.alturaDaNotificacao
         horizontalAlignment: Text.AlignHCenter
         text: qsTr("Nenhuma notificação")
-        opacity: 0.6
+        opacity: 0.75
     }
 
     // A rolagem: a roda move o alvo, e a mola leva a lista até ele. Quem a avança é a
@@ -276,7 +276,7 @@ Item {
                             width: parent.width
                             text: notificacao.modelData.app
                             font.pixelSize: 11
-                            opacity: 0.6
+                            opacity: 0.75
                         }
                         Escrito {
                             width: parent.width
@@ -307,7 +307,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 28
                         height: 28
-                        opacity: sobOMouse.hovered ? 1 : 0.5
+                        opacity: sobOMouse.hovered ? 1 : 0.7
                         Accessible.role: Accessible.Button
                         Accessible.name: qsTr("Limpar")
                         Accessible.onPressAction: lista.dados.clear(notificacao.modelData.id)

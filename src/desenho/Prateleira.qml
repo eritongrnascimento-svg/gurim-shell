@@ -38,7 +38,8 @@ Item {
         }
     }
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
 
     FontLoader {
         id: inter
@@ -298,7 +299,7 @@ Item {
                 Icone {
                     anchors.centerIn: parent
                     nome: "close"
-                    cor: sobreOX.containsMouse ? Qt.rgba(1, 0.36, 0.3, 1) : prateleira.tom(0.55)
+                    cor: sobreOX.containsMouse ? Gurim.legivel(Qt.rgba(1, 0.36, 0.3, 1)) : prateleira.tom(0.55)
                     tamanho: 14
                 }
                 MouseArea {
@@ -358,7 +359,7 @@ Item {
                     anchors.fill: parent
                     horizontalAlignment: Text.AlignHCenter
                     text: botao.index === 0 ? qsTr("Copiados") : qsTr("Movidos")
-                    color: sobreOBotao.containsMouse ? "white" : prateleira.tom(0.9)
+                    color: sobreOBotao.containsMouse ? Gurim.sobre(prateleira.destaque) : prateleira.tom(0.9)
                 }
                 MouseArea {
                     id: sobreOBotao

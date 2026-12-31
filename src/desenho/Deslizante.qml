@@ -57,13 +57,13 @@ Item {
             height: 4
             radius: 2
             anchors.verticalCenter: parent.verticalCenter
-            color: Qt.rgba(1, 1, 1, 0.16)
+            color: Gurim.veu(0.16)
 
             Rectangle {
                 width: parent.width * deslizante.fracao
                 height: parent.height
                 radius: 2
-                color: "#0A85FF"
+                color: Gurim.destaque()
             }
         }
 
@@ -75,7 +75,7 @@ Item {
             x: (parent.width - 16) * deslizante.fracao
             anchors.verticalCenter: parent.verticalCenter
             color: "white"
-            border.color: deslizante.activeFocus ? "#0A85FF" : "white"
+            border.color: deslizante.activeFocus ? Gurim.legivel(Gurim.destaque()) : "white"
             border.width: 2
         }
 
@@ -114,7 +114,7 @@ Item {
         width: 24
         height: 24
         radius: Gurim.raio(12, width, height)
-        color: Qt.rgba(1, 1, 1, 0.1)
+        color: Gurim.veu(0.1)
         visible: deslizante.valor !== deslizante.padrao
 
         Accessible.role: Accessible.Button
@@ -127,7 +127,7 @@ Item {
             onPaint: {
                 var c = getContext("2d")
                 c.reset()
-                c.strokeStyle = "white"
+                c.strokeStyle = Gurim.tinta()
                 c.lineWidth = 1.5
                 c.beginPath()
                 c.arc(12, 12, 5.5, -Math.PI * 0.75, Math.PI * 0.85)

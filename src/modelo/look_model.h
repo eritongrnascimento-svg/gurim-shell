@@ -37,6 +37,7 @@ struct LookOptions {
     bool liquidGlass = false;         // islandLiquidGlass
     bool glassTranslucent = false;    // islandGlassTranslucent
     bool glassLight = false;          // islandGlassLight
+    bool accentText = false;          // gurimAccentText: textos na cor de destaque, ajustada para ler
     int glassStyle = 1;               // islandGlassStyle: 0 reto atual, 1 cantos suaves sem aro luminoso
     bool frosted = false;             // islandFrosted
     int glassBlur = 0;                // islandGlassBlur
@@ -60,6 +61,11 @@ class LookModel : public QObject {
     // abrem sobre janelas (o papel de parede atrás deles não é o que se vê).
     Q_PROPERTY(QColor solidText READ solidText NOTIFY changed)
     Q_PROPERTY(QColor solidGlassText READ solidGlassText NOTIFY changed)
+    // Gurim OS: o fundo dos painéis (com e sem vidro), o texto que se lê sobre o destaque e o destaque
+    // e os avisos coloridos na versão que se lê sobre os painéis.
+    Q_PROPERTY(QColor panelFill READ panelFill NOTIFY changed)
+    Q_PROPERTY(QColor accentInk READ accentInk NOTIFY changed)
+    Q_PROPERTY(QColor accentReadable READ accentReadable NOTIFY changed)
     Q_PROPERTY(QColor glassText READ glassText NOTIFY changed)
     Q_PROPERTY(QColor icon READ icon NOTIFY changed)
     Q_PROPERTY(QColor edge READ edge NOTIFY changed)
@@ -120,7 +126,7 @@ class LookModel : public QObject {
     Q_PROPERTY(double lightness READ lightness NOTIFY changed)
 public:
     // A troca de cores (mod: kThemeChangeSeconds).
-    static constexpr double kChangeSeconds = 0.45;
+    static constexpr double kChangeSeconds = 0.18; // Gurim OS: 0,45 no mod; a troca de tema é imediata
 
     explicit LookModel(QObject *parent = nullptr);
 
@@ -163,8 +169,16 @@ public:
     // faz a cor ser refeita quando o papel de parede ou o tema mudam.
     Q_INVOKABLE QColor readableOn(const QColor &fill, bool bottom) const;
     QColor solidText() const { return shown(3); }
-    QColor solidGlassText() const { return glassOn() && m_options.glassStyle == 1 ? QColor(Qt::white) : solidText(); }
-    QColor glassText() const { return glassOn() && m_options.glassStyle == 1 ? QColor(Qt::white) : text(); }
+    // Gurim OS: eram sempre brancos no vidro suave, que desde a gurim12 também é claro.
+    QColor solidGlassText() const { return solidText(); }
+    QColor panelFill() const;
+    QColor accentInk() const { return inkOn(accentColor()); }
+    QColor accentReadable() const { return legible(accentColor()); }
+    // Preto ou branco: o que se lê melhor sobre a cor.
+    Q_INVOKABLE QColor inkOn(const QColor &fill) const;
+    // A cor, puxada para a do texto até se ler (4,5) sobre o fundo dos painéis no pior caso.
+    Q_INVOKABLE QColor legible(const QColor &color) const;
+    QColor glassText() const { return text(); }
     QColor icon() const { return shown(6); }
     QColor edge() const;
     QColor highlight() const;
@@ -231,11 +245,15 @@ private:
     Colors chosen() const;
     void retarget(bool blend);
     QColor shown(int at, double alpha = 1) const;
+    QColor gurimGlassTint(double alpha) const;
     // O fundo com uma opacidade, vezes a do tema e a escolhida (mod: Bg, 2765).
     QColor background(double alpha) const;
 
     LookOptions m_options;
     QColor m_accent;
+    // A opacidade que o fundo precisa para o texto se ler sobre qualquer janela ou papel de parede.
+    double readableAlpha(double alpha, bool glass, double contrast) const;
+    QColor worstPanel() const;
     bool m_dark = true;
     QColor m_windowColor;
     bool m_windowColorAvailable = false;

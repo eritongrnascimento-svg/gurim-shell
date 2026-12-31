@@ -5,6 +5,7 @@
 // 62827) a partir da margem de 14, que é a do painel aqui: 300 de largura no total.
 import QtQuick
 import Ilha
+import "gurim.js" as Gurim
 
 Item {
     id: lixeira
@@ -18,7 +19,8 @@ Item {
     property int nivel: 0
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
 
     // O tempo do painel, que anda com os quadros: o balanço, a listra e o pulo (mod: NowSeconds).
     property real relogio: 0
@@ -102,7 +104,7 @@ Item {
         width: titulo.width
         height: lixeira.icone - titulo.height
         text: lixeira.dados.text
-        color: lixeira.dados.failed ? Qt.rgba(1, 0.45, 0.3, 1) : lixeira.tom(0.6)
+        color: lixeira.dados.failed ? Gurim.legivel(Qt.rgba(1, 0.45, 0.3, 1)) : lixeira.tom(0.6)
         font.family: inter.font.family
         font.pixelSize: 12 // 11,5 no mod; o Qt só aceita px inteiros
         verticalAlignment: Text.AlignVCenter

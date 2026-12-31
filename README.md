@@ -123,6 +123,6 @@ GPL-3.0; veja `LICENSE`.
 
 Esta **Gurim Shell** é um fork da **Ilha para KDE Plasma**, criada por Heber Freitas. Essa Ilha é uma adaptação para Plasma do mod **Mac Island & Dock**, criado por caliberda para Windhawk. Portanto, a linhagem é: Mac Island & Dock (caliberda) → Ilha para KDE Plasma (Heber Freitas) → Gurim Shell / Ilha do Gurim. O código derivado mantém a licença GPL-3.0 e os avisos de copyright aplicáveis. A página oficial do mod original é https://windhawk.net/mods/mac-island-dock; o cabeçalho do mod identifica caliberda como autor e preserva o crédito de m417z pelo trecho derivado de “Taskbar tray auto-hide”.
 
-Esta árvore é a fonte da versão **0.3.0~gurim8** do pacote `ilha`, compilada para o Gurim OS. O mod de referência está em `docs/referencia/`, com a licença e os créditos do autor.
+Esta árvore é a fonte da versão **0.3.0~gurim10** do pacote `ilha`, compilada para o Gurim OS. O mod de referência está em `docs/referencia/`, com a licença e os créditos do autor.
 
 A fonte Inter, embutida em `src/desenho/fontes/`, é distribuída sob a SIL Open Font License 1.1 (`src/desenho/fontes/LICENSE.txt`).

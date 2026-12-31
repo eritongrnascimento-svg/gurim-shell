@@ -39,15 +39,15 @@ Column {
                 width: (cartao.width - 16) / 3
                 height: 58
                 radius: Gurim.raio(10, width, height)
-                color: cartao.modo === index ? "#0A85FF" : Qt.rgba(1, 1, 1, toque.containsMouse && !inerte ? 0.14 : 0.08)
+                color: cartao.modo === index ? Gurim.destaque() : Gurim.veu(toque.containsMouse && !inerte ? 0.14 : 0.08)
                 opacity: inerte ? 0.4 : 1
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     x: 10
                     width: parent.width - 20
                     spacing: 2
-                    Texto { text: botao.modelData[0]; font.pixelSize: 13; font.weight: Font.DemiBold; width: parent.width; elide: Text.ElideRight }
-                    Texto { text: botao.modelData[1]; font.pixelSize: 11; opacity: 0.7; width: parent.width; elide: Text.ElideRight }
+                    Texto { text: botao.modelData[0]; color: cartao.modo === index ? Gurim.sobre(Gurim.destaque()) : Gurim.tinta(); font.pixelSize: 13; font.weight: Font.DemiBold; width: parent.width; elide: Text.ElideRight }
+                    Texto { text: botao.modelData[1]; font.pixelSize: 11; opacity: 0.85; color: cartao.modo === index ? Gurim.sobre(Gurim.destaque()) : Gurim.tinta(); width: parent.width; elide: Text.ElideRight }
                 }
                 MouseArea {
                     id: toque
@@ -97,9 +97,9 @@ Column {
                 width: modelData.geometry.width * mapa.escala - 6
                 height: modelData.geometry.height * mapa.escala - 6
                 radius: Gurim.raio(8, width, height)
-                color: comIlha ? Qt.rgba(0.04, 0.52, 1, 0.35) : Qt.rgba(1, 1, 1, toqueNaTela.containsMouse ? 0.14 : 0.08)
+                color: comIlha ? Qt.alpha(Gurim.destaque(), 0.35) : Gurim.veu(toqueNaTela.containsMouse ? 0.14 : 0.08)
                 border.width: modelData.island === "Ilha principal" ? 2 : 0
-                border.color: "#0A85FF"
+                border.color: Gurim.destaque()
                 Texto {
                     anchors.centerIn: parent
                     text: tela.modelData.number
@@ -132,7 +132,7 @@ Column {
         objectName: "dicaDosMonitores"
         width: cartao.width
         wrapMode: Text.Wrap
-        opacity: 0.55
+        opacity: 0.75
         font.pixelSize: 12
         text: cartao.modo === 1 ? qsTr("Clique numa tela para pôr a ilha principal nela (avisos e bandeja).")
             : cartao.modo === 2 ? qsTr("A ilha segue o mouse entre as telas.")
@@ -143,7 +143,7 @@ Column {
         visible: text !== ""
         width: cartao.width
         wrapMode: Text.Wrap
-        opacity: 0.55
+        opacity: 0.75
         font.pixelSize: 12
         text: cartao.monitores ? cartao.monitores.followMissing : ""
     }
@@ -157,7 +157,7 @@ Column {
             width: cartao.width
             height: conteudo.height + 24
             radius: Gurim.raio(10, width, height)
-            color: Qt.rgba(1, 1, 1, 0.05)
+            color: Gurim.veu(0.05)
             Column {
                 id: conteudo
                 x: 12
@@ -190,7 +190,7 @@ Column {
                     visible: !ilha.modelData.main
                     text: qsTr("A aparência dela (perfil):")
                     font.pixelSize: 12
-                    opacity: 0.7
+                    opacity: 0.75
                 }
                 Flow {
                     visible: !ilha.modelData.main
@@ -206,11 +206,12 @@ Column {
                             width: nomeDoPerfil.implicitWidth + 20
                             height: 26
                             radius: Gurim.raio(13, width, height)
-                            color: ligada ? "#0A85FF" : Qt.rgba(1, 1, 1, toqueNoPerfil.containsMouse ? 0.14 : 0.08)
+                            color: ligada ? Gurim.destaque() : Gurim.veu(toqueNoPerfil.containsMouse ? 0.14 : 0.08)
                             Texto {
                                 id: nomeDoPerfil
                                 anchors.centerIn: parent
                                 text: ficha.modelData.name
+                                color: ficha.ligada ? Gurim.sobre(Gurim.destaque()) : Gurim.tinta()
                                 font.pixelSize: 12
                             }
                             MouseArea {

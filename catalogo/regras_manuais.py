@@ -1120,6 +1120,13 @@ DA_ILHA = [
            "When the theme's text would be hard to read over the wallpaper, the island, the dock and the bar switch to a light or dark text; the theme stays as it is",
            "Quando o texto do tema ficaria difícil de ler sobre o papel de parede, a ilha, a dock e a barra trocam para um texto claro ou escuro; o tema fica como está",
            precisa_de=None),
+    _chave("GurimAccentText", "gurimAccentText", 0, "GurimLook",
+           "Text in the accent color", "Textos na cor de destaque",
+           "Texts and icons of the island, the panels and the settings use the accent color of the system, lightened or "
+           "darkened as needed to stay easy to read. Off, they are black on light and white on dark",
+           "Textos e ícones da ilha, dos painéis e das configurações usam a cor de destaque do sistema, clareada ou "
+           "escurecida o quanto precisar para continuar fácil de ler. Desligado, ficam pretos no claro e brancos no escuro",
+           precisa_de=None),
     # --- Gurim OS: a busca da grade de apps ---
     _chave("SearchFiles", "searchFiles", 1, "GurimSearch",
            "Search files in the home folder", "Buscar arquivos na pasta pessoal",

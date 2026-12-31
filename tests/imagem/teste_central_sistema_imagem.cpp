@@ -149,8 +149,8 @@ private slots:
         cena.luz.set({true, false, false});
         cena.abre();
         cena.salva("central-sem-plasma");
-        QVERIFY(cena.noPainel(QStringLiteral("blocoNaoIncomodar"))->opacity() < 0.5);
-        QVERIFY(cena.noPainel(QStringLiteral("blocoLuzNoturna"))->opacity() < 0.5);
+        QVERIFY(cena.noPainel(QStringLiteral("blocoNaoIncomodar"))->opacity() < 0.75);
+        QVERIFY(cena.noPainel(QStringLiteral("blocoLuzNoturna"))->opacity() < 0.75);
         QCOMPARE(cena.texto(QStringLiteral("blocoNaoIncomodar"), QStringLiteral("subtitulo")),
                  QStringLiteral("O Plasma não oferece este controle"));
         QCOMPARE(cena.texto(QStringLiteral("blocoLuzNoturna"), QStringLiteral("subtitulo")),
@@ -216,7 +216,7 @@ private slots:
         cena.brilho.set(BrightnessState());
         cena.abre();
         QQuickItem *secao = cena.noPainel(QStringLiteral("secaoDeBrilho"));
-        QVERIFY(secao->opacity() < 0.5);
+        QVERIFY(secao->opacity() < 0.75);
         QCOMPARE(cena.texto(QStringLiteral("secaoDeBrilho"), QStringLiteral("motivoDoBrilho")),
                  QStringLiteral("O Plasma não informa o brilho"));
         QVERIFY(!cena.item("brilho")->isVisible());
@@ -259,7 +259,7 @@ private slots:
         cena.clica(QStringLiteral("quadrado:darkMode"));
         QCOMPARE(cena.atalhos.launched, (QStringList{QStringLiteral("lock"), QStringLiteral("screenshot"), QStringLiteral("darkMode")}));
         QQuickItem *transmitir = cena.noPainel(QStringLiteral("quadrado:cast"));
-        QVERIFY(transmitir->opacity() < 0.5);
+        QVERIFY(transmitir->opacity() < 0.75);
         QCOMPARE(transmitir->property("motivo").toString(), QStringLiteral("Sem equivalente no Plasma"));
         QCOMPARE(cena.noPainel(QStringLiteral("quadrado:calculator"))->property("motivo").toString(),
                  QStringLiteral("Não instalado"));

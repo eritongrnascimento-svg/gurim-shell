@@ -19,7 +19,8 @@ Item {
     property int nivel: 0
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     function destaqueEm(a) { return Qt.rgba(destaque.r, destaque.g, destaque.b, a) }
 
     // O que está sob o mouse acende e apaga com uma mola de 0,2 s (mod: Hover, 30896); é
@@ -123,7 +124,7 @@ Item {
                 Icone {
                     anchors.centerIn: parent
                     nome: "check"
-                    cor: teclado.destaque
+                    cor: Gurim.legivel(teclado.destaque)
                     tamanho: 14
                 }
             }

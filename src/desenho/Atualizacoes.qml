@@ -27,10 +27,10 @@ Item {
     property int nivel: 0
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     // O que se escreve sobre o destaque (mod: AccentInk, 2921).
-    readonly property color tinta: 0.299 * destaque.r + 0.587 * destaque.g + 0.114 * destaque.b > 0.62
-        ? Qt.rgba(0.08, 0.08, 0.08, 1) : "white"
+    readonly property color tinta: Gurim.sobre(destaque)
     function destaqueAceso(a, luz) {
         return Qt.rgba(destaque.r + (1 - destaque.r) * 0.12 * luz, destaque.g + (1 - destaque.g) * 0.1 * luz, destaque.b, a)
     }
@@ -173,7 +173,7 @@ Item {
             x: 0
             y: Math.round((parent.height - height) / 2)
             nome: "updates"
-            cor: atualizacoes.destaque
+            cor: Gurim.legivel(atualizacoes.destaque)
             tamanho: 20
         }
         Rotulo {

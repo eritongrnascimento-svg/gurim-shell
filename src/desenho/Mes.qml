@@ -6,6 +6,7 @@
 // Medidas do mod (CalendarPanel::Layout, DrawMonth, linhas 37630 a 39906), a 100%.
 import QtQuick
 import Ilha
+import "gurim.js" as Gurim
 
 Item {
     id: mes
@@ -68,7 +69,7 @@ Item {
     readonly property real alturaDoTitulo: vaga * 1.2
     readonly property real alturaDosDiasDaSemana: vaga * 0.8
     readonly property real topoDaGrade: alturaDoTitulo + alturaDosDiasDaSemana
-    readonly property color verde: "#33C759"
+    readonly property color verde: Gurim.legivel("#33C759")
 
     implicitWidth: 7 * vaga
     implicitHeight: nasAgendas ? alturaDoTitulo : topoDaGrade + 6 * vaga
@@ -188,7 +189,7 @@ Item {
                 width: mes.vaga
                 height: mes.alturaDosDiasDaSemana
                 text: modelData
-                opacity: 0.5
+                opacity: 0.75
                 font.weight: Font.DemiBold
             }
         }
@@ -222,7 +223,7 @@ Item {
                 color: dia.modelData.today ? mes.dados.todayInk
                     : dia.modelData.color.valid ? dia.modelData.color
                     : dia.modelData.holiday ? mes.verde : mes.cor
-                opacity: dia.modelData.today ? 1 : dia.modelData.inMonth ? 0.9 : 0.3
+                opacity: dia.modelData.today ? 1 : dia.modelData.inMonth ? 0.9 : 0.55
                 font.weight: Font.DemiBold
             }
             // O ponto do dia com evento.
@@ -235,7 +236,7 @@ Item {
                 height: 4
                 radius: 2
                 color: dia.modelData.color.valid ? dia.modelData.color : "#FF453A"
-                opacity: dia.modelData.inMonth ? 0.9 : 0.3
+                opacity: dia.modelData.inMonth ? 0.9 : 0.55
             }
         }
     }

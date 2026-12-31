@@ -29,7 +29,8 @@ Item {
     Component.onCompleted: if (aberto) busca.forceActiveFocus()
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
 
     readonly property int largura: 336
     readonly property int margem: 12

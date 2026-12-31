@@ -1,6 +1,7 @@
 // "Próximos eventos" (os das agendas) ou "Próximos feriados": a data na cor da agenda (verde
 // nos feriados) e o texto; o clique leva ao dia (mod: DrawUpcoming, 39697). Linhas de 22 px.
 import QtQuick
+import "gurim.js" as Gurim
 
 Column {
     id: proximos
@@ -37,7 +38,7 @@ Column {
         width: parent.width
         height: 28
         text: proximos.titulo
-        opacity: 0.6
+        opacity: 0.75
         font.pixelSize: 11 // 11,5 no mod
         font.weight: Font.DemiBold
     }
@@ -60,7 +61,7 @@ Column {
                 width: proximos.larguraDaData
                 height: parent.height
                 text: linha.modelData.date
-                color: linha.modelData.color
+                color: Gurim.legivel(linha.modelData.color)
                 font.weight: Font.DemiBold
             }
             Escrito {

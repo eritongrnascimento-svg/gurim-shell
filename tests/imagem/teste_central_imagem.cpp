@@ -354,8 +354,8 @@ private slots:
         cena.salva(cena.imagem(), "sem-adaptador");
         QQuickItem *wifi = cena.noPainel(QStringLiteral("blocoDeWifi"));
         QQuickItem *bluetooth = cena.noPainel(QStringLiteral("blocoDeBluetooth"));
-        QVERIFY(wifi->opacity() < 0.5);
-        QVERIFY(bluetooth->opacity() < 0.5);
+        QVERIFY(wifi->opacity() < 0.75);
+        QVERIFY(bluetooth->opacity() < 0.75);
         QCOMPARE(Cena::procura(wifi, QStringLiteral("subtitulo"))->property("text").toString(), QStringLiteral("Sem adaptador de Wi-Fi"));
         QCOMPARE(Cena::procura(bluetooth, QStringLiteral("subtitulo"))->property("text").toString(),
                  QStringLiteral("Sem adaptador de Bluetooth"));

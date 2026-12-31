@@ -19,8 +19,9 @@ Item {
     implicitWidth: 620 - 2 * 16
     implicitHeight: coluna.height
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
-    readonly property color amarelo: Qt.rgba(1, 0.82, 0.35, 1)
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
+    readonly property color amarelo: Gurim.legivel(Qt.rgba(1, 0.82, 0.35, 1))
 
     FontLoader {
         id: inter
@@ -419,7 +420,7 @@ Item {
                             width: 5
                             height: 5
                             radius: 2.5
-                            color: Qt.rgba(1, 0.78, 0.3, 1)
+                            color: Gurim.legivel(Qt.rgba(1, 0.78, 0.3, 1))
                         }
                         CeuDoClima {
                             anchors.horizontalCenter: parent.horizontalCenter

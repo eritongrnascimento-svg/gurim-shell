@@ -578,6 +578,8 @@ void NotificationsModel::runDefault(Entry &entry)
     }
     if (entry.notification.hasDefault)
         emit defaultActionRequested(entry.notification.id);
+    else if (!n.desktopEntry.isEmpty() || !n.appName.isEmpty())
+        emit senderRequested(n.desktopEntry, n.appName);
 }
 
 void NotificationsModel::clickBanner()

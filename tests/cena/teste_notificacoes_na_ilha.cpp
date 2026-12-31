@@ -332,6 +332,34 @@ private slots:
         QCOMPARE(ilha->aviso(), 5u);
     }
 
+    void cliqueSemAcaoPedeRemetenteEmTodasAsSuperficies()
+    {
+        auto ilha = nova();
+        QStringList pedidos;
+        QObject::connect(ilha->n, &NotificationsModel::senderRequested, ilha->n,
+                         [&pedidos](const QString &desktop, const QString &app) { pedidos << desktop + app; });
+        Notification n = FakeNotificationSource::notification(1, QStringLiteral("Correio"));
+        n.hasDefault = false;
+        n.desktopEntry = QStringLiteral("org.exemplo.Correio");
+        ilha->fonte.send(n);
+        ilha->n->clickBanner();
+        n.id = 2;
+        ilha->fonte.send(n);
+        ilha->n->activate(2);
+        n.id = 3;
+        n.desktopEntry.clear();
+        ilha->fonte.send(n);
+        ilha->n->clickApp(QStringLiteral("Correio"));
+        QCOMPARE(pedidos, (QStringList{QStringLiteral("org.exemplo.CorreioCorreio"),
+                                       QStringLiteral("org.exemplo.CorreioCorreio"), QStringLiteral("Correio")}));
+        n.id = 4;
+        n.hasDefault = true;
+        ilha->fonte.send(n);
+        ilha->n->activate(4);
+        QCOMPARE(pedidos.size(), 3);
+        QCOMPARE(ilha->fonte.invoked, QList<uint>{4});
+    }
+
     void oCliqueNoAvisoExecutaAAcaoPadrao()
     {
         auto ilha = nova();

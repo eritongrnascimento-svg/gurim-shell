@@ -20,7 +20,8 @@ Item {
     property int nivel: 0
     signal tocado()
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     function destaqueEm(a) { return Qt.rgba(destaque.r, destaque.g, destaque.b, a) }
 
     // O que está sob o mouse acende e apaga com uma mola de 0,2 s (mod: Hover, 30896); é
@@ -147,7 +148,7 @@ Item {
                     anchors.centerIn: parent
                     // O mod: 0xE7F4 nas áreas, 0xE710 em "Nova" e 0xE7C4 na visão de tarefas (66252).
                     nome: linha.dasAreas ? "desktop" : linha.nova ? "add" : "desktops"
-                    cor: linha.atual ? areas.destaque : areas.tom(0.8)
+                    cor: linha.atual ? Gurim.legivel(areas.destaque) : areas.tom(0.8)
                     tamanho: 14
                 }
             }
@@ -172,7 +173,7 @@ Item {
                 Icone {
                     anchors.centerIn: parent
                     nome: "close"
-                    cor: linha.sobOX ? Qt.rgba(1, 0.36, 0.3, 1) : areas.tom(0.55)
+                    cor: linha.sobOX ? Gurim.legivel(Qt.rgba(1, 0.36, 0.3, 1)) : areas.tom(0.55)
                     tamanho: 14
                 }
             }

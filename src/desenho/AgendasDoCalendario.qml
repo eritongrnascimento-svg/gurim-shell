@@ -60,7 +60,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             x: capsula.ponto.a > 0 ? 25 : 11
             text: capsula.texto
-            color: capsula.ligada ? "white" : vista.cor
+            color: capsula.ligada ? Gurim.sobre(vista.azul) : vista.cor
             font.weight: Font.DemiBold
         }
         HoverHandler {
@@ -73,7 +73,7 @@ Column {
     component Titulo: Escrito {
         width: vista.width
         height: 26
-        opacity: 0.6
+        opacity: 0.75
         font.pixelSize: 11 // 11,5 no mod
         font.weight: Font.DemiBold
     }
@@ -101,7 +101,7 @@ Column {
         elide: Text.ElideNone
         text: qsTr("Nenhuma agenda ainda. Cole um link .ics (Google Agenda: Configurações, a sua agenda, "
                    + "Endereço secreto no formato iCal) ou o caminho de um arquivo.")
-        opacity: 0.55
+        opacity: 0.75
         font.pixelSize: 11 // 11,5 no mod
     }
 
@@ -143,7 +143,7 @@ Column {
                 width: parent.width - x - 28
                 height: 16
                 text: vista.estado(agenda.modelData)
-                opacity: 0.55
+                opacity: 0.75
                 font.pixelSize: 11
             }
             Item {
@@ -161,7 +161,7 @@ Column {
                     anchors.centerIn: parent
                     tamanho: 10
                     cor: vista.cor
-                    opacity: 0.6
+                    opacity: 0.75
                     nome: "close"
                 }
             }
@@ -181,7 +181,7 @@ Column {
             Escrito {
                 anchors.fill: endereco
                 text: qsTr("Link ou caminho do .ics")
-                opacity: 0.4
+                opacity: 0.75
                 visible: endereco.text.length === 0
             }
             TextInput {
@@ -220,7 +220,7 @@ Column {
         width: parent.width
         height: 18
         text: vista.dados.agendaError
-        color: "#FF9F0A"
+        color: Gurim.legivel("#FF9F0A")
         font.pixelSize: 11 // 11,5 no mod
     }
 
@@ -280,8 +280,8 @@ Column {
         height: 24
         text: qsTr("%1 de %2 eventos").arg(vista.dados.eventCount).arg(vista.dados.maxEvents)
               + (quaseCheio ? qsTr(" · quase cheio") : "")
-        color: quaseCheio ? "#FF9F0A" : vista.cor
-        opacity: quaseCheio ? 1 : 0.55
+        color: quaseCheio ? Gurim.legivel("#FF9F0A") : vista.cor
+        opacity: quaseCheio ? 1 : 0.7
         font.pixelSize: 11 // 11,5 no mod
     }
     Capsula {

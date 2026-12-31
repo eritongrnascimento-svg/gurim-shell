@@ -41,7 +41,7 @@ Item {
         width: segmentado.reparte.porLinha * segmentado.reparte.largura + 8
         height: parent.height
         radius: Gurim.raio(20, width, height)
-        color: Qt.rgba(1, 1, 1, 0.08)
+        color: Gurim.veu(0.08)
 
         Repeater {
             model: segmentado.opcoes
@@ -60,7 +60,7 @@ Item {
                 width: segmentado.reparte.largura
                 height: 32
                 radius: Gurim.raio(16, width, height)
-                color: escolhido ? "#0A85FF" : "transparent"
+                color: escolhido ? Gurim.destaque() : "transparent"
 
                 activeFocusOnTab: !parado
                 Accessible.role: Accessible.RadioButton
@@ -77,7 +77,8 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     text: botao.modelData.text
-                    opacity: botao.modelData.disabled ? 0.35 : 1
+                    color: botao.escolhido ? Gurim.sobre(Gurim.destaque()) : Gurim.tinta()
+                    opacity: botao.modelData.disabled ? 0.6 : 1
                 }
 
                 // Com `aviso`, um anel laranja (mod: cores próprias difíceis de ler, 86989-87003).
@@ -96,7 +97,7 @@ Item {
                     anchors.fill: parent
                     radius: parent.radius
                     color: "transparent"
-                    border.color: "white"
+                    border.color: Gurim.tinta()
                     border.width: 1
                     visible: botao.activeFocus
                 }

@@ -1,6 +1,7 @@
 // A aparência diante das opções e das fontes do sistema: chave de armazenamento,
 // modelo, e o que a cena passa ao desenho. Valores esperados: tabela "Valores
 // visuais" da especificação e o código do mod (linhas citadas em look_model.cpp).
+#include <cmath>
 #include "aplicativo/look_sources_binding.h"
 #include "aplicativo/options_binding.h"
 #include "apoio/fake_look_sources.h"
@@ -70,7 +71,7 @@ private slots:
         QTest::newRow("grafite") << 1 << true << rgb(0.17, 0.17, 0.19) << branco << branco;
         QTest::newRow("claro") << 2 << true << claro << escuroDoClaro << escuroDoClaro;
         // Destaque #3DAEE9 × 0,55 = (33,55, 95,7, 128,15).
-        QTest::newRow("destaque") << 3 << true << QColor(34, 96, 128) << branco << branco;
+        QTest::newRow("destaque") << 3 << true << QColor(0x1C, 0x51, 0x6C) << branco << branco;
         // 4 é o Vidro (3224-3231): a névoa cinza de 0,19 / 0,19 / 0,21, com alfa 0,94 (conferido em teste_vidro).
         QTest::newRow("vidro") << 4 << true << QColor::fromRgbF(0.19, 0.19, 0.21, 0.94) << branco << branco;
         QTest::newRow("automatico no escuro") << 5 << true << preto << branco << branco;
@@ -177,6 +178,109 @@ private slots:
         COMPARA_COR(modelo.look()->text(), rgb(0.02, 0.02, 0.03));
     }
 
+    // O "Vidro da Ilha" tinha uma tinta escura fixa: no tema claro a barra continuava escura.
+    void oVidroDoGurimAcompanhaOClaroEOEscuro()
+    {
+        for (const bool seguirJanela : {false, true}) {
+            LookModel look;
+            LookOptions opcoes;
+            opcoes.gurim = true;
+            opcoes.glassStyle = 1;
+            opcoes.followWindow = seguirJanela;
+            look.setOptions(opcoes);
+            look.setWindowColor(QColor(0x3D, 0xAE, 0xE9));
+            look.setSystemColors(QColor(0x3D, 0xAE, 0xE9), true);
+            look.advance(1);
+            QVERIFY(look.islandTint().lightnessF() < 0.1);
+            QVERIFY(look.panelTint().lightnessF() < 0.1);
+            QVERIFY(look.text().lightnessF() > 0.8);
+            look.setSystemColors(QColor(0x3D, 0xAE, 0xE9), false);
+            look.advance(0.2); // a troca leva menos que isso
+            QVERIFY(!look.changing());
+            QVERIFY(look.islandTint().lightnessF() > 0.9);
+            QVERIFY(look.panelTint().lightnessF() > 0.9);
+            QVERIFY(look.background().lightnessF() > 0.8);
+            QVERIFY(look.text().lightnessF() < 0.2);
+            QVERIFY(look.icon().lightnessF() < 0.45);
+            look.setSystemColors(QColor(0x3D, 0xAE, 0xE9), true);
+            look.advance(0.2);
+            QVERIFY(look.islandTint().lightnessF() < 0.1);
+        }
+    }
+
+    static double relativa(const QColor &c)
+    {
+        auto parte = [](double v) { return v <= 0.04045 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+        return 0.2126 * parte(c.redF()) + 0.7152 * parte(c.greenF()) + 0.0722 * parte(c.blueF());
+    }
+    static double contraste(const QColor &a, const QColor &b)
+    {
+        const double x = relativa(a), y = relativa(b);
+        return (std::max(x, y) + 0.05) / (std::min(x, y) + 0.05);
+    }
+    static QColor sobreFundo(const QColor &cima, const QColor &baixo, double alfa)
+    {
+        auto m = [alfa](double a, double b) { return a * alfa + b * (1 - alfa); };
+        return QColor::fromRgbF(m(cima.redF(), baixo.redF()), m(cima.greenF(), baixo.greenF()), m(cima.blueF(), baixo.blueF()));
+    }
+
+    // Gurim OS: em qualquer estilo, tema, opacidade e cor, os textos dos painéis se leem com qualquer coisa
+    // atrás do vidro: 7 no texto comum, 4,5 no secundário (0,75), no destaque, nos avisos e nos botões.
+    void osTextosDosPaineisSeLeemEmTodosOsEstilos()
+    {
+        const QColor cores[] = {QColor(0x3D, 0xAE, 0xE9), QColor(90, 70, 185), QColor(255, 230, 40), QColor(20, 20, 24),
+                                QColor(250, 250, 250), QColor(128, 128, 128), QColor(200, 30, 30)};
+        const QColor avisos[] = {QColor(0xFF, 0x9F, 0x0A), QColor(0xFF, 0x45, 0x3A), QColor(0x30, 0xD1, 0x58)};
+        int casos = 0;
+        double menor = 99, menorSecundario = 99, menorIlha = 99;
+        for (int mascara = 0; mascara < 64; ++mascara)
+            for (const int estilo : {0, 1})
+                for (const int tema : {0, 1, 2, 3, 4, 5, 6})
+                    for (const int opacidade : {30, 70, 100})
+                        for (const QColor &cor : cores) {
+                            LookModel look;
+                            LookOptions o;
+                            const bool escuro = mascara & 1;
+                            o.gurim = mascara & 2;
+                            o.liquidGlass = mascara & 4;
+                            o.glassTranslucent = o.glassLight = mascara & 8;
+                            o.followWindow = mascara & 16;
+                            o.accentText = mascara & 32;
+                            o.glassStyle = estilo;
+                            o.theme = tema;
+                            o.opacity = opacidade;
+                            look.setGlassEnvironment(true, false);
+                            look.setOptions(o);
+                            look.setSystemColors(cor, escuro);
+                            look.setWindowColor(cor);
+                            look.advance(1);
+                            const QColor fundo = look.panelFill(), texto = look.solidText();
+                            for (const QColor &atras : {QColor(Qt::white), QColor(Qt::black), QColor(128, 128, 128)}) {
+                                const QColor visto = sobreFundo(fundo, atras, fundo.alphaF());
+                                const double c = contraste(texto, visto);
+                                const double s = contraste(sobreFundo(texto, visto, 0.75), visto);
+                                const QByteArray caso = QStringLiteral("mascara %1 estilo %2 tema %3 opacidade %4 cor %5 fundo %6 texto %7 atras %8: %9 e %10")
+                                    .arg(mascara).arg(estilo).arg(tema).arg(opacidade).arg(cor.name(), fundo.name(QColor::HexArgb), texto.name(), atras.name())
+                                    .arg(c).arg(s).toUtf8();
+                                menor = std::min(menor, c);
+                                menorSecundario = std::min(menorSecundario, s);
+                                QVERIFY2(c >= 6.8, caso);
+                                QVERIFY2(s >= 4.2, caso);
+                                QVERIFY2(contraste(look.accentReadable(), visto) >= 4.4, caso);
+                                for (const QColor &aviso : avisos)
+                                    QVERIFY2(contraste(look.legible(aviso), visto) >= 4.4, caso);
+                                // A pílula e a barra, que têm menos fundo.
+                                const QColor ilha = o.liquidGlass ? look.islandTint() : look.background();
+                                const double i = contraste(texto, sobreFundo(ilha, atras, ilha.alphaF()));
+                                menorIlha = std::min(menorIlha, i);
+                                QVERIFY2(i >= 4.4, caso);
+                            }
+                            QVERIFY(contraste(look.accentInk(), look.accentColor()) >= 4.4);
+                            ++casos;
+                        }
+        qInfo("casos %d; menor contraste: texto %.2f, secundario %.2f, pilula %.2f", casos, menor, menorSecundario, menorIlha);
+    }
+
     void aIlhaSegueACorDoAplicativoEmPrimeiroPlano()
     {
         grava("islandTheme=1\nislandWindowColor=1\n");
@@ -193,7 +297,7 @@ private slots:
         janela.set(QColor(0xFF, 0x80, 0x00));
         QVERIFY(modelo.look()->changing());
         modelo.look()->advance(0.45);
-        COMPARA_COR(modelo.look()->background(), QColor(140, 70, 0));
+        COMPARA_COR(modelo.look()->background(), QColor(0x77, 0x3C, 0)); // Gurim OS: escurece até o branco se ler (8)
         COMPARA_COR(modelo.look()->text(), rgb(1, 1, 1));
         COMPARA_COR(modelo.look()->icon(), QColor(255, 185, 115));
 
@@ -222,9 +326,9 @@ private slots:
         COMPARA_COR(modelo.look()->background(), rgb(0.17, 0.17, 0.19));
     }
 
-    // --- A troca de cores: 0,45 s, curva cúbica de entrada e saída ---
+    // --- A troca de cores: 0,18 s (0,45 no mod), curva cúbica de entrada e saída ---
 
-    void aTrocaDeCoresLeva045SegundosComACurvaDoMod()
+    void aTrocaDeCoresLeva018SegundoComACurvaDoMod()
     {
         SettingsStore opcoes(m_arquivo, padroesDoMod());
         IslandModel modelo;
@@ -233,16 +337,16 @@ private slots:
         QVERIFY(modelo.look()->changing());
         COMPARA_COR(modelo.look()->background(), rgb(0, 0, 0));
         // Um quarto do tempo: 4 × 0,25³ = 0,0625 do caminho.
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(3, 3, 3));
         // Metade: metade do caminho.
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(22, 22, 24));
         // Três quartos: 1 − 0,5³ ÷ 2 = 0,9375.
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(41, 41, 45));
         QVERIFY(modelo.look()->changing());
-        modelo.look()->advance(0.1125);
+        modelo.look()->advance(0.045);
         COMPARA_COR(modelo.look()->background(), QColor(43, 43, 48));
         QVERIFY(!modelo.look()->changing());
     }
@@ -276,12 +380,12 @@ private slots:
         IslandModel modelo;
         bindOptions(opcoes, modelo);
         opcoes.setValue(QStringLiteral("islandTheme"), 1);
-        modelo.look()->advance(0.225); // (22, 22, 24)
+        modelo.look()->advance(0.09); // (22, 22, 24)
         opcoes.setValue(QStringLiteral("islandTheme"), 2); // → claro (245, 245, 247)
         COMPARA_COR(modelo.look()->background(), QColor(22, 22, 24));
-        modelo.look()->advance(0.225); // metade do caminho a partir dali
+        modelo.look()->advance(0.09); // metade do caminho a partir dali
         COMPARA_COR(modelo.look()->background(), QColor(133, 133, 136));
-        modelo.look()->advance(0.225);
+        modelo.look()->advance(0.09);
         COMPARA_COR(modelo.look()->background(), rgb(0.96, 0.96, 0.97));
     }
 
@@ -325,7 +429,7 @@ private slots:
         QCOMPARE(a->iconSize(), 15.75);  // 15 × 1,5 × 0,7
         QCOMPARE(a->textSize(), 23.4);   // 13 × 1,5 × 1,2
         // A opacidade é só do fundo; textos e ícones ficam como estão.
-        QVERIFY(qAbs(a->background().alpha() - 128) <= 1);
+        QVERIFY(a->background().alpha() >= 127 && a->background().alpha() < 160); // Gurim OS: 50% ou o mínimo para ler
         QCOMPARE(a->solidBackground().alpha(), 255);
         QCOMPARE(a->text().alpha(), 255);
         QVERIFY(qAbs(a->edge().alpha() - 13) <= 1); // 10% × 50%
@@ -336,7 +440,7 @@ private slots:
         QTest::addColumn<QByteArray>("arquivo");
         QTest::addColumn<QByteArray>("medida");
         QTest::addColumn<double>("esperado");
-        QTest::newRow("opacidade abaixo de 30") << QByteArray("islandOpacity=5") << QByteArray("opacidade") << 0.3;
+        QTest::newRow("opacidade abaixo de 30") << QByteArray("islandOpacity=5") << QByteArray("opacidade") << 0.54; // Gurim OS: o mínimo para o texto se ler
         QTest::newRow("opacidade acima de 100") << QByteArray("islandOpacity=300") << QByteArray("opacidade") << 1.0;
         QTest::newRow("tamanho abaixo de 70") << QByteArray("islandSize=10") << QByteArray("scale") << 0.7;
         QTest::newRow("tamanho acima de 150") << QByteArray("islandSize=500") << QByteArray("scale") << 1.5;

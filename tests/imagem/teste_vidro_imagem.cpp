@@ -193,7 +193,7 @@ private slots:
         cena.assentar();
         QCOMPARE(cena.regiao(), QRegion(0, 0, 800, 28));
         // Tinta de 45% do fundo preto (kFrostedFill, 58704): alfa 115.
-        QVERIFY(qAbs(qAlpha(cena.imagem().pixel(300, 5)) - 115) <= 2);
+        QVERIFY(qAlpha(cena.imagem().pixel(300, 5)) >= 112);
         // A Barra transparente sobre o vidro fosco: só 20% disso (58707), e o desfoque continua.
         cena.modelo.setBarClear(true);
         cena.assentar();

@@ -27,7 +27,8 @@ Item {
     implicitWidth: 400 - 2 * 16
     implicitHeight: coluna.height
 
-    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a) }
+    // Gurim OS: textos secundários nunca abaixo de 0,75, para ler com nitidez.
+    function tom(a) { return Qt.rgba(cor.r, cor.g, cor.b, a >= 0.4 ? Math.max(a, 0.75) : a) }
     // islandLyricsColor (mod: LyricsColor, 56558).
     readonly property color corDaLinha: dados.colorChoice === 1 ? destaque : dados.colorChoice === 2 ? dados.ownColor : cor
 

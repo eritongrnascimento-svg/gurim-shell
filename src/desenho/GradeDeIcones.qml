@@ -34,9 +34,9 @@ Flow {
             width: grade.larguraDaCelula
             height: 72
             radius: Gurim.raio(6, width, height)
-            color: Qt.rgba(1, 1, 1, sobre.hovered ? 0.1 : 0.05)
+            color: Gurim.veu(sobre.hovered ? 0.1 : 0.05)
             border.width: activeFocus ? 1.5 : 0
-            border.color: "#0A85FF"
+            border.color: Gurim.destaque()
 
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
@@ -65,7 +65,7 @@ Flow {
                 horizontalAlignment: Text.AlignHCenter
                 text: celula.nome
                 font.pixelSize: 11
-                color: Qt.rgba(1, 1, 1, 0.6)
+                color: Gurim.veu(0.75)
             }
 
             Item {
@@ -85,8 +85,8 @@ Flow {
                     anchors.centerIn: parent
                     nome: "brush-size"
                     tamanho: 11
-                    cor: pincel.activeFocus ? "#0A85FF" : "white"
-                    opacity: sobre.hovered || pincel.activeFocus || celula.estado.color !== "" ? 0.9 : 0.35
+                    cor: pincel.activeFocus ? Gurim.legivel(Gurim.destaque()) : Gurim.tinta()
+                    opacity: sobre.hovered || pincel.activeFocus || celula.estado.color !== "" ? 0.9 : 0.7
                 }
                 MouseArea {
                     anchors.fill: parent
@@ -113,7 +113,7 @@ Flow {
                     anchors.centerIn: parent
                     nome: "close"
                     tamanho: 11
-                    cor: volta.activeFocus ? "#0A85FF" : "white"
+                    cor: volta.activeFocus ? Gurim.legivel(Gurim.destaque()) : Gurim.tinta()
                 }
                 MouseArea {
                     anchors.fill: parent

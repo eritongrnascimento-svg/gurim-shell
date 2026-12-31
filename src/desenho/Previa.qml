@@ -8,6 +8,7 @@
 // 64 ("+ Linha"); entalhes 12 entre si, um só com 85% da largura.
 import QtQuick
 import "controles.js" as Controles
+import "gurim.js" as Gurim
 
 Item {
     id: previa
@@ -182,7 +183,7 @@ Item {
         width: previa.faixa.width
         height: previa.faixa.height
         radius: height / 2
-        color: Qt.rgba(1, 1, 1, 0.07)
+        color: Gurim.veu(0.07)
     }
     Rectangle {
         visible: previa.comEntalhes
@@ -190,7 +191,7 @@ Item {
         y: previa.faixa.y
         width: previa.faixa.width
         height: 2
-        color: Qt.rgba(1, 1, 1, 0.04)
+        color: Gurim.veu(0.04)
     }
     Repeater {
         model: previa.disposicao.partes
@@ -202,7 +203,7 @@ Item {
                            previa.faixa.height)
             raio: previa.raioDoEntalhe
             ombro: previa.curva
-            color: Qt.rgba(1, 1, 1, 0.09)
+            color: Gurim.veu(0.09)
         }
     }
 
@@ -237,9 +238,9 @@ Item {
                 width: parent.width + 2 * cresce
                 height: parent.height + 2 * cresce
                 radius: height / 2
-                color: ficha.erguida ? Qt.rgba(1, 1, 1, 0.22) : toque.containsMouse ? Qt.rgba(1, 1, 1, 0.12) : "transparent"
+                color: ficha.erguida ? Gurim.veu(0.22) : toque.containsMouse ? Gurim.veu(0.12) : "transparent"
                 border.width: ficha.modelData === "+" ? 1 : 0
-                border.color: Qt.rgba(1, 1, 1, 0.2)
+                border.color: Gurim.veu(0.2)
             }
             Rectangle {
                 visible: ficha.modelData.startsWith("line:")
@@ -247,13 +248,13 @@ Item {
                 y: Math.round(parent.height * 0.25)
                 width: 1
                 height: parent.height - 2 * y
-                color: Qt.rgba(1, 1, 1, 0.95)
+                color: Gurim.veu(0.95)
             }
             Texto {
                 visible: ficha.modelData === "clock" || ficha.modelData === "+"
                 anchors.centerIn: parent
                 text: ficha.modelData === "clock" ? "12:00" : qsTr("+ Linha")
-                color: Qt.rgba(1, 1, 1, 0.95)
+                color: Gurim.veu(0.95)
             }
             Icone {
                 visible: ["controlCenter", "volume", "battery", "brightness", "media", "bell", "apps", "tray", "profiles",
@@ -266,7 +267,7 @@ Item {
                         microphone: "microphone", theme: "light-and-dark",
                         countdown: "timer", focusedApp: "focused-app", tiling: "komorebi-layout", weather: "weather", updates: "updates", timer: "timer",
                         notes: "notes", tasks: "tasks", shortcuts: "keyboard", folders: "folders", shelf: "shelf", wallpaper: "wallpaper", drives: "drives", launcher: "grid-view", commands: "commands", aiUsage: "ai-usage", desktops: "desktops", worldClocks: "world-clocks", inputMethod: "keyboard-language", privacy: "privacy", usage: "task-manager", netSpeed: "network-speed", recycleBin: "recycle-bin", power: "power", lyrics: "lyrics"})[ficha.modelData] ?? "music"
-                cor: Qt.rgba(1, 1, 1, 0.95)
+                cor: Gurim.veu(0.95)
                 tamanho: 16
             }
 
@@ -317,7 +318,7 @@ Item {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: previa.dica
-        color: Qt.rgba(1, 1, 1, 0.6)
+        color: Gurim.veu(0.75)
         font.pixelSize: 12
     }
 }

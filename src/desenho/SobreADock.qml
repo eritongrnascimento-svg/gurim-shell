@@ -259,10 +259,8 @@ Item {
         target: sobre
         property: "progressoGrade"
         to: 1
-        // Gurim OS: mais longa e com a chegada mais macia (OutQuint): o grosso do movimento no começo,
-        // sem tranco no fim.
-        duration: 320
-        easing.type: Easing.OutQuint
+        duration: 404
+        easing.type: Easing.Linear
     }
     NumberAnimation {
         id: gradeSaindo
@@ -270,7 +268,7 @@ Item {
         property: "progressoGrade"
         to: 0
         duration: 190
-        easing.type: Easing.InQuad
+        easing.type: Easing.Linear
         onFinished: sobre.menuDe = ""
     }
     NumberAnimation {
@@ -321,14 +319,19 @@ Item {
         }
     }
 
-    // --- A grade de apps: cresce desde a Dock como o Launchpad, com saída reversa ---
+    // O zoom do Umbriel parte do centro, com metade do tamanho final.
     Item {
         id: conteudoDaGrade
         anchors.fill: parent
         visible: sobre.grade
-        transformOrigin: Item.Bottom
-        scale: 0.58 + 0.42 * sobre.progressoGrade
-        opacity: sobre.progressoGrade
+        objectName: "zoomDaGrade"
+        transformOrigin: Item.Center
+        // Mola crítica do Umbriel (massa 1, amortecimento 1, rigidez 900).
+        // Em 404 ms a energia restante cai abaixo do limite de 0,0001.
+        readonly property real tempo: 12.12 * sobre.progressoGrade
+        readonly property real zoom: sobre.progressoGrade >= 1 ? 1 : 1 - (1 + tempo) * Math.exp(-tempo)
+        scale: 0.5 + 0.5 * zoom
+        opacity: zoom
         // A grade é estática enquanto anima; uma textura evita rerenderizar toda a árvore a cada quadro.
         // Gurim OS: só enquanto anima; parada, a textura de tela cheia só gastava memória de vídeo.
         layer.enabled: gradeEntrando.running || gradeSaindo.running
@@ -362,7 +365,7 @@ Item {
             verticalAlignment: Text.AlignVCenter
             visible: busca.text.length === 0
             color: sobre.tinta
-            opacity: 0.5
+            opacity: 0.75
             font: busca.font
             text: qsTr("Buscar no GurimPad: apps, arquivos e configurações")
         }
@@ -448,17 +451,9 @@ Item {
         cellHeight: 128
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        // Gurim OS: a grade acompanha a abertura (antes só o fundo crescia e os ícones surgiam de uma
-        // vez), as linhas de baixo um pouco depois das de cima; a rolagem já tem as próximas linhas
-        // prontas; a lista nova da busca entra num esmaecer curto.
-        opacity: Math.min(1, sobre.progressoGrade * 1.25)
         cacheBuffer: cellHeight * 2
         flickDeceleration: 2600
         maximumFlickVelocity: 5200
-        populate: Transition {
-            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 150; easing.type: Easing.OutCubic }
-            NumberAnimation { property: "scale"; from: 0.94; to: 1; duration: 190; easing.type: Easing.OutCubic }
-        }
         model: sobre.apps
         // O toque num lugar vazio da grade fecha (arrastar rola a lista).
         TapHandler {
@@ -474,12 +469,6 @@ Item {
             objectName: "appDaGrade:" + modelData.id
             width: quadro.cellWidth
             height: quadro.cellHeight
-            // A entrada em cascata: cada linha visível começa 4% depois da anterior (no máximo 6 linhas).
-            readonly property real entrada: {
-                const linha = Math.min(6, Math.max(0, Math.floor((y - quadro.contentY) / quadro.cellHeight)))
-                return Math.max(0, Math.min(1, (sobre.progressoGrade - linha * 0.04) / (1 - 6 * 0.04)))
-            }
-            transform: Translate { y: (1 - celula.entrada) * 18 }
             Accessible.role: Accessible.Button
             Accessible.name: modelData.name
             Accessible.onPressAction: sobre.abreResultado(modelData)
@@ -672,7 +661,7 @@ Item {
             Text {
                 width: parent.width
                 color: sobre.tinta
-                opacity: 0.68
+                opacity: 0.75
                 font.family: inter.font.family
                 font.pixelSize: 11
                 elide: Text.ElideRight
@@ -842,7 +831,7 @@ Item {
                 verticalAlignment: Text.AlignVCenter
                 text: qsTr("PESQUISAR")
                 color: sobre.tinta
-                opacity: 0.55
+                opacity: 0.75
                 font.family: Gurim.fonteDoRotulo(inter.font.family)
                 font.pixelSize: 10
                 font.letterSpacing: 1.5
@@ -859,7 +848,7 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                     visible: buscaDaBarra.text.length === 0
                     color: sobre.tinta
-                    opacity: 0.5
+                    opacity: 0.75
                     font: buscaDaBarra.font
                     text: qsTr("Apps, arquivos, configurações ou a web")
                 }
@@ -947,7 +936,7 @@ Item {
                             elide: Text.ElideMiddle
                             text: achado.modelData.subtitle ?? (achado.modelData.source === "app" ? qsTr("Aplicativo") : "")
                             color: sobre.tinta
-                            opacity: 0.55
+                            opacity: 0.75
                             font.family: inter.font.family
                             font.pixelSize: 11
                         }
@@ -1062,7 +1051,7 @@ Item {
                 radius: Gurim.raio(7, width, height)
                 color: Qt.alpha(perigo ? "#e5484d" : sobre.tinta, toque.containsMouse && ativa ? (perigo ? 0.22 : 0.10) : 0)
                 Behavior on color { ColorAnimation { duration: 110 } }
-                opacity: ativa ? 1 : 0.45
+                opacity: ativa ? 1 : 0.7
                 Accessible.role: Accessible.Button
                 Accessible.name: texto
                 Accessible.onPressAction: if (ativa) escolhida()
@@ -1152,7 +1141,7 @@ Item {
                 wrapMode: Text.WordWrap
                 text: painelDeEnergia.energia ? painelDeEnergia.energia.question + " " + qsTr("Clique de novo para confirmar.") : ""
                 color: sobre.tinta
-                opacity: 0.7
+                opacity: 0.75
                 font.family: inter.font.family
                 font.pixelSize: 11
             }
@@ -1206,7 +1195,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: qsTr("CENTRAL DE CONTROLE")
                     color: sobre.tinta
-                    opacity: 0.6
+                    opacity: 0.75
                     font.family: Gurim.fonteDoRotulo(inter.font.family)
                     font.pixelSize: 10
                     font.letterSpacing: 1.5
@@ -1264,7 +1253,7 @@ Item {
                         border.width: 1
                         border.color: modelData.ligado ? Qt.alpha(sobre.aparencia.accentColor, 0.75)
                                                        : Qt.alpha(sobre.tinta, 0.16)
-                        opacity: modelData.pode ? 1 : 0.5
+                        opacity: modelData.pode ? 1 : 0.7
                         Accessible.role: Accessible.Button
                         Accessible.name: modelData.titulo + ": " + modelData.valor
                         Column {
@@ -1275,7 +1264,7 @@ Item {
                             Text {
                                 text: cartao.modelData.titulo
                                 color: sobre.tinta
-                                opacity: 0.65
+                                opacity: 0.75
                                 font.family: inter.font.family
                                 font.pixelSize: 11
                             }
@@ -1354,7 +1343,7 @@ Item {
                         y: 9
                         text: Math.round(deslize.modelData.parte * 100) + "%"
                         color: sobre.tinta
-                        opacity: 0.6
+                        opacity: 0.75
                         font.family: Gurim.fonteDoRotulo(inter.font.family)
                         font.pixelSize: 10
                     }
@@ -1517,7 +1506,7 @@ Item {
                 verticalAlignment: Text.AlignVCenter
                 text: qsTr("ITENS DA BARRA")
                 color: sobre.tinta
-                opacity: 0.6
+                opacity: 0.75
                 font.family: Gurim.fonteDoRotulo(inter.font.family)
                 font.pixelSize: 10
                 font.letterSpacing: 1.5
@@ -1648,7 +1637,7 @@ Item {
                         width: parent.width - 20
                         anchors.verticalCenter: parent.verticalCenter
                         color: sobre.tinta
-                        opacity: linha.modelData.enabled ? 1 : 0.4
+                        opacity: linha.modelData.enabled ? 1 : 0.7
                         font.family: inter.font.family
                         font.pixelSize: 13
                         elide: Text.ElideRight

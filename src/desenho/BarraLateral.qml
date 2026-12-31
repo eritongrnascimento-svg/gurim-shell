@@ -42,7 +42,7 @@ Item {
                     width: coluna.width
                     height: 34
                     radius: Gurim.raio(6, width, height)
-                    color: selecionada ? "#212121" : "transparent"
+                    color: selecionada ? Gurim.veu(0.14) : "transparent"
 
                     activeFocusOnTab: true
                     Accessible.role: Accessible.PageTab
@@ -57,7 +57,7 @@ Item {
                         height: 16
                         radius: 1.5
                         anchors.verticalCenter: parent.verticalCenter
-                        color: "#0A85FF"
+                        color: Gurim.destaque()
                     }
 
                     Icone {
@@ -66,7 +66,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         tamanho: 16
                         nome: aba.modelData.glyph || ""
-                        cor: aba.activeFocus ? "#0A85FF" : "white"
+                        cor: aba.activeFocus ? Gurim.legivel(Gurim.destaque()) : Gurim.tinta()
                     }
 
                     Texto {
