@@ -623,17 +623,14 @@ Item {
             readonly property color cor: dock.aparencia.accentColor
             color: toqueDoG.pressed ? Qt.darker(cor, 1.15) : toqueDoG.containsMouse ? Qt.lighter(cor, 1.08) : cor
             Accessible.role: Accessible.Button
-            // Gurim OS: o G abre o menu de energia (com o atalho para todos os apps); o clique direito, a grade.
+            // Gurim OS: o botão de energia abre o menu de energia (com o atalho para todos os apps); o clique direito, a grade.
             Accessible.name: qsTr("Energia e apps")
-            Text {
+            Icone {
                 anchors.centerIn: parent
-                text: "G"
-                font.family: interDaBarra.font.family
-                font.weight: Font.Bold
-                font.pixelSize: Math.round(dock.tamanho * 0.5)
-                // Escuro sobre um destaque claro (o verde-limão do Gurim), claro sobre um escuro.
+                nome: "power"
+                tamanho: Math.round(dock.tamanho * 0.55)
                 readonly property color fundo: botaoG.cor
-                color: 0.299 * fundo.r + 0.587 * fundo.g + 0.114 * fundo.b > 0.6 ? "#14170f" : "white"
+                cor: 0.299 * fundo.r + 0.587 * fundo.g + 0.114 * fundo.b > 0.6 ? "#14170f" : "white"
             }
             MouseArea {
                 id: toqueDoG

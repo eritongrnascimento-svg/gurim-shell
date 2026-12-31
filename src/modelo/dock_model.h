@@ -84,7 +84,7 @@ public:
     static inline const QStringList kBarItems = {
         QStringLiteral("midia"), QStringLiteral("clima"), QStringLiteral("cpu"), QStringLiteral("ram"),
         QStringLiteral("vram"), QStringLiteral("velocidade"), QStringLiteral("rede"), QStringLiteral("som"),
-        QStringLiteral("bateria"), QStringLiteral("relogio")};
+        QStringLiteral("bateria"), QStringLiteral("relogio"), QStringLiteral("bandeja")};
     QStringList barItems() const { return m_barItems; }
     // O valor guardado em `dockBarItems`: chaves separadas por vírgula; as desconhecidas ficam de fora.
     void setBarItemsText(const QString &text);

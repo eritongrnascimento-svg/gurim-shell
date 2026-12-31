@@ -846,7 +846,8 @@ private:
             over->setProperty("ancora", (screen.width() - m_view.width()) / 2.0 + root->property("centroDoMenu").toDouble());
             over->setProperty("chao", screen.height() - inset - (m_view.height() - area.y()) - 8);
             LayerShellQt::Window::get(m_over.get())
-                ->setLayer(m_hiding.aboveFullscreen() ? LayerShellQt::Window::LayerOverlay : LayerShellQt::Window::LayerTop);
+                ->setLayer(asked == QLatin1String("launcher") || m_hiding.aboveFullscreen()
+                               ? LayerShellQt::Window::LayerOverlay : LayerShellQt::Window::LayerTop);
             over->setProperty("janelas", root->property("janelasDoMenu"));
             over->setProperty("menuDe", asked);
         }
@@ -1008,6 +1009,12 @@ static int run(int argc, char **argv)
     // Os apps do lançador: os .desktop das pastas XDG, lidos fora da thread da ilha.
     DesktopApps desktopApps(DesktopApps::systemOptions());
     desktopApps.watch();
+    // A mesma lista de aplicativos visíveis usada pelo lançador. Nenhum
+    // comando, caminho, ícone ou URL da notificação serve como executável.
+    QList<LauncherApp> notificationApps;
+    QObject::connect(&desktopApps, &DesktopApps::listed, &desktopApps,
+                     [&notificationApps](const QList<LauncherApp> &apps) { notificationApps = apps; });
+    desktopApps.readAsync();
     // O uso de IA: os arquivos locais do Claude Code e do Codex, lidos só com a opção ligada.
     AiUsageFiles aiUsageFiles(AiUsageFiles::systemOptions());
     // As atualizações: o que o PackageKit já sabe (nada é baixado nem instalado), uma fonte para todas as ilhas.
@@ -1096,6 +1103,40 @@ static int run(int argc, char **argv)
         bindMediaSource(media, model);
         bindTraySource(tray, model);
         bindNotificationSource(notifications, model, &ownNotifications);
+        QObject::connect(model.notifications(), &NotificationsModel::senderRequested, &model,
+                         [&windows, &processes, &notificationApps](const QString &desktopEntry, const QString &appName) {
+            QString id = desktopEntry.trimmed();
+            if (id.endsWith(QLatin1String(".desktop"), Qt::CaseInsensitive))
+                id.chop(8);
+            if ((!desktopEntry.isEmpty() && id.isEmpty()) || id.contains(QLatin1Char('/')))
+                return;
+            const QString name = appName.trimmed();
+            const LauncherApp *match = nullptr;
+            for (const LauncherApp &candidate : std::as_const(notificationApps)) {
+                const QString key = candidate.id.chopped(8);
+                const bool byName = !name.isEmpty() && (candidate.name.compare(name, Qt::CaseInsensitive) == 0
+                                                        || key.compare(name, Qt::CaseInsensitive) == 0);
+                if (id.isEmpty() ? !byName : key.compare(id, Qt::CaseInsensitive) != 0)
+                    continue;
+                if (match)
+                    return; // Não escolher entre dois aplicativos com o mesmo nome.
+                match = &candidate;
+            }
+            if (!match)
+                return;
+            const QString key = match->id.chopped(8);
+            for (const AppWindow &window : windows.appWindows()) {
+                const auto same = [&](const QString &value) {
+                    return !value.isEmpty() && (value.compare(key, Qt::CaseInsensitive) == 0
+                                                || value.compare(match->wmClass, Qt::CaseInsensitive) == 0);
+                };
+                if (!window.id.isEmpty() && (same(window.appId) || same(window.windowClass))) {
+                    windows.activate(window.id);
+                    return;
+                }
+            }
+            DesktopApps::start(*match, processes);
+        });
         bindWeather(options, weather, model, language, imperial);
         bindLyrics(options, lyrics, model);
         // A ilha principal ouve e anota os apps ouvidos; as outras recebem os mesmos picos. A
@@ -1608,7 +1649,16 @@ static int run(int argc, char **argv)
         proc->start(QStringLiteral("kdialog"), args);
     });
     // A lixeira da dock usa a contagem e a pergunta do "Esvaziar" da lixeira da ilha principal.
-    bindDockTrash(options, dock, *model.recycleBin(), [&processes] { processes.openUrl(QUrl(QStringLiteral("trash:/"))); },
+    bindDockTrash(options, dock, *model.recycleBin(), [&processes] {
+                      // O Files aceita URIs do GVfs, mas não se registra como
+                      // tratador de trash: no KIO. Abra-o em seu próprio escopo.
+                      if (qEnvironmentVariable("XDG_CURRENT_DESKTOP").split(QLatin1Char(':')).contains(QStringLiteral("Gurim"))) {
+                          const QString files = QStringLiteral("/usr/bin/gurim-files");
+                          if (QFileInfo(files).isExecutable() && processes.run(files, {QStringLiteral("trash:///")}))
+                              return;
+                      }
+                      processes.openUrl(QUrl(QStringLiteral("trash:/")));
+                  },
                   [](const QList<QUrl> &files) {
                       // Pelo KIO, como o Dolphin: vai para a lixeira certa de cada volume e dá para restaurar.
                       KJob *job = KIO::trash(files, KIO::HideProgressInfo);

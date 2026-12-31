@@ -259,10 +259,8 @@ Item {
         target: sobre
         property: "progressoGrade"
         to: 1
-        // Gurim OS: mais longa e com a chegada mais macia (OutQuint): o grosso do movimento no começo,
-        // sem tranco no fim.
-        duration: 320
-        easing.type: Easing.OutQuint
+        duration: 404
+        easing.type: Easing.Linear
     }
     NumberAnimation {
         id: gradeSaindo
@@ -270,7 +268,7 @@ Item {
         property: "progressoGrade"
         to: 0
         duration: 190
-        easing.type: Easing.InQuad
+        easing.type: Easing.Linear
         onFinished: sobre.menuDe = ""
     }
     NumberAnimation {
@@ -321,14 +319,19 @@ Item {
         }
     }
 
-    // --- A grade de apps: cresce desde a Dock como o Launchpad, com saída reversa ---
+    // O zoom do Umbriel parte do centro, com metade do tamanho final.
     Item {
         id: conteudoDaGrade
         anchors.fill: parent
         visible: sobre.grade
-        transformOrigin: Item.Bottom
-        scale: 0.58 + 0.42 * sobre.progressoGrade
-        opacity: sobre.progressoGrade
+        objectName: "zoomDaGrade"
+        transformOrigin: Item.Center
+        // Mola crítica do Umbriel (massa 1, amortecimento 1, rigidez 900).
+        // Em 404 ms a energia restante cai abaixo do limite de 0,0001.
+        readonly property real tempo: 12.12 * sobre.progressoGrade
+        readonly property real zoom: sobre.progressoGrade >= 1 ? 1 : 1 - (1 + tempo) * Math.exp(-tempo)
+        scale: 0.5 + 0.5 * zoom
+        opacity: zoom
         // A grade é estática enquanto anima; uma textura evita rerenderizar toda a árvore a cada quadro.
         // Gurim OS: só enquanto anima; parada, a textura de tela cheia só gastava memória de vídeo.
         layer.enabled: gradeEntrando.running || gradeSaindo.running
@@ -448,17 +451,9 @@ Item {
         cellHeight: 128
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        // Gurim OS: a grade acompanha a abertura (antes só o fundo crescia e os ícones surgiam de uma
-        // vez), as linhas de baixo um pouco depois das de cima; a rolagem já tem as próximas linhas
-        // prontas; a lista nova da busca entra num esmaecer curto.
-        opacity: Math.min(1, sobre.progressoGrade * 1.25)
         cacheBuffer: cellHeight * 2
         flickDeceleration: 2600
         maximumFlickVelocity: 5200
-        populate: Transition {
-            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 150; easing.type: Easing.OutCubic }
-            NumberAnimation { property: "scale"; from: 0.94; to: 1; duration: 190; easing.type: Easing.OutCubic }
-        }
         model: sobre.apps
         // O toque num lugar vazio da grade fecha (arrastar rola a lista).
         TapHandler {
@@ -474,12 +469,6 @@ Item {
             objectName: "appDaGrade:" + modelData.id
             width: quadro.cellWidth
             height: quadro.cellHeight
-            // A entrada em cascata: cada linha visível começa 4% depois da anterior (no máximo 6 linhas).
-            readonly property real entrada: {
-                const linha = Math.min(6, Math.max(0, Math.floor((y - quadro.contentY) / quadro.cellHeight)))
-                return Math.max(0, Math.min(1, (sobre.progressoGrade - linha * 0.04) / (1 - 6 * 0.04)))
-            }
-            transform: Translate { y: (1 - celula.entrada) * 18 }
             Accessible.role: Accessible.Button
             Accessible.name: modelData.name
             Accessible.onPressAction: sobre.abreResultado(modelData)
