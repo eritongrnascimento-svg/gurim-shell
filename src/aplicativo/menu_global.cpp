@@ -15,7 +15,10 @@
 #include <QProcess>
 #include <QStandardPaths>
 
+#include <algorithm>
 #include <cstdlib>
+#include <iterator>
+#include <tuple>
 #include <xcb/xcb.h>
 
 namespace {
@@ -23,6 +26,10 @@ const QString kRegistrar = QStringLiteral("com.canonical.AppMenu.Registrar");
 const QString kRegistrarPath = QStringLiteral("/com/canonical/AppMenu/Registrar");
 const QString kMenu = QStringLiteral("com.canonical.dbusmenu");
 constexpr int kMaxDepth = 12;
+// Abaixo disso os ids são do servidor X (a raiz, por exemplo); os apps Wayland registram 1, 2, 3...
+constexpr uint kFirstClientId = 0x200000;
+// O XWayland pode saber da janela ativa um pouco depois do compositor: novas consultas, em ms.
+constexpr int kX11Retries[] = {80, 250, 600};
 
 // O rótulo sem o '_' que marca a tecla ("__" é um '_' de verdade).
 QString withoutMnemonic(const QString &label)
@@ -120,8 +127,6 @@ QString nameOfApp(const QString &appId, const QString &title)
 // chamada (são raras): uma conexão aberta impediria o KWin de encerrar o XWayland ocioso.
 void writeX11Menu(uint windowId, const QString &service, const QString &path)
 {
-    // Abaixo disso os ids são do servidor X (a raiz, por exemplo); os apps Wayland registram 1, 2, 3...
-    constexpr uint kFirstClientId = 0x200000;
     if (windowId < kFirstClientId || qEnvironmentVariableIsEmpty("DISPLAY"))
         return;
     xcb_connection_t *x = xcb_connect(nullptr, nullptr);
@@ -145,19 +150,95 @@ void writeX11Menu(uint windowId, const QString &service, const QString &path)
     }
     xcb_disconnect(x);
 }
+
+// Um valor de 32 bits de uma propriedade da janela; 0 se não existe.
+uint readX11Number(xcb_connection_t *x, xcb_window_t window, const QByteArray &name, xcb_atom_t type)
+{
+    uint value = 0;
+    xcb_intern_atom_reply_t *atom = xcb_intern_atom_reply(x, xcb_intern_atom(x, true, name.size(), name.constData()), nullptr);
+    if (atom && atom->atom != XCB_ATOM_NONE) {
+        xcb_get_property_reply_t *reply =
+            xcb_get_property_reply(x, xcb_get_property(x, false, window, atom->atom, type, 0, 1), nullptr);
+        if (reply && reply->format == 32 && xcb_get_property_value_length(reply) == 4)
+            value = *static_cast<const uint32_t *>(xcb_get_property_value(reply));
+        std::free(reply);
+    }
+    std::free(atom);
+    return value;
+}
+
+// A janela X11 ativa e o processo dela (0 sem _NET_WM_PID). A conexão dura só a consulta, como acima.
+std::pair<uint, uint> readActiveX11Window()
+{
+    std::pair<uint, uint> found{0, 0};
+    if (qEnvironmentVariableIsEmpty("DISPLAY"))
+        return found;
+    int number = 0;
+    xcb_connection_t *x = xcb_connect(nullptr, &number);
+    if (!xcb_connection_has_error(x)) {
+        xcb_screen_iterator_t screen = xcb_setup_roots_iterator(xcb_get_setup(x));
+        for (; screen.rem && number > 0; --number)
+            xcb_screen_next(&screen);
+        if (screen.rem)
+            found.first = readX11Number(x, screen.data->root, "_NET_ACTIVE_WINDOW", XCB_ATOM_WINDOW);
+        if (found.first >= kFirstClientId)
+            found.second = readX11Number(x, found.first, "_NET_WM_PID", XCB_ATOM_CARDINAL);
+    }
+    xcb_disconnect(x);
+    return found;
+}
 } // namespace
+
+AppMenuRegistrar::AppMenuRegistrar(QObject *parent)
+    : QObject(parent)
+{
+    // O app que fecha ou cai sem se despedir sai do registro com as janelas dele.
+    m_owners.setWatchMode(QDBusServiceWatcher::WatchForUnregistration);
+    m_owners.setConnection(QDBusConnection::sessionBus());
+    connect(&m_owners, &QDBusServiceWatcher::serviceUnregistered, this, [this](const QString &service) {
+        m_owners.removeWatchedService(service);
+        m_windows.removeIf([&service](const auto &entry) { return entry.value().first == service; });
+    });
+}
+
+void AppMenuRegistrar::changed()
+{
+    if (m_onChange)
+        m_onChange();
+}
+
+bool AppMenuRegistrar::hasX11Windows() const
+{
+    return std::any_of(m_windows.keyBegin(), m_windows.keyEnd(), [](uint id) { return id >= kFirstClientId; });
+}
+
+uint AppMenuRegistrar::activeX11Window(uint pid) const
+{
+    if (!hasX11Windows())
+        return 0; // sem app X11 com menu, o XWayland ocioso nem é chamado
+    const auto [window, owner] = readActiveX11Window();
+    // O processo confere que é a mesma janela: logo após a troca de foco, a resposta pode ser a anterior.
+    return window >= kFirstClientId && owner == pid && m_windows.contains(window) ? window : 0;
+}
 
 void AppMenuRegistrar::RegisterWindow(uint windowId, const QDBusObjectPath &menuObjectPath)
 {
     const QString service = calledFromDBus() ? message().service() : QString();
     m_windows.insert(windowId, {service, menuObjectPath.path()});
+    if (!service.isEmpty() && !m_owners.watchedServices().contains(service))
+        m_owners.addWatchedService(service);
     writeX11Menu(windowId, service, menuObjectPath.path());
+    if (windowId >= kFirstClientId)
+        changed();
 }
 
 void AppMenuRegistrar::UnregisterWindow(uint windowId)
 {
-    if (m_windows.remove(windowId))
+    if (m_windows.remove(windowId)) {
         writeX11Menu(windowId, {}, {});
+        if (windowId >= kFirstClientId)
+            changed();
+    }
 }
 
 QString AppMenuRegistrar::GetMenuForWindow(uint windowId, QDBusObjectPath &menuObjectPath)
@@ -178,6 +259,12 @@ GlobalMenu::GlobalMenu(QObject *parent)
     m_fetchTimer.setSingleShot(true);
     m_fetchTimer.setInterval(30); // as mudanças do menu chegam em rajadas: uma leitura só
     connect(&m_fetchTimer, &QTimer::timeout, this, &GlobalMenu::fetch);
+    m_x11Timer.setSingleShot(true);
+    connect(&m_x11Timer, &QTimer::timeout, this, &GlobalMenu::readWindow);
+    m_registrar.m_onChange = [this] {
+        if (m_enabled)
+            readAgain();
+    };
 }
 
 GlobalMenu::~GlobalMenu()
@@ -250,9 +337,10 @@ void GlobalMenu::follow(KWayland::Client::PlasmaWindow *window)
         disconnect(c);
     m_windowConnections.clear();
     m_window = window;
+    m_x11Window = 0;
     if (window) {
         using W = KWayland::Client::PlasmaWindow;
-        m_windowConnections << connect(window, &W::applicationMenuChanged, this, &GlobalMenu::readWindow)
+        m_windowConnections << connect(window, &W::applicationMenuChanged, this, &GlobalMenu::readAgain)
                             << connect(window, &W::appIdChanged, this, &GlobalMenu::readWindow)
                             << connect(window, &W::unmapped, this, [this] {
                                    m_window = nullptr;
@@ -261,6 +349,13 @@ void GlobalMenu::follow(KWayland::Client::PlasmaWindow *window)
                                        readWindow();
                                });
     }
+    readAgain();
+}
+
+void GlobalMenu::readAgain()
+{
+    m_x11Timer.stop();
+    m_x11Tries = 0;
     readWindow();
 }
 
@@ -268,8 +363,17 @@ void GlobalMenu::readWindow()
 {
     const QString name = m_window ? nameOfApp(m_window->appId(), m_window->title())
                                   : QCoreApplication::translate("GlobalMenu", "Área de trabalho");
-    const QString service = m_window ? m_window->applicationMenuServiceName() : QString();
-    const QString path = m_window ? m_window->applicationMenuObjectPath() : QString();
+    QString service = m_window ? m_window->applicationMenuServiceName() : QString();
+    QString path = m_window ? m_window->applicationMenuObjectPath() : QString();
+    if (m_window && service.isEmpty() && m_ownsName && m_registrar.hasX11Windows()) {
+        // O compositor não disse o menu desta janela: se ela é X11, o registro sabe.
+        // Achada uma vez, vale enquanto ela for a da vez: com o menu aberto o foco sai dela.
+        if (m_registrar.menuOf(m_x11Window).first.isEmpty())
+            m_x11Window = m_registrar.activeX11Window(m_window->pid());
+        std::tie(service, path) = m_registrar.menuOf(m_x11Window);
+        if (service.isEmpty() && m_x11Tries < int(std::size(kX11Retries)))
+            m_x11Timer.start(kX11Retries[m_x11Tries++]);
+    }
     const bool nameChanged = name != m_appName;
     m_appName = name;
     if (service != m_service || path != m_path) {

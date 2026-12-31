@@ -5,6 +5,8 @@
 // onde fica o menu de cada janela. Aqui a Ilha registra esse serviço enquanto o Painel está ligado e,
 // pelo PlasmaWindowManagement, segue a janela ativa e lê o menu dela (GetLayout, AboutToShow, Event).
 // Os apps X11 (XWayland) dão o endereço só ao registro: a Ilha o grava na janela, e o KWin o repassa.
+// O compositor do Gurim Desktop não o repassa: aí a Ilha pergunta ao X11 qual janela está ativa e usa o
+// endereço que ela mesma guardou.
 // Apps abertos antes de ligar (ou depois de desligar) só mudam ao serem abertos de novo: o Qt guarda a
 // resposta da primeira consulta.
 #pragma once
@@ -12,10 +14,13 @@
 #include <QDBusConnection>
 #include <QDBusContext>
 #include <QDBusObjectPath>
+#include <QDBusServiceWatcher>
 #include <QObject>
 #include <QPointer>
 #include <QTimer>
 #include <QVariantList>
+
+#include <functional>
 
 namespace KWayland::Client {
 class ConnectionThread;
@@ -30,13 +35,21 @@ class AppMenuRegistrar : public QObject, protected QDBusContext {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "com.canonical.AppMenu.Registrar")
 public:
-    using QObject::QObject;
+    explicit AppMenuRegistrar(QObject *parent = nullptr);
+    // A janela X11 ativa, se ela tem menu registrado e é do processo `pid`; 0 se não há.
+    uint activeX11Window(uint pid) const;
+    // O menu (serviço, caminho) registrado para a janela.
+    QPair<QString, QString> menuOf(uint windowId) const { return m_windows.value(windowId); }
+    bool hasX11Windows() const;
 public slots:
     void RegisterWindow(uint windowId, const QDBusObjectPath &menuObjectPath);
     void UnregisterWindow(uint windowId);
     QString GetMenuForWindow(uint windowId, QDBusObjectPath &menuObjectPath);
 private:
+    void changed(); // quem usa o registro lê de novo (fora do D-Bus: não é signal)
     QHash<uint, QPair<QString, QString>> m_windows;
+    QDBusServiceWatcher m_owners;
+    std::function<void()> m_onChange;
     friend class GlobalMenu;
 };
 
@@ -99,6 +112,7 @@ private:
     void setupWayland();
     void follow(KWayland::Client::PlasmaWindow *window);
     void readWindow();
+    void readAgain(); // a janela ativa é nova, ou o registro mudou
     void fetch();
     void clearMenu();
 
@@ -121,6 +135,9 @@ private:
     qreal m_barHeight = 32;
     QString m_screen;
     QTimer m_fetchTimer;
+    QTimer m_x11Timer;
+    int m_x11Tries = 0;
+    uint m_x11Window = 0; // a de m_window no X11, depois de achada
     quint64 m_fetchSerial = 0;
 };
 

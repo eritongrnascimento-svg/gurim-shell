@@ -123,6 +123,7 @@ Item {
     property int nivel: 0 // molas::Level (aba Animações da ilha)
     // O título do menu à mostra: fica enquanto o menu fecha (a fonte já não tem nenhum aberto).
     property string chave: ""
+    Component.onCompleted: chave = fonte.openKey // ela nasce no primeiro clique, já com um menu aberto
     Connections {
         target: raiz.fonte
         function onOpenKeyChanged() {
