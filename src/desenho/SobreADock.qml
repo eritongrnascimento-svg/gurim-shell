@@ -41,8 +41,11 @@ Item {
     // menu aberto; o resto abre outra coisa, e ele sai da frente.
     function executaDoMenu(de, qual) {
         const modelo = sobre.modelo
-        if (["pin", "unpin", "favorite", "outfolder", "fcopy"].indexOf(qual) < 0)
+        // O que abre janela fecha o menu de apps ou a grade: senão a janela nasce atrás dela.
+        if (["pin", "unpin", "favorite", "desktop", "outfolder", "fundo", "fcopy"].indexOf(qual) < 0) {
+            pastaAberta = null
             fecha()
+        }
         modelo.runMenu(de, qual)
     }
     // Gurim OS (barra do Gurim 11): a busca, que se apoia na ponta esquerda da barra, e a central de
@@ -1706,18 +1709,14 @@ Item {
                             // Fecha antes de pedir: o pedido pode refazer estas linhas, e esta some.
                             const modelo = sobre.modelo, de = sobre.menuGradeOpen ? sobre.contextoDaGrade : sobre.menuDe,
                                   qual = linha.modelData.id, grade = sobre.menuGradeOpen
-                            if (sobre.emMenu) {
+                            if (sobre.emMenu || grade) {
                                 const acima = sobre
                                 acima.contextoDaGrade = ""
                                 acima.executaDoMenu(de, qual)
                                 return
                             }
-                            if (!linha.modelData.stays) {
-                                if (grade)
-                                    sobre.contextoDaGrade = ""
-                                else
-                                    sobre.fecha()
-                            }
+                            if (!linha.modelData.stays)
+                                sobre.fecha()
                             modelo.runMenu(de, qual)
                         }
                     }

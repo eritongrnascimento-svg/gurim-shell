@@ -15,6 +15,7 @@
 #include "desenho/thumb_provider.h"
 #include "fontes/kwin_window_state.h"
 #include <KIO/CopyJob>
+#include <KIO/OpenFileManagerWindowJob>
 #include <KPropertiesDialog>
 #include <QDir>
 #include <QProcess>
@@ -1613,9 +1614,14 @@ static int run(int argc, char **argv)
     QObject::connect(&dock, &DockModel::barItemsChanged, model.usage(), cpuForBar);
     cpuForBar();
     dock.setActionStarter([&processes](const LauncherApp &app, const QString &action) { return DesktopApps::startAction(app, action, processes); });
+    // Propriedades sem prender o clique: modal, a janela rodaria dentro do tratador do QML, e o menu que
+    // fecha no meio dele derrubava a Ilha.
+    const auto abrirPropriedades = [&dock](const QString &caminho) {
+        QTimer::singleShot(0, &dock, [url = QUrl::fromLocalFile(caminho)] { KPropertiesDialog::showDialog(url, nullptr, false); });
+    };
     // Gurim OS: os itens a mais do menu de um app (dock e grade).
     QObject::connect(&dock, &DockModel::appCommandRequested, &dock,
-                     [&processes](const QString &command, const QString &desktopPath, const QString &file) {
+                     [&processes, abrirPropriedades](const QString &command, const QString &desktopPath, const QString &file) {
                          if (command == QLatin1String("desktop")) {
                              const QString dir = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
                              QDir().mkpath(dir);
@@ -1626,21 +1632,21 @@ static int run(int argc, char **argv)
                          } else if (command == QLatin1String("folder")) {
                              processes.openUrl(QUrl::fromLocalFile(QFileInfo(file).absolutePath()));
                          } else if (command == QLatin1String("shortcut")) {
-                             QProcess::startDetached(QStringLiteral("dolphin"), {QStringLiteral("--select"), desktopPath});
+                             KIO::highlightInFileManager({QUrl::fromLocalFile(desktopPath)});
                          } else if (command == QLatin1String("edit")) {
                              QProcess::startDetached(QStringLiteral("kmenuedit"), {QFileInfo(desktopPath).fileName()});
                          } else if (command == QLatin1String("properties")) {
-                             KPropertiesDialog::showDialog(QUrl::fromLocalFile(desktopPath));
+                             abrirPropriedades(desktopPath);
                          } else if (command == QLatin1String("uninstall")) {
                              QProcess::startDetached(QStringLiteral(ILHA_LIBEXEC "/ilha-desinstalar"), {desktopPath});
                          } else if (command == QLatin1String("fopen")) {
                              processes.openUrl(QUrl::fromLocalFile(desktopPath));
                          } else if (command == QLatin1String("ffolder")) {
-                             QProcess::startDetached(QStringLiteral("dolphin"), {QStringLiteral("--select"), desktopPath});
+                             KIO::highlightInFileManager({QUrl::fromLocalFile(desktopPath)});
                          } else if (command == QLatin1String("fcopy")) {
                              QGuiApplication::clipboard()->setText(desktopPath);
                          } else if (command == QLatin1String("fprops")) {
-                             KPropertiesDialog::showDialog(QUrl::fromLocalFile(desktopPath));
+                             abrirPropriedades(desktopPath);
                          }
                      });
     // "Mover para a pasta…" e "Renomear a pasta…": o nome vem de uma caixa do kdialog.

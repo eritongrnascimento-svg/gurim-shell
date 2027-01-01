@@ -1208,8 +1208,8 @@
         <translation>Open the program&apos;s folder</translation>
     </message>
     <message>
-        <source>Mostrar o atalho no Dolphin</source>
-        <translation>Show the shortcut in Dolphin</translation>
+        <source>Mostrar o atalho na pasta</source>
+        <translation>Show the shortcut in its folder</translation>
     </message>
     <message>
         <source>Editar o atalho</source>

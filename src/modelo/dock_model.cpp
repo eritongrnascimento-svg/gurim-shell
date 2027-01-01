@@ -255,7 +255,7 @@ QVariantList DockModel::menu(const QString &id) const
             list << entry("desktop", tr("Adicionar à área de trabalho"));
             if (!item->app.file.isEmpty())
                 list << entry("folder", tr("Abrir a pasta do programa"));
-            list << entry("shortcut", tr("Mostrar o atalho no Dolphin"));
+            list << entry("shortcut", tr("Mostrar o atalho na pasta"));
             // Só com o editor de menus do KDE instalado (o Gurim OS não o traz).
             if (!QStandardPaths::findExecutable(QStringLiteral("kmenuedit")).isEmpty())
                 list << entry("edit", tr("Editar o atalho"));
