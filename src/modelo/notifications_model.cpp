@@ -576,9 +576,10 @@ void NotificationsModel::runDefault(Entry &entry)
             return;
         }
     }
-    if (entry.notification.hasDefault)
+    if (entry.notification.hasDefault) {
         emit defaultActionRequested(entry.notification.id);
-    else if (!n.desktopEntry.isEmpty() || !n.appName.isEmpty())
+        emit senderExpected(n.desktopEntry, n.appName);
+    } else if (!n.desktopEntry.isEmpty() || !n.appName.isEmpty())
         emit senderRequested(n.desktopEntry, n.appName);
 }
 

@@ -1103,8 +1103,9 @@ static int run(int argc, char **argv)
         bindMediaSource(media, model);
         bindTraySource(tray, model);
         bindNotificationSource(notifications, model, &ownNotifications);
-        QObject::connect(model.notifications(), &NotificationsModel::senderRequested, &model,
-                         [&windows, &processes, &notificationApps](const QString &desktopEntry, const QString &appName) {
+        // `start`: sem janela aberta, inicia o aplicativo.
+        const auto openSender = [&windows, &processes, &notificationApps](const QString &desktopEntry,
+                                                                          const QString &appName, bool start) {
             QString id = desktopEntry.trimmed();
             if (id.endsWith(QLatin1String(".desktop"), Qt::CaseInsensitive))
                 id.chop(8);
@@ -1135,8 +1136,27 @@ static int run(int argc, char **argv)
                     return;
                 }
             }
-            DesktopApps::start(*match, processes);
-        });
+            if (start)
+                DesktopApps::start(*match, processes);
+        };
+        QObject::connect(model.notifications(), &NotificationsModel::senderRequested, &model,
+                         [openSender](const QString &desktopEntry, const QString &appName) {
+                             openSender(desktopEntry, appName, true);
+                         });
+        // Depois da ação padrão: se outra janela tomou a frente (um link no navegador, a pasta de
+        // uma captura), fica como está. Senão, a janela do aplicativo sobe; sem janela nenhuma,
+        // ele tem três segundos para abrir a sua antes de ser iniciado.
+        QObject::connect(model.notifications(), &NotificationsModel::senderExpected, &model,
+                         [openSender, &windows, &model](const QString &desktopEntry, const QString &appName) {
+                             const QString before = windows.foreground().id;
+                             for (const bool start : {false, true}) {
+                                 QTimer::singleShot(start ? 3000 : 500, &model, [=, &windows] {
+                                     const QString now = windows.foreground().id;
+                                     if (now.isEmpty() || now == before)
+                                         openSender(desktopEntry, appName, start);
+                                 });
+                             }
+                         });
         bindWeather(options, weather, model, language, imperial);
         bindLyrics(options, lyrics, model);
         // A ilha principal ouve e anota os apps ouvidos; as outras recebem os mesmos picos. A

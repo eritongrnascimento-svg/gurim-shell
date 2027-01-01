@@ -352,11 +352,16 @@ private slots:
         ilha->n->clickApp(QStringLiteral("Correio"));
         QCOMPARE(pedidos, (QStringList{QStringLiteral("org.exemplo.CorreioCorreio"),
                                        QStringLiteral("org.exemplo.CorreioCorreio"), QStringLiteral("Correio")}));
+        // Com ação padrão, ela é pedida e o aplicativo é esperado na frente.
+        QStringList esperados;
+        QObject::connect(ilha->n, &NotificationsModel::senderExpected, ilha->n,
+                         [&esperados](const QString &desktop, const QString &app) { esperados << desktop + app; });
         n.id = 4;
         n.hasDefault = true;
         ilha->fonte.send(n);
         ilha->n->activate(4);
         QCOMPARE(pedidos.size(), 3);
+        QCOMPARE(esperados, QStringList{QStringLiteral("Correio")});
         QCOMPARE(ilha->fonte.invoked, QList<uint>{4});
     }
 
