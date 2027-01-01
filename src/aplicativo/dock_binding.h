@@ -63,10 +63,14 @@ inline QStringList initialDockPins(const QList<LauncherApp> &apps, const QString
     QString browser = defaultAppFor(mimeappsFiles, QStringLiteral("x-scheme-handler/https"));
     if (browser.isEmpty())
         browser = defaultAppFor(mimeappsFiles, QStringLiteral("x-scheme-handler/http"));
+    // O Konsole continua para quem já o tem na dock; sem ele, entra o terminal do Gurim.
+    const QString konsole = QStringLiteral("org.kde.konsole.desktop");
+    const bool hasKonsole = std::any_of(apps.begin(), apps.end(), [&konsole](const LauncherApp &app) { return app.id == konsole; });
+    const QString terminal = hasKonsole ? konsole : QStringLiteral("io.github.gurim.Terminal.desktop");
     QStringList pins;
     // Gurim OS: a loja, o player e o Gurim Update entram depois do navegador (só se instalados).
     for (const QString &id : {files, browser, QStringLiteral("lume-store.desktop"), QStringLiteral("io.github.gurim.Player.desktop"),
-                              QStringLiteral("gurim-update.desktop"), QStringLiteral("org.kde.konsole.desktop"),
+                              QStringLiteral("gurim-update.desktop"), terminal,
                               QStringLiteral("systemsettings.desktop")}) {
         const bool installed = std::any_of(apps.begin(), apps.end(), [&id](const LauncherApp &app) { return app.id == id; });
         if (installed && !pins.contains(id))
