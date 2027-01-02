@@ -198,6 +198,8 @@ public:
     Q_INVOKABLE void activate(uint id);
     // Limpar na Ilha não fecha nada no Plasma; com a ilha cuidando, avisa o aplicativo.
     Q_INVOKABLE void clear(uint id);
+    // Gurim OS: a resposta escrita na lista do menu de apps (a de um aviso é replyToBanner).
+    Q_INVOKABLE void reply(uint id, const QString &text);
     Q_INVOKABLE void clearAll();
     // O botão do meio no sino e a engrenagem da lista.
     Q_INVOKABLE void toggleDoNotDisturb();
@@ -212,6 +214,9 @@ signals:
     void changed();
     void defaultActionRequested(uint id);
     void senderRequested(const QString &desktopEntry, const QString &appName);
+    // Gurim OS: a ação padrão foi pedida; se nada mudar na tela, o aplicativo vem para a frente.
+    // No Wayland ele não consegue levantar a própria janela só com o clique num aviso.
+    void senderExpected(const QString &desktopEntry, const QString &appName);
     void replyRequested(uint id, const QString &text);
     void dismissed(uint id); // a pessoa limpou, ou a lista cheia deixou a mais antiga
     // O som de uma notificação nova: um arquivo, um nome do tema de sons ou vazio (o de sempre);

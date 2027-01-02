@@ -76,6 +76,8 @@ ilha_add_test(teste_rolagem_imagem SOURCES teste_rolagem_imagem.cpp LIBS ilha_mo
 ilha_add_test(teste_dock_imagem SOURCES teste_dock_imagem.cpp LIBS ilha_modelo ilha_fontes ilha_desenho Qt6::Quick KF6::KIOWidgets KF6::KIOGui)
 # Gurim OS: a barra do layout Gurim 11 (busca, central e itens da barra)
 ilha_add_test(teste_barra_gurim11_imagem SOURCES teste_barra_gurim11_imagem.cpp LIBS ilha_modelo ilha_fontes ilha_desenho Qt6::Quick)
+# Gurim OS: o menu de apps no meio da tela
+ilha_add_test(teste_menu_de_apps_imagem SOURCES teste_menu_de_apps_imagem.cpp LIBS ilha_modelo ilha_fontes ilha_desenho Qt6::Quick)
 ilha_add_test(teste_menu_global_imagem SOURCES teste_menu_global_imagem.cpp LIBS ilha_modelo ilha_fontes ilha_desenho ilha_molas Qt6::Quick)
 ilha_add_test(teste_botao_do_sistema_imagem SOURCES teste_botao_do_sistema_imagem.cpp
     LIBS ilha_modelo ilha_catalogo ilha_fontes ilha_desenho ilha_molas Qt6::Quick)

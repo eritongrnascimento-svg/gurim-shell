@@ -9,7 +9,7 @@ qt_add_resources(ilha_desenho "desenho"
         BotaoDoSistema.qml
         MenuGlobalAberto.qml
         PainelDoMenuGlobal.qml
-        Dock.qml SobreADock.qml
+        Dock.qml SobreADock.qml MenuDeApps.qml
         Pilula.qml
         Preenchimento.qml
         MenuDaBandeja.qml

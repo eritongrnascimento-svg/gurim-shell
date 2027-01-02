@@ -518,7 +518,8 @@ Item {
                             return
                         const centro = app.mapToItem(dock, app.width / 2, 0).x
                         if (app.modelData.kind === "launcher")
-                            dock.pedeMenu(app.modelData.id, centro, false) // a grade de apps
+                            // a grade ou o menu de apps; no clique direito, a troca entre os dois
+                            dock.pedeMenu(clique.button === Qt.RightButton ? "botaoDosApps" : app.modelData.id, centro, false)
                         else if (clique.button === Qt.RightButton)
                             dock.pedeMenu(app.modelData.id, centro, false)
                         else if (clique.button === Qt.MiddleButton)
@@ -621,11 +622,22 @@ Item {
             height: dock.tamanho
             radius: Gurim.raio(6, width, height)
             readonly property color cor: dock.aparencia.accentColor
-            color: toqueDoG.pressed ? Qt.darker(cor, 1.15) : toqueDoG.containsMouse ? Qt.lighter(cor, 1.08) : cor
+            // Gurim OS: com o menu de apps, este é o botão dele, com o logo; a energia fica no clique direito.
+            readonly property bool doMenu: dock.modelo.appMenu
+            color: doMenu ? Qt.alpha(ladosDaBarra.tinta, toqueDoG.pressed ? 0.18 : toqueDoG.containsMouse ? 0.12 : 0) : toqueDoG.pressed ? Qt.darker(cor, 1.15) : toqueDoG.containsMouse ? Qt.lighter(cor, 1.08) : cor
             Accessible.role: Accessible.Button
             // Gurim OS: o botão de energia abre o menu de energia (com o atalho para todos os apps); o clique direito, a grade.
-            Accessible.name: qsTr("Energia e apps")
+            Accessible.name: doMenu ? qsTr("Menu de apps") : qsTr("Energia e apps")
+            Image {
+                anchors.centerIn: parent
+                visible: botaoG.doMenu
+                width: Math.round(dock.tamanho * 0.82)
+                height: width
+                sourceSize: Qt.size(width * 2, height * 2)
+                source: botaoG.doMenu ? "image://app/gurim-logo" : ""
+            }
             Icone {
+                visible: !botaoG.doMenu
                 anchors.centerIn: parent
                 nome: "power"
                 tamanho: Math.round(dock.tamanho * 0.55)
@@ -637,7 +649,7 @@ Item {
                 anchors.fill: parent
                 hoverEnabled: true
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onClicked: (clique) => dock.pedeMenu(clique.button === Qt.RightButton ? "launcher" : "energia",
+                onClicked: (clique) => dock.pedeMenu((clique.button === Qt.RightButton) !== botaoG.doMenu ? "launcher" : "energia",
                                                      botaoG.mapToItem(dock, 0, 0).x, false)
             }
         }

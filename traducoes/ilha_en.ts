@@ -1180,6 +1180,10 @@
         <source>Central de controle</source>
         <translation>Control center</translation>
     </message>
+    <message>
+        <source>Menu de apps</source>
+        <translation>Apps menu</translation>
+    </message>
 </context>
 <context>
     <name>DockModel</name>
@@ -1204,8 +1208,8 @@
         <translation>Open the program&apos;s folder</translation>
     </message>
     <message>
-        <source>Mostrar o atalho no Dolphin</source>
-        <translation>Show the shortcut in Dolphin</translation>
+        <source>Mostrar o atalho na pasta</source>
+        <translation>Show the shortcut in its folder</translation>
     </message>
     <message>
         <source>Editar o atalho</source>
@@ -1270,6 +1274,26 @@
     <message>
         <source>Clique de novo para esvaziar</source>
         <translation>Click again to empty</translation>
+    </message>
+    <message>
+        <source>Tirar dos favoritos</source>
+        <translation>Remove from favorites</translation>
+    </message>
+    <message>
+        <source>Pôr nos favoritos</source>
+        <translation>Add to favorites</translation>
+    </message>
+    <message>
+        <source>Visão geral</source>
+        <translation>Overview</translation>
+    </message>
+    <message>
+        <source>Usar a grade em tela cheia</source>
+        <translation>Use the full-screen grid</translation>
+    </message>
+    <message>
+        <source>Usar o menu de apps</source>
+        <translation>Use the apps menu</translation>
     </message>
 </context>
 <context>
@@ -3676,6 +3700,14 @@
         <source>Canto: mostrar a área de trabalho</source>
         <translation>Corner: show desktop</translation>
     </message>
+    <message>
+        <source>Usar a grade em tela cheia</source>
+        <translation>Use the full-screen grid</translation>
+    </message>
+    <message>
+        <source>Usar o menu de apps</source>
+        <translation>Use the apps menu</translation>
+    </message>
 </context>
 <context>
     <name>Som</name>
@@ -4155,6 +4187,34 @@
     <message>
         <source>Pico enviando (1 min)</source>
         <translation>Upload peak (1 min)</translation>
+    </message>
+    <message>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+    <message>
+        <source>%1 GHz</source>
+        <translation>%1 GHz</translation>
+    </message>
+    <message>
+        <source>Placa de vídeo</source>
+        <translation>Graphics card</translation>
+    </message>
+    <message>
+        <source>%1 °C</source>
+        <translation>%1 °C</translation>
+    </message>
+    <message>
+        <source>%1 de %2 GB</source>
+        <translation>%1 of %2 GB</translation>
+    </message>
+    <message>
+        <source>Disco</source>
+        <translation>Disk</translation>
+    </message>
+    <message>
+        <source>%1 GB livres</source>
+        <translation>%1 GB free</translation>
     </message>
 </context>
 <context>
@@ -4740,6 +4800,297 @@
     <message>
         <source>Outros</source>
         <translation>Other</translation>
+    </message>
+</context>
+<context>
+    <name>MenuDeApps</name>
+    <message>
+        <source>FAVORITOS</source>
+        <translation>FAVORITES</translation>
+    </message>
+    <message>
+        <source>Todos os apps</source>
+        <translation>All apps</translation>
+    </message>
+    <message>
+        <source>MONITOR</source>
+        <translation>MONITOR</translation>
+    </message>
+    <message>
+        <source>Abrir o monitor</source>
+        <translation>Open the monitor</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Today</translation>
+    </message>
+    <message>
+        <source>Nenhum favorito. Em Todos os apps, clique com o botão direito em um app e escolha Pôr nos favoritos.</source>
+        <translation>No favorites. In All apps, right-click an app and choose Add to favorites.</translation>
+    </message>
+    <message>
+        <source>Mês anterior</source>
+        <translation>Previous month</translation>
+    </message>
+    <message>
+        <source>Próximo mês</source>
+        <translation>Next month</translation>
+    </message>
+    <message>
+        <source>Dia todo</source>
+        <translation>All day</translation>
+    </message>
+    <message>
+        <source>Nada marcado</source>
+        <translation>Nothing scheduled</translation>
+    </message>
+    <message>
+        <source>NOTIFICAÇÕES</source>
+        <translation>NOTIFICATIONS</translation>
+    </message>
+    <message>
+        <source>Limpar</source>
+        <translation>Clear</translation>
+    </message>
+    <message>
+        <source>Responder</source>
+        <translation>Reply</translation>
+    </message>
+    <message>
+        <source>Dispensar</source>
+        <translation>Dismiss</translation>
+    </message>
+    <message>
+        <source>TODOS OS APPS</source>
+        <translation>ALL APPS</translation>
+    </message>
+    <message>
+        <source>Favoritos</source>
+        <translation>Favorites</translation>
+    </message>
+    <message>
+        <source>Pesquisar “%1” na web</source>
+        <translation>Search the web for “%1”</translation>
+    </message>
+    <message>
+        <source>Navegador padrão</source>
+        <translation>Default browser</translation>
+    </message>
+    <message>
+        <source>MELHOR RESULTADO</source>
+        <translation>BEST MATCH</translation>
+    </message>
+    <message>
+        <source>APPS</source>
+        <translation>APPS</translation>
+    </message>
+    <message>
+        <source>ARQUIVOS</source>
+        <translation>FILES</translation>
+    </message>
+    <message>
+        <source>AJUSTES E MAIS</source>
+        <translation>SETTINGS AND MORE</translation>
+    </message>
+    <message>
+        <source>WEB</source>
+        <translation>WEB</translation>
+    </message>
+    <message>
+        <source>Tudo</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
+    </message>
+    <message>
+        <source>Arquivos</source>
+        <translation>Files</translation>
+    </message>
+    <message>
+        <source>Ajustes</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>Web</source>
+        <translation>Web</translation>
+    </message>
+    <message>
+        <source>Aplicativo</source>
+        <translation>Application</translation>
+    </message>
+    <message>
+        <source>Abrir</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>Pesquisar apps, arquivos e ajustes</source>
+        <translation>Search apps, files and settings</translation>
+    </message>
+    <message>
+        <source>Sua conta</source>
+        <translation>Your account</translation>
+    </message>
+    <message>
+        <source>Configurações</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>Energia</source>
+        <translation>Power</translation>
+    </message>
+    <message>
+        <source>Confirmar: %1</source>
+        <translation>Confirm: %1</translation>
+    </message>
+    <message>
+        <source>Sua conta, foto e senha</source>
+        <translation>Your account, picture and password</translation>
+    </message>
+    <message>
+        <source>Bloqueio de tela</source>
+        <translation>Screen lock</translation>
+    </message>
+    <message>
+        <source>Aparência</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
+        <source>Notificações</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>Pasta pessoal</source>
+        <translation>Home folder</translation>
+    </message>
+    <message>
+        <source>Bloquear agora</source>
+        <translation>Lock now</translation>
+    </message>
+    <message>
+        <source>Usar a grade em tela cheia</source>
+        <translation>Use the full-screen grid</translation>
+    </message>
+    <message>
+        <source>Configurações da Ilha</source>
+        <translation>Island settings</translation>
+    </message>
+    <message>
+        <source>Configurações do sistema</source>
+        <translation>System settings</translation>
+    </message>
+    <message>
+        <source>CARDS DO SISTEMA</source>
+        <translation>SYSTEM CARDS</translation>
+    </message>
+    <message>
+        <source>Cards do sistema</source>
+        <translation>System cards</translation>
+    </message>
+    <message>
+        <source>Voltar aos favoritos</source>
+        <translation>Back to favorites</translation>
+    </message>
+    <message>
+        <source>Cards junto dos favoritos</source>
+        <translation>Cards next to the favorites</translation>
+    </message>
+    <message>
+        <source>CLIMA</source>
+        <translation>WEATHER</translation>
+    </message>
+    <message>
+        <source>Escolha a sua cidade nas Configurações da Ilha para ver a previsão aqui.</source>
+        <translation>Choose your city in the Island settings to see the forecast here.</translation>
+    </message>
+    <message>
+        <source>MÚSICA</source>
+        <translation>MUSIC</translation>
+    </message>
+    <message>
+        <source>Nada tocando agora</source>
+        <translation>Nothing playing now</translation>
+    </message>
+    <message>
+        <source>Anterior</source>
+        <translation>Previous</translation>
+    </message>
+    <message>
+        <source>Pausar</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>Tocar</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <source>Próxima</source>
+        <translation>Next</translation>
+    </message>
+    <message>
+        <source>Som</source>
+        <translation>Sound</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Brightness</translation>
+    </message>
+    <message>
+        <source>Sem saída de som nem brilho para ajustar</source>
+        <translation>No sound output or brightness to adjust</translation>
+    </message>
+    <message>
+        <source>CONTROLES</source>
+        <translation>CONTROLS</translation>
+    </message>
+    <message>
+        <source>Ligado</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <source>Desligado</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Sem Wi-Fi</source>
+        <translation>No Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Bluetooth</source>
+        <translation>Bluetooth</translation>
+    </message>
+    <message>
+        <source>Indisponível</source>
+        <translation>Unavailable</translation>
+    </message>
+    <message>
+        <source>Não incomodar</source>
+        <translation>Do not disturb</translation>
+    </message>
+    <message>
+        <source>Luz noturna</source>
+        <translation>Night light</translation>
+    </message>
+    <message>
+        <source>Tema</source>
+        <translation>Theme</translation>
+    </message>
+    <message>
+        <source>Escuro</source>
+        <translation>Dark</translation>
+    </message>
+    <message>
+        <source>Claro</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <source>Modo avião</source>
+        <translation>Airplane mode</translation>
     </message>
 </context>
 </TS>

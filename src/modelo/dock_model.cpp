@@ -9,6 +9,9 @@
 #include <QStandardPaths>
 #include <algorithm>
 
+// O botão dos apps, no clique direito: não é um app nem a lixeira.
+static const QString kAppsButton = QStringLiteral("botaoDosApps");
+
 namespace {
 bool same(const QString &a, const QString &b)
 {
@@ -102,6 +105,7 @@ void DockModel::setApps(const QList<LauncherApp> &apps)
         return;
     change([&] { m_apps = available; });
     emit menuChanged(); // a grade de apps mostra a lista nova
+    emit favoritesChanged();
 }
 
 void DockModel::setBarItemsText(const QString &text)
@@ -135,12 +139,16 @@ void DockModel::setPinnedText(const QString &text)
 {
     if (text != m_pinnedText)
         change([&] { m_pinnedText = text; });
+    if (m_favoritesText == kInitialPins)
+        emit favoritesChanged();
 }
 
 void DockModel::setInitialPins(const QStringList &ids)
 {
     if (ids != m_initialPins)
         change([&] { m_initialPins = ids; });
+    if (m_favoritesText == kInitialPins)
+        emit favoritesChanged();
 }
 
 void DockModel::setWindows(const QList<AppWindow> &windows, const QString &activeId)
@@ -241,11 +249,13 @@ QVariantList DockModel::menu(const QString &id) const
                                     {QStringLiteral("enabled"), true}, {QStringLiteral("stays"), false}};
             list << entry("", QString());
             list << (pinned().contains(id) ? entry("unpin", tr("Desafixar da dock")) : entry("pin", tr("Fixar na dock")));
+            if (m_look.appMenu)
+                list << entry("favorite", favorites().contains(id) ? tr("Tirar dos favoritos") : tr("Pôr nos favoritos"));
             // Gurim OS: o que mais se faz com um atalho (quem executa é o aplicativo: appCommandRequested).
             list << entry("desktop", tr("Adicionar à área de trabalho"));
             if (!item->app.file.isEmpty())
                 list << entry("folder", tr("Abrir a pasta do programa"));
-            list << entry("shortcut", tr("Mostrar o atalho no Dolphin"));
+            list << entry("shortcut", tr("Mostrar o atalho na pasta"));
             // Só com o editor de menus do KDE instalado (o Gurim OS não o traz).
             if (!QStandardPaths::findExecutable(QStringLiteral("kmenuedit")).isEmpty())
                 list << entry("edit", tr("Editar o atalho"));
@@ -269,6 +279,11 @@ QVariantList DockModel::menu(const QString &id) const
     if (id.startsWith(QLatin1String("pasta:")) && m_gridFolders.values().contains(id.mid(6))) {
         list << entry("frename", tr("Renomear a pasta…"));
         list << entry("fundo", tr("Desfazer a pasta"));
+        return list;
+    }
+    // O clique direito no botão dos apps: a troca entre o menu e a grade.
+    if (id == kAppsButton) {
+        list << (m_look.appMenu ? entry("usegrid", tr("Usar a grade em tela cheia")) : entry("usemenu", tr("Usar o menu de apps")));
         return list;
     }
     if (id == kTrash && m_trash) {
@@ -337,6 +352,112 @@ void DockModel::unpin(const QString &id)
         setPins(ids);
 }
 
+void DockModel::setFavoritesText(const QString &text)
+{
+    if (text == m_favoritesText)
+        return;
+    m_favoritesText = text;
+    emit favoritesChanged();
+    emit menuChanged();
+}
+
+QStringList DockModel::favorites() const
+{
+    if (m_favoritesText != kInitialPins) {
+        QStringList ids;
+        for (const QString &id : m_favoritesText.split(QLatin1Char('\n'), Qt::SkipEmptyParts))
+            if (!ids.contains(id))
+                ids << id;
+        return ids;
+    }
+    // Quem nunca mexeu: os fixados da dock e depois os apps de sempre, só os instalados, até encher as
+    // três linhas do menu.
+    static const QStringList kUsual = {
+        QStringLiteral("io.github.gurim.Files.desktop"), QStringLiteral("google-chrome.desktop"), QStringLiteral("firefox.desktop"),
+        QStringLiteral("steam.desktop"), QStringLiteral("lume-store.desktop"), QStringLiteral("io.github.gurim.Terminal.desktop"),
+        QStringLiteral("io.github.gurim.Player.desktop"), QStringLiteral("io.github.gurim.Fotos.desktop"),
+        QStringLiteral("io.github.gurim.Captura.desktop"), QStringLiteral("io.github.gurim.Agenda.desktop"),
+        QStringLiteral("io.github.gurim.NotePad.desktop"), QStringLiteral("io.github.gurim.Notes.desktop"),
+        QStringLiteral("io.github.gurim.Calculadora.desktop"), QStringLiteral("io.github.gurim.PDF.desktop"),
+        QStringLiteral("io.github.gurim.Camera.desktop"), QStringLiteral("io.github.gurim.Archive.desktop"),
+        QStringLiteral("io.github.gurim.Effects.desktop"), QStringLiteral("gurim-gpu.desktop"),
+        QStringLiteral("io.github.gurim.Monitor.desktop"), QStringLiteral("gurim-jogos.desktop"),
+        QStringLiteral("io.github.gurim.Smart.desktop"), QStringLiteral("gurim-update.desktop"),
+        QStringLiteral("gurim-layout.desktop"), QStringLiteral("gurim-welcome.desktop"), QStringLiteral("systemsettings.desktop")};
+    QStringList ids;
+    for (const QString &id : pinned() + kUsual) {
+        const bool installed = std::any_of(m_apps.begin(), m_apps.end(), [&id](const LauncherApp &app) { return app.id == id; });
+        if (installed && id != kOverview && !ids.contains(id) && ids.size() < 24)
+            ids << id;
+    }
+    return ids;
+}
+
+QVariantList DockModel::favoriteApps() const
+{
+    QVariantList list;
+    for (const QString &id : favorites())
+        for (const LauncherApp &app : m_apps)
+            if (app.id == id) {
+                list << QVariantMap{{QStringLiteral("id"), app.id}, {QStringLiteral("name"), app.name}, {QStringLiteral("icon"), app.icon}};
+                break;
+            }
+    return list;
+}
+
+void DockModel::setFavorites(const QStringList &ids)
+{
+    // Vazio, uma linha em branco: "nenhum favorito" não é o mesmo que "nunca mexeu".
+    const QString text = ids.isEmpty() ? QStringLiteral("\n") : ids.join(QLatin1Char('\n'));
+    if (text == m_favoritesText)
+        return;
+    setFavoritesText(text);
+    emit favoritesRequested(text);
+}
+
+void DockModel::requestAppMenu(bool on)
+{
+    if (on == m_look.appMenu)
+        return;
+    DockLook look = m_look;
+    look.appMenu = on;
+    setLook(look);
+    emit appMenuRequested(on);
+}
+
+void DockModel::requestAppMenuWidgets(bool on)
+{
+    if (on == m_look.appMenuWidgets)
+        return;
+    DockLook look = m_look;
+    look.appMenuWidgets = on;
+    setLook(look);
+    emit appMenuWidgetsRequested(on);
+}
+
+void DockModel::moveFavorite(const QString &id, int to)
+{
+    // Como movePin: os que não estão instalados não contam na posição e ficam guardados no fim.
+    QStringList shown, hidden;
+    for (const QString &favorite : favorites()) {
+        const bool installed = std::any_of(m_apps.begin(), m_apps.end(), [&favorite](const LauncherApp &app) { return app.id == favorite; });
+        (installed ? shown : hidden) << favorite;
+    }
+    const qsizetype from = shown.indexOf(id);
+    if (from < 0)
+        return;
+    shown.move(from, std::clamp<qsizetype>(to, 0, shown.size() - 1));
+    setFavorites(shown + hidden);
+}
+
+void DockModel::toggleFavorite(const QString &id)
+{
+    QStringList ids = favorites();
+    if (ids.removeAll(id) == 0)
+        ids << id;
+    setFavorites(ids);
+}
+
 void DockModel::movePin(const QString &id, int to)
 {
     // Os fixados à mostra, na ordem; os guardados que não estão instalados vão para o fim da lista.
@@ -365,6 +486,10 @@ void DockModel::dropOnTrash(const QList<QUrl> &urls)
 
 void DockModel::runMenu(const QString &id, const QString &entry)
 {
+    if (id == kAppsButton) {
+        requestAppMenu(entry == QLatin1String("usemenu"));
+        return;
+    }
     if (id.startsWith(QLatin1String("arquivo:"))) {
         fileCommand(entry, id.mid(8));
         return;
@@ -388,6 +513,8 @@ void DockModel::runMenu(const QString &id, const QString &entry)
                 pin(id);
         } else if (entry == QLatin1String("unpin")) {
             unpin(id);
+        } else if (entry == QLatin1String("favorite")) {
+            toggleFavorite(id);
         } else if (entry == QLatin1String("tofolder")) {
             emit folderNameRequested(id);
         } else if (entry == QLatin1String("outfolder")) {

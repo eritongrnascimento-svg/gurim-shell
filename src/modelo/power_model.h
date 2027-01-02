@@ -72,7 +72,7 @@ public:
     void runOnly();
 
     // O menu abrindo e fechando (mod: OnOpen, 49313): a pergunta some, e o sistema é perguntado de novo.
-    void panelOpened();
+    Q_INVOKABLE void panelOpened();
     void panelClosed();
     // O clique numa linha (mod: OnMouseUp, 49355): a que pergunta abre (ou fecha) a pergunta; as
     // outras fecham o menu e rodam. A que o sistema não faz não é nada.

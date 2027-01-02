@@ -2,6 +2,7 @@
 
 #include "molas/spring.h"
 
+#include <QLocale>
 #include <QVariantMap>
 
 #include <QElapsedTimer>
@@ -105,6 +106,36 @@ void UsageModel::setForBar(bool usage, bool gpu, bool net)
     emit demandChanged();
 }
 
+void UsageModel::setForMenu(bool on)
+{
+    if (on == m_menu)
+        return;
+    m_menu = on;
+    emit demandChanged();
+}
+
+QVariantList UsageModel::meters() const
+{
+    const UsageDetails &u = m_details;
+    const QLocale locale;
+    auto row = [](const char *key, const QString &name, int percent, const QString &detail) {
+        return QVariantMap{{QStringLiteral("key"), QLatin1String(key)}, {QStringLiteral("name"), name},
+                           {QStringLiteral("percent"), percent}, {QStringLiteral("detail"), detail}};
+    };
+    auto gigabytes = [&locale](qint64 bytes, int decimals) { return locale.toString(double(bytes) / (1 << 30), 'f', decimals); };
+    QVariantList rows;
+    rows << row("cpu", tr("CPU"), u.cpu, u.cpuMhz > 0 ? tr("%1 GHz").arg(locale.toString(u.cpuMhz / 1000.0, 'f', 1)) : QString());
+    // Uma placa que não diz o quanto trabalha (a Intel integrada) não ganha uma linha vazia.
+    if (u.gpu >= 0)
+        rows << row("gpu", tr("Placa de vídeo"), u.gpu, u.gpuTemperature > 0 ? tr("%1 °C").arg(u.gpuTemperature / 10) : u.gpuName);
+    rows << row("ram", tr("Memória"), u.ram,
+                u.ramTotal > 0 ? tr("%1 de %2 GB").arg(gigabytes(u.ramUsed, 1), gigabytes(u.ramTotal, 0)) : QString());
+    if (u.diskTotal > 0)
+        rows << row("disk", tr("Disco"), int(std::lround(100.0 * u.diskUsed / u.diskTotal)),
+                    tr("%1 GB livres").arg(gigabytes(u.diskTotal - u.diskUsed, 0)));
+    return rows;
+}
+
 QString UsageModel::cpuText() const
 {
     return m_details.cpu < 0 ? QStringLiteral("–") : QString::number(m_details.cpu) + QLatin1Char('%');
@@ -175,6 +206,7 @@ void UsageModel::setDetails(const UsageDetails &details)
     if (changed || startsShift)
         emit valuesChanged();
     emit panelChanged();
+    emit metersChanged();
 }
 
 void UsageModel::setNet(const NetUsage &net)

@@ -2,6 +2,7 @@
 // Usado pelo aplicativo e pelo teste de imagem, para que os dois desenhem o mesmo.
 #pragma once
 
+#include "profile_image_provider.h"
 #include "desenho/app_icon_provider.h"
 #include "desenho/glass_region.h"
 #include "desenho/tray_image_provider.h"
@@ -53,6 +54,7 @@ inline void loadDockOverlay(QQuickView &view, QObject *dock, QObject *look, Icon
 {
     installIcons(view.engine(), icons);
     view.engine()->addImageProvider(QStringLiteral("app"), new AppIconProvider);
+    view.engine()->addImageProvider(QStringLiteral("perfil"), new ProfileImageProvider);
     view.rootContext()->setContextProperty(QStringLiteral("aparenciaDaIlha"), look);
     view.setColor(Qt::transparent);
     view.setResizeMode(QQuickView::SizeRootObjectToView);

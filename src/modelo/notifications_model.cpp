@@ -576,9 +576,10 @@ void NotificationsModel::runDefault(Entry &entry)
             return;
         }
     }
-    if (entry.notification.hasDefault)
+    if (entry.notification.hasDefault) {
         emit defaultActionRequested(entry.notification.id);
-    else if (!n.desktopEntry.isEmpty() || !n.appName.isEmpty())
+        emit senderExpected(n.desktopEntry, n.appName);
+    } else if (!n.desktopEntry.isEmpty() || !n.appName.isEmpty())
         emit senderRequested(n.desktopEntry, n.appName);
 }
 
@@ -624,6 +625,20 @@ void NotificationsModel::replyToBanner(const QString &text)
     entry->unread = false;
     emit replyRequested(entry->notification.id, text);
     next();
+    emit changed();
+}
+
+void NotificationsModel::reply(uint id, const QString &text)
+{
+    Entry *entry = find(id);
+    if (!entry || !entry->notification.canReply || text.trimmed().isEmpty())
+        return;
+    if (m_current && isNotification(*m_current, id)) {
+        replyToBanner(text);
+        return;
+    }
+    entry->unread = false;
+    emit replyRequested(id, text);
     emit changed();
 }
 

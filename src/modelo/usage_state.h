@@ -25,6 +25,9 @@ struct UsageDetails {
     qint64 ramAvailable = 0;
     qint64 commitUsed = 0;
     qint64 commitLimit = 0;
+    // Gurim OS: o disco do sistema, para o menu de apps.
+    qint64 diskUsed = -1;
+    qint64 diskTotal = -1;
     QString gpuName;
     int gpu = -1;
     qint64 vramUsed = -1;
